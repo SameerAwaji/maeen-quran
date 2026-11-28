@@ -2419,6 +2419,34 @@ main h2,.card-h h2,.card h2{font-weight:700;font-size:1.25rem}
   #fe-panel{max-height:calc(100dvh - 24px);overflow:auto;max-width:calc(100vw - 20px)}
 }
 @keyframes dlgUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+
+/* إطار اسم السورة (برواز مزخرف) */
+.sura-h.sfr{--sf-ink:var(--rd-ink,var(--ink));--sf-bg:var(--rd-bg,var(--surface));position:relative;border:0!important;background:none!important;box-shadow:none!important;display:flex;align-items:center;justify-content:center;overflow:visible}
+.sura-h.sfr::before,.sura-h.sfr::after{display:none!important}
+.sura-h.sfr .sf-svg{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible}
+.sf-band{fill:color-mix(in srgb,var(--sf-ink) 13%,var(--sf-bg));stroke:color-mix(in srgb,var(--sf-ink) 55%,var(--sf-bg));stroke-width:1.6;vector-effect:non-scaling-stroke}
+.sf-l1{fill:none;stroke:color-mix(in srgb,var(--sf-ink) 42%,var(--sf-bg));stroke-width:1;vector-effect:non-scaling-stroke}
+.sf-orn{fill:none;stroke:color-mix(in srgb,var(--sf-ink) 40%,var(--sf-bg));stroke-width:1;vector-effect:non-scaling-stroke}
+.sf-ros{stroke:color-mix(in srgb,var(--sf-ink) 55%,var(--sf-bg))}
+.sf-rb{fill:color-mix(in srgb,var(--sf-ink) 7%,var(--sf-bg));stroke:color-mix(in srgb,var(--sf-ink) 45%,var(--sf-bg));stroke-width:1;vector-effect:non-scaling-stroke}
+.sf-dot{fill:color-mix(in srgb,var(--sf-ink) 50%,var(--sf-bg))}
+.sf-cart{fill:var(--sf-bg);stroke:color-mix(in srgb,var(--sf-ink) 60%,var(--sf-bg));stroke-width:1.4;vector-effect:non-scaling-stroke}
+.sura-h.sfr>span{position:relative;z-index:1;color:var(--sf-ink)!important;padding:0!important}
+
+/* ورقة المشاركة */
+#mreader .sh-list{padding:2px 16px}
+#mreader .sh-opt{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;cursor:pointer;border-bottom:1px solid var(--rd-line)}
+#mreader .sh-opt:last-child{border-bottom:0}
+#mreader .sh-opt>span{flex:1}
+#mreader .sh-opt .sh-tx{font-family:"KFGQPC Hafs","Amiri Quran",serif;font-size:1.25rem}
+#mreader .sh-opt small{color:var(--rd-muted);font-size:.75rem}
+#mreader .sh-ck{font-style:normal;color:var(--rd-acc);font-weight:800}
+#mreader .sh-taf{flex:1;max-width:60%;margin-inline-start:auto}
+#mreader .sh-prev{display:grid;place-items:center;min-height:60px;margin:4px 0 12px}
+#mreader .sh-prev img{width:100%;border-radius:14px;border:1px solid var(--rd-line);display:block}
+#mreader .sh-act{display:grid;gap:8px;position:sticky;bottom:0;padding:8px 0 4px;background:linear-gradient(transparent,rgb(28,28,30) 22%)}
+#mreader .rd-sheet .sh-act{background:none;padding-bottom:8px}
+#mreader .rd-sheet .sh-act .rd-btn:not(.pri){background:var(--rd-card)}
 </style>
 </head>
 <body>
