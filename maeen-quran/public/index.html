@@ -2712,6 +2712,18 @@ main.wrap:has(.auth-page){padding-top:8px!important;padding-bottom:16px!importan
 .npanel{top:calc(62px + env(safe-area-inset-top,0px))!important;max-height:calc(var(--vvh,100dvh) - 90px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important}
 #fe-panel{max-width:calc(100vw - 24px)}
 #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+
+/* شريط المعاينة (اعرض بصفة) على الجوال: صف واحد صغير ينسحب أفقياً */
+@media (max-width:700px){
+.pv-bar .wrap{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;gap:6px!important;padding-block:6px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pv-bar .wrap::-webkit-scrollbar{display:none}
+.pv-bar .wrap>*{flex:none}
+.pv-bar strong,.pv-bar .wrap>.small{display:none}
+.pv-bar label.row{font-size:0;gap:0}
+.pv-bar select,.pv-bar .pv-sel{height:28px!important;min-width:0!important;max-width:150px;font-size:.78rem!important;padding-block:0!important}
+.pv-bar .btn{height:28px;min-height:0;padding:0 9px!important;font-size:.76rem;white-space:nowrap}
+.pv-bar .uh .btn{min-width:28px;padding:0 6px!important}
+}
 </style>
 </head>
 <body>

@@ -2978,7 +2978,7 @@ function fePanel(el){let p=document.getElementById("fe-panel");if(!el){if(p)p.re
 function feGetPos(){if(ui.fePos)return ui.fePos;try{const x=JSON.parse(localStorage.getItem("fePos")||"null");if(x)ui.fePos=x}catch(e){}return ui.fePos||{mode:"auto"}}
 function feSavePos(o){ui.fePos=o;try{localStorage.setItem("fePos",JSON.stringify(o))}catch(e){}}
 /* حدود الشاشة الآمنة (شريط الساعة والبطارية وأسفل الآيفون) */
-function safeIn(){let d=document.getElementById("sa-probe");if(!d){d=document.createElement("div");d.id="sa-probe";d.style.cssText="position:fixed;inset:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)";document.body.appendChild(d)}const cs=getComputedStyle(d);const vv=window.visualViewport;return{t:parseFloat(cs.paddingTop)||0,b:parseFloat(cs.paddingBottom)||0,h:vv?vv.height:innerHeight}}
+function safeIn(){let d=document.getElementById("sa-probe");if(!d){d=document.createElement("div");d.id="sa-probe";d.style.cssText="position:fixed;top:0;left:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;box-sizing:content-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px) 0";document.body.appendChild(d)}const cs=getComputedStyle(d);const vv=window.visualViewport;return{t:parseFloat(cs.paddingTop)||0,b:parseFloat(cs.paddingBottom)||0,h:vv?vv.height:innerHeight}}
 function feSetPos(p,el){const pw=p.offsetWidth||260,ph=p.offsetHeight||300,P=feGetPos(),M=12;const SA=safeIn();const TT=Math.max(M,SA.t+8),BB=Math.max(M,SA.b+8),VH=SA.h;let left,top;
   if(P.mode==="free"){left=P.left;top=P.top}
   else if(P.mode==="r"){left=innerWidth-pw-M;top=90}
