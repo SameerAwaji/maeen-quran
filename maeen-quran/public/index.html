@@ -2645,6 +2645,9 @@ main.wrap:has(.auth-page){padding-top:8px!important;padding-bottom:16px!importan
 
 /* تمييز كلمة البحث في نتائج الأحاديث */
 .hd-t mark{background:color-mix(in srgb,var(--gold,#e0b43c) 24%,transparent);color:color-mix(in srgb,var(--gold,#c99a1e) 72%,var(--ink,#222));font-weight:700;border-radius:6px;padding:0 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* مشغّل المصحف: يختفي مع أي نافذة (فهرس، تكرار…) ومع إخفاء الأزرار، ويرجع بالضغط على الشاشة */
+#mreader.rd-playing.rd-has-sheet .rd-player,#mreader.rd-playing.rd-hide .rd-player{display:none!important}
 </style>
 </head>
 <body>
