@@ -50,6 +50,27 @@ Deno.serve(async (req) => {
   if (!secret || req.headers.get("x-push-secret") !== secret) return new Response("forbidden", { status: 403 });
   const { table, op, data: d = {}, old: o } = await req.json();
   const out: { to: string[]; title: string; body: string; url: string; tag: string }[] = [];
+
+  // تذكير الورد الذكي (يُستدعى كل ساعة من pg_cron): يرسل فقط لمن لم يُنهِ مهام يومه، في الساعة التي اختارها
+  if (table === "cron" && op === "wird") {
+    const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Riyadh" }));
+    const hh = String(now.getHours()).padStart(2, "0");
+    const day = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    const { data: subs } = await sb.from("push_subs").select("id,data");
+    const due = new Map<string, string>();
+    for (const s of (subs || []) as Row[]) {
+      const w = String(s.data.wirdAt || "");
+      if (s.data.role === "student" && w && w.slice(0, 2) === hh && s.data.memberId) due.set(s.data.memberId, w);
+    }
+    for (const sid of due.keys()) {
+      const { data: tk } = await sb.from("tasks").select("data").contains("data", { studentId: sid, date: day });
+      const T = ((tk || []) as { data: any }[]).map(r => r.data);
+      const left = T.filter(t => !t.done);
+      if (!T.length || !left.length) continue;
+      out.push({ to: [sid], title: "تذكير بوردك اليومي", body: `باقي ${left.length} من مهام اليوم: ${left.map(t => t.title).join("، ").slice(0, 110)}`, url: "/#today", tag: "wird-" + day });
+    }
+  }
+
   const studentAndParents = async (sid: string) => [sid, ...(await parentsOf(sid))];
 
   if (table === "messages" && op === "INSERT" && d.toId) {
