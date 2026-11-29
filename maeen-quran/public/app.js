@@ -2654,6 +2654,12 @@ function rPageHTML(pg){let h="",kind="";const QD=qcfLoad(pg);
   if(QD&&QD.loading){RD.wait=RD.wait||{};if(!RD.wait[pg]){RD.wait[pg]=1;const tick=n=>{if(!RD.on){delete RD.wait[pg];return}const vis=rSpread()?[RD.pg%2?RD.pg:RD.pg-1,(RD.pg%2?RD.pg:RD.pg-1)+1]:[RD.pg];if(!vis.includes(pg)){delete RD.wait[pg];return}if(QCFP[pg]&&QCFP[pg].lines){delete RD.wait[pg];rRender(true);return}if(!QCFP[pg]||n>60){delete RD.wait[pg];if(!QCFP[pg]&&!QCF_OFF)setTimeout(()=>{if(RD.on)rRender(true)},800);return}setTimeout(()=>tick(n+1),200)};setTimeout(()=>tick(0),200)}}
   setTimeout(()=>{[1,-1,2,-2,3].forEach(d=>{const q=pg+d;if(q>=1&&q<=604)qcfLoad(q)})},120);
   return {h:h.replace(/data-act="word" data-k="/g,'data-rk="'),kind}}
+/* حفظ صورة الآية (نفس تصميم صورة المشاركة) في ألبوم الصور: على الآيفون عبر «حفظ الصورة» في نافذة المشاركة */
+function rAyPrep(g){RD.rF=g;RD.rT=g;RD.rOpen=null;RD.shM="img";RD.shF=RD.shF||"";return shRender()}
+async function rAySave(g){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const ready=SH.blob&&RD.rF===g&&RD.rT===g&&SH.key===shKey();
+  const go=()=>{try{const f=shFile();if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});if(ios)toast("اختر «حفظ الصورة» لتنحفظ في ألبوم الصور");return}}catch(e){}if(ios)shPhoto();else{shDownload();toast("تم حفظ صورة الآية")}};
+  if(ready){go();return}toast("لحظة، جاري تجهيز الصورة…");const b=await rAyPrep(g);if(!b){toast("تعذّر تجهيز الصورة","err");return}go()}
 async function rAyImg(g){try{const[si,a]=sa(g);try{await document.fonts.load('60px "KFGQPC Hafs"')}catch(e){}const W=1080,fs=54,F=`${fs}px "KFGQPC Hafs","Amiri Quran",serif`;const c=document.createElement("canvas");let x=c.getContext("2d");x.font=F;
   const words=(Q.v[g]+" "+AR_D(a)).split(" ");const L=[];let cur="";words.forEach(w=>{const t=cur?cur+" "+w:w;if(x.measureText(t).width>W-170&&cur){L.push(cur);cur=w}else cur=t});if(cur)L.push(cur);
   const lh=fs*2.05,H=Math.round(L.length*lh+330);c.width=W;c.height=H;x=c.getContext("2d");x.fillStyle="#101828";x.fillRect(0,0,W,H);x.strokeStyle="rgba(245,197,71,.55)";x.lineWidth=3;x.strokeRect(36,36,W-72,H-72);
@@ -2887,7 +2893,7 @@ const RACT={offDl:()=>rOffDl(),close:()=>rClose(),full:()=>rFull(true),nav:v=>rN
   ayah:v=>{RD.g=+v;RD.sheet="ayah";rRender(true)},
   ayEd:()=>{RD.ayEd=!RD.ayEd;rRender(true)},ayMv:v=>{const[k,d]=v.split(":");let o=zls.get("rayord",null);const K0=["bm","tl","tf","sh","hl"];if(!Array.isArray(o)||o.length!==5)o=K0.slice();const i=o.indexOf(k),j=i+(+d);if(i<0||j<0||j>4)return;[o[i],o[j]]=[o[j],o[i]];zls.set("rayord",o);rRender(true)},
   clrQ:()=>{RD.q="";RD.srN=0;rRender(true);setTimeout(()=>{const i=document.getElementById("rd-q");if(i)i.focus()},30)},srMore:()=>{RD.srN=(RD.srN||120)+120;rRender(true)},
-  saveImg:v=>rAyImg(+v),
+  saveImg:v=>rAySave(+v),
   bmSet:v=>{zls.set("rbmLast:"+rU(),v);const B=rBM();B[v]={g:RD.g,at:new Date().toISOString()};zls.set("rbm:"+rU(),B);toast("وُضع الفاصل "+(RBM.find(x=>x[0]===v)||[,""])[1]);rRender(true)},
   bmDel:v=>{const B=rBM();delete B[v];zls.set("rbm:"+rU(),B);rRender(true)},bmEdit:()=>{RD.bmEdit=!RD.bmEdit;rRender(true)},
   hlSet:v=>{const H=rHL();if(v)H[RD.g]=v;else delete H[RD.g];zls.set("rhl:"+rU(),H);rRender(true)},hlDel:v=>{const H=rHL();delete H[v];zls.set("rhl:"+rU(),H);rRender(true)},
@@ -3975,7 +3981,7 @@ const SFM={};function sfMeasure(ch,font){const k=font+"|"+ch;if(SFM[k])return SF
 function sfFit(root){(root||document).querySelectorAll(".sf-name").forEach(t=>{const sv=t.ownerSVGElement;const R=sv&&sv.getBoundingClientRect();if(!R||!R.width||!R.height)return;const sz=Math.round(R.width)+"x"+Math.round(R.height);if(t.dataset.fit===sz)return;const ff=(t.style.fontFamily||"").replace(/['"]/g,"");const v=sfMeasure(t.textContent,ff);if(!v)return;
   const sx=R.width/1000,sy=R.height/134,m=Math.min(sx,sy);const k=Math.min(272*sx/(m*v.w),92*sy/(m*(v.a+v.d)))*100;t.setAttribute("font-size",k.toFixed(1));t.setAttribute("y",(67+(v.a-v.d)*k/200).toFixed(1));t.dataset.fit=sz})}
 try{document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener("loadingdone",()=>setTimeout(()=>sfFit(document),20))}catch(e){}
-try{const _rR=rRender;rRender=function(){const x=_rR.apply(this,arguments);try{sfFit(document.getElementById("mreader"))}catch(e){}return x}}catch(e){}
+try{const _rR=rRender;rRender=function(){const x=_rR.apply(this,arguments);try{sfFit(document.getElementById("mreader"))}catch(e){}try{if(RD.sheet==="ayah"&&RD.g!=null&&!(SH.blob&&RD.rF===RD.g&&RD.rT===RD.g)&&!SH.busy){const g=RD.g;clearTimeout(RD._aip);RD._aip=setTimeout(()=>{if(RD.sheet==="ayah"&&RD.g===g)rAyPrep(g)},400)}}catch(e){}return x}}catch(e){}
 setInterval(()=>{if(document.querySelector(".sf-name"))sfFit(document)},600);
 
 
