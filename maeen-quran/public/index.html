@@ -2542,6 +2542,14 @@ main h2,.card-h h2,.card h2{font-weight:700;font-size:1.25rem}
 .mz-add{flex-wrap:nowrap!important;display:flex!important}.mz-add input[type=text]{flex:1 1 auto;min-width:0!important;width:auto!important}.mz-add .btn{flex:none!important;width:auto!important;padding-inline:12px!important}
 #mreader .rd-stage.rd-tall{overflow-y:auto!important;align-items:flex-start!important;overscroll-behavior:contain;scrollbar-width:none}
 #mreader .rd-stage.rd-tall::-webkit-scrollbar{display:none}
+/* المصحف يملأ الشاشة: الرأس من أعلى الشاشة مباشرة، بلا فراغ */
+#mreader .rd-stage{padding-top:calc(env(safe-area-inset-top,0px) + 2px)!important;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 2px)!important;align-items:stretch!important}
+#mreader .rd-stage>.rd-page{padding:0!important;height:100%;box-sizing:border-box}
+#mreader .rd-page .rd-ph{margin:0!important;padding-top:0!important;padding-bottom:0!important;min-height:22px;line-height:22px}
+#mreader .rd-page .rd-pf{margin-top:2px!important;margin-bottom:2px;height:34px!important;min-height:34px!important;align-items:center!important;display:flex!important}
+#mreader .rd-stage>.rd-page .mushaf.mqcf{padding-top:0!important;padding-bottom:0!important}
+#mreader .rd-stage .rd-page .mushaf.mqcf{margin-top:0!important;margin-bottom:auto!important}
+#mreader .rd-stage .rd-page .mushaf.mqcf.q-open{margin-top:auto!important;margin-bottom:auto!important}
 </style>
 </head>
 <body>
