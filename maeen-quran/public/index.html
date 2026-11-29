@@ -2515,6 +2515,31 @@ main h2,.card-h h2,.card h2{font-weight:700;font-size:1.25rem}
 /* وزن سطور المصحف على نسب آية: سطر = 2em وعرض النص ~93% */
 #mreader .rd-page .mushaf.mqcf{padding-inline:6px!important;margin-block:auto}
 #mreader .mushaf.mqcf .ql,#mreader .mushaf.mqcf .sura-h.qh{height:2em!important}
+/* ===== مطابقة مقاسات مصحف آية (رأس/تذييل/شريط سفلي) ===== */
+#mreader .rd-page .mushaf.mqcf{padding-inline:1px!important}
+#mreader .rd-page .rd-ph{font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,sans-serif!important;font-size:15px!important;font-weight:700;color:#8e8e93;padding-inline:12px!important}
+#mreader .rd-page .rd-pf{padding-inline:25px!important;margin-top:3px!important}
+#mreader .rd-pn{position:relative;isolation:isolate;height:24px;box-sizing:border-box;padding:0 16px!important;gap:30px!important;border:1.5px solid #77777c!important;background:#1c1c1e!important;color:#f2f2f7!important;font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,sans-serif!important;font-size:15px!important;line-height:1!important;min-width:44px}
+#mreader .rd-pn b{font-weight:700}
+#mreader .rd-pn i{font-size:15px!important;opacity:1!important;font-weight:700}
+#mreader .rd-pn::before,#mreader .rd-pn::after{content:"";position:absolute;z-index:-1;pointer-events:none;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
+#mreader .rd-pn::before{inset:-6px -13px;background:#5a5a5f}
+#mreader .rd-pn::after{inset:-5px -11.5px;background:#0b0b0c}
+#mreader .rd-bot{gap:8px!important;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important}
+#mreader .rd-player{width:calc(100% - 38px)!important}
+#mreader .rd-player>*{min-height:47px;box-sizing:border-box}
+#mreader .rd-strip-row{width:calc(100% - 36px)!important;gap:9px!important}
+#mreader .rd-strip-row .rd-bk{order:1!important}
+#mreader .rd-strip-row .rd-sbtn{order:3!important}
+#mreader .rd-strip-row .rd-sbtn,#mreader .rd-strip-row .rd-bk{width:46px!important;height:46px!important;flex:none}
+#mreader .rd-strip{height:47px;box-sizing:border-box;align-items:center;padding:0 8px!important;gap:6px!important}
+#mreader .rd-th{width:23px!important;height:30px!important;border-radius:6px!important;padding:3px!important}
+#mreader .rd-thl{width:13px!important;height:16px!important}
+#mreader .rd-th.cur{width:26px!important;height:35px!important;padding:3px 2px 2px!important}
+#mreader .rd-th.cur .rd-thl{height:12px!important;width:14px!important}
+#mreader .rd-th.cur b{font-size:10px!important}
+#mreader .rd-page .rd-ph{margin-top:21px!important;margin-bottom:6px!important}
+#mreader .rd-player{padding:0!important}
 </style>
 </head>
 <body>
