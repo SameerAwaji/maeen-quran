@@ -1453,9 +1453,9 @@ const FORMS={
     if(fd.get("markJuz")&&d.score>=70&&d.juzFrom){const s=get("members",d.studentId);const mp={...(s.hifzMap||{})};const a=Math.min(d.juzFrom,d.juzTo||d.juzFrom),b=Math.max(d.juzFrom,d.juzTo||d.juzFrom);for(let j=a;j<=b;j++)mp[j]="x";patch("members",s.id,{hifzMap:mp})}
     toast("حُفظ الاختبار")},
   cert:fd=>{put("certs","z"+gen(),{studentId:modalCtx.sid,title:fd.get("title"),body:fd.get("body"),date:fd.get("date")||today(),signer:fd.get("signer"),issuedBy:me().id});toast("أُصدرت الشهادة، ويراها الطالب وولي الأمر")},
-  recit:async fd=>{const m=me();let file=fd.get("file");if((!file||!file.size)&&REC.blob){const ext=/mp4/.test(REC.blob.type)?"m4a":/ogg/.test(REC.blob.type)?"ogg":"webm";file=new File([REC.blob],`tasmee-${today()}.${ext}`,{type:REC.blob.type})}const d={studentId:m.id,teacherId:m.teacherId||"",date:today(),createdAt:new Date().toISOString(),title:fd.get("title"),note:fd.get("note"),status:"pending"};
-    if(file&&file.size){if(!ASSETS){toast("رفع الملفات غير متاح لحسابك","err");throw new Error("no assets")}toast("جاري رفع التسجيل…");try{const r=await ASSETS.upload(file);d.fileUrl=r.url;d.fileId=r.id;d.fileName=file.name}catch(e){toast("تعذّر رفع الملف: "+(e&&e.code||""),"err");throw e}}
-    else if(MODE!=="demo"){toast("سجّل تسميعك أو اختر ملف الصوت","err");throw new Error("no file")}
+  recit:async fd=>{const m=me();let file=fd.get("file");if((!file||!file.size)&&REC.blob){const vb=/^video\//.test(REC.blob.type);const ext=vb?(/mp4/.test(REC.blob.type)?"mp4":"webm"):/mp4/.test(REC.blob.type)?"m4a":/ogg/.test(REC.blob.type)?"ogg":"webm";file=new File([REC.blob],`tasmee-${today()}.${ext}`,{type:REC.blob.type})}const lk=String(fd.get("link")||"").trim();if(lk&&!/^https:\/\/\S+$/i.test(lk)){toast("الرابط لازم يبدأ بـ https://","err");throw new Error("bad link")}const d={studentId:m.id,teacherId:m.teacherId||"",date:today(),createdAt:new Date().toISOString(),title:fd.get("title"),note:fd.get("note"),status:"pending"};if(lk)d.link=lk;
+    if(file&&file.size){if(!ASSETS){toast("رفع الملفات غير متاح لحسابك","err");throw new Error("no assets")}toast("جاري رفع التسجيل…");try{const isV=/^video\//.test(file.type||"")||/\.(mp4|webm|mov)$/i.test(file.name);const r=await ASSETS.upload(file,isV?{ttl:90*86400}:undefined);d.fileUrl=r.url;d.fileId=r.id;d.fileName=file.name;if(isV)d.kind="video"}catch(e){toast("تعذّر رفع الملف: "+(e&&e.code||""),"err");throw e}}
+    else if(!lk&&MODE!=="demo"){toast("سجّل تسميعك بالصوت أو الفيديو، أو اختر ملف الصوت، أو ضع رابطاً","err");throw new Error("no file")}
     put("recits","r"+gen(),d);if(REC.url)A.recDiscard();toast("أُرسل التسميع لمعلمك")},
   recitReview:fd=>{patch("recits",modalCtx.id,{status:"reviewed",grade:n0(fd.get("grade"))||null,errs:n0(fd.get("errs")),tanbih:n0(fd.get("tanbih")),talqin:n0(fd.get("talqin")),feedback:fd.get("feedback"),reviewedBy:me().id,reviewedAt:new Date().toISOString()});toast("حُفظ التقييم")},
   msgs:fd=>{patch("members",modalCtx.sid,{msgStudent:fd.get("msgStudent").trim(),msgParent:fd.get("msgParent").trim()});toast("حُفظت الملاحظات")},
@@ -1663,22 +1663,30 @@ function badges(sid){
 function badgesHTML(sid,title){const b=badges(sid);if(!b.length)return"";return `<div class="card"><div class="card-h"><h2>${title||"الأوسمة"}</h2></div><div class="badges">${b.map(([t,h])=>`<span class="badge"><i aria-hidden="true">✦</i><span><b>${esc(t)}</b><small>${esc(h)}</small></span></span>`).join("")}</div></div>`}
 
 /* ============ التسميع الصوتي ============ */
+/* حذف فيديوهات التسميع تلقائياً بعد ٣٠ يوماً من تقييمها (من جهاز الطالب صاحب الملف) */
+async function recPurge(){const m=me();if(!m||!SB||MODE==="demo")return;const lim=Date.now()-30*864e5;
+  for(const r of (S.recits||[]).filter(r=>r.studentId===m.id&&r.fileId&&(r.kind==="video"||/\.(mp4|webm|mov)$/i.test(r.fileName||""))&&r.status==="reviewed"&&r.reviewedAt&&Date.parse(r.reviewedAt)<lim)){
+    try{const x=await SB.storage.from("files").remove([r.fileId]);if(x&&x.error)continue;patch("recits",r.id,{fileUrl:null,fileId:null,expired:true})}catch(_){}}}
 const recitsOf=sid=>S.recits.filter(r=>r.studentId===sid).sort((a,b)=>(a.createdAt||a.date)<(b.createdAt||b.date)?1:-1);
+const recitIsVid=r=>r.kind==="video"||/\.(mp4|webm|mov)$/i.test(r.fileName||"");
+function recitMedia(r,lazy){const lk=r.link&&/^https:\/\//i.test(r.link)?`<a class="btn sm" href="${esc(r.link)}" target="_blank" rel="noopener noreferrer">فتح الرابط الخارجي ↗</a>`:"";
+  const m=r.fileUrl?(recitIsVid(r)?`<video class="rec-vid" controls playsinline preload="metadata" src="${esc(r.fileUrl)}"></video>`:`<audio controls preload="${lazy?"none":"auto"}" src="${esc(r.fileUrl)}" style="width:100%"></audio>`):r.expired?`<div class="hint">حُذف الفيديو تلقائياً بعد ٣٠ يوماً من تقييمه</div>`:lk?"":`<div class="hint">ملف تجريبي بدون صوت</div>`;
+  return m+(lk?`<div class="row" style="margin-top:6px">${lk}</div>`:"")}
 function recitItem(r,staff){
   const st=r.status==="reviewed";
   return `<div class="lesson"><div class="row between"><div><b>${esc(r.title||"تسميع")}</b>${staff?` · <span class="muted">${esc(nameOf(r.studentId))}</span>`:""}<div class="small muted">${fmtShort(r.date)}${r.note?" · "+esc(r.note):""}</div></div><div class="row"><span class="pill ${st?"p-ok":"p-warn"}">${st?"قُيّم":"بانتظار التقييم"}</span>${st&&n0(r.grade)?`<span class="pill ${gradeCls(r.grade)}">${gradeTxt(r.grade)}</span>`:""}${staff?`<button class="btn sm ${st?"":"pri"}" data-act="reviewRecit" data-id="${r.id}">${st?"تعديل التقييم":"استماع وتقييم"}</button>`:""}</div></div>
-  ${r.fileUrl?`<audio controls preload="none" src="${esc(r.fileUrl)}" style="width:100%"></audio>`:`<div class="hint">ملف تجريبي بدون صوت</div>`}
+  ${recitMedia(r,true)}
   ${st&&(r.feedback||errShort(r)!=="—")?`<div class="small"><b>ملاحظات المعلم:</b> ${esc(r.feedback||"")}${errShort(r)!=="—"?" · "+errShort(r):""}</div>`:""}</div>`;
 }
 function reciteView(m){
   const L=recitsOf(m.id);
-  return `<div class="hero"><div><h1>التسميع الصوتي</h1><div class="date">سجّل تسميعك بالجوال وارفعه، ويستمع له معلمك ويقيّمه.</div></div></div>
-  <div class="card"><h2 style="margin-bottom:10px">تسميع جديد</h2>${ASSETS||MODE==="demo"?`<form class="stack" data-form="recit">${recUI()}<div class="fg">${fld("المقطع المسمَّع",inp("title","","text","required placeholder='مثال: سورة الملك 1–15'"))}${fld("ملف الصوت",`<input type="file" name="file" id="f-rfile" accept="audio/*">`,"سجّل بتطبيق التسجيل في جوالك ثم اختر الملف، حتى 20 ميجابايت.")}</div>${fld("ملاحظة لمعلمك (اختياري)",inp("note",""))}<div><button class="btn pri">إرسال التسميع</button></div></form>`:`<p class="muted">رفع الملفات غير متاح لحسابك حالياً. اطلب من المشرف منحك صلاحية «مساهم» أو أعلى على المنصة.</p>`}</div>
+  return `<div class="hero"><div><h1>التسميع الصوتي والمرئي</h1><div class="date">سجّل تسميعك بالصوت أو الفيديو، أو ضع رابطاً خارجياً، ويقيّمه معلمك.</div></div></div>
+  <div class="card"><h2 style="margin-bottom:10px">تسميع جديد</h2>${ASSETS||MODE==="demo"?`<form class="stack" data-form="recit">${recUI()}<div class="fg">${fld("المقطع المسمَّع",inp("title","","text","required placeholder='مثال: سورة الملك 1–15'"))}${fld("ملف الصوت (اختياري)",`<input type="file" name="file" id="f-rfile" accept="audio/*">`,"أو سجّل بتطبيق التسجيل في جوالك ثم اختر الملف، حتى 20 ميجابايت.")}</div>${fld("رابط خارجي (اختياري)",`<input type="url" name="link" inputmode="url" placeholder="https://…" dir="ltr">`,"إذا صوّرت تسميعك خارج المنصة: ارفعه على يوتيوب (غير مدرج) أو Google Drive وضع الرابط هنا.")}${fld("ملاحظة لمعلمك (اختياري)",inp("note",""))}<div><button class="btn pri">إرسال التسميع</button></div></form>`:`<p class="muted">رفع الملفات غير متاح لحسابك حالياً. اطلب من المشرف منحك صلاحية «مساهم» أو أعلى على المنصة.</p>`}</div>
   <div class="stack">${L.length?L.map(r=>recitItem(r,false)).join(""):empty("لم ترسل أي تسميع صوتي بعد.")}</div>`;
 }
 function recitReviewForm(r){
   const body=`<p><b>${esc(nameOf(r.studentId))}</b> · ${esc(r.title||"")} · <span class="muted">${fmtShort(r.date)}</span></p>${r.note?`<p class="small muted">ملاحظة الطالب: ${esc(r.note)}</p>`:""}
-  ${r.fileUrl?`<audio controls src="${esc(r.fileUrl)}" style="width:100%"></audio>`:`<p class="hint">ملف تجريبي بدون صوت</p>`}
+  ${recitMedia(r,false)}
   <div class="fg">${fld("التقدير",gradeSel("grade",r.grade))}${errFields(r)}</div>
   ${fld("ملاحظاتك للطالب",`<textarea name="feedback" id="f-feedback">${esc(r.feedback||"")}</textarea>`)}`;
   openModal("تقييم التسميع الصوتي",body,"recitReview",{id:r.id},"حفظ التقييم",`<button type="button" class="btn danger" data-act="delRecit" data-id="${r.id}">حذف</button>`);
@@ -3390,9 +3398,11 @@ const photoCtl=x=>`<label class="btn sm">${ICON.cam} ${x.photo?"تغيير ال�
 const REC={};
 const recTime=()=>{const s=Math.floor((Date.now()-(REC.t0||Date.now()))/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`};
 function recUI(){if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder))return"";
-  if(REC.mr&&REC.mr.state==="recording")return `<div class="rec on"><span class="rec-dot" aria-hidden="true"></span><b class="num" id="rec-t">${recTime()}</b><span class="small muted grow">جاري التسجيل…</span><button type="button" class="btn sm danger" data-act="recStop">إيقاف</button></div>`;
-  if(REC.url)return `<div class="rec done"><audio controls src="${REC.url}"></audio><button type="button" class="btn sm ghost" data-act="recDiscard">حذف وإعادة التسجيل</button></div>`;
-  return `<div class="rec"><button type="button" class="btn pri" data-act="recStart">${ICON.mic} سجّل الآن</button><span class="hint">أو اختر ملفاً صوتياً من جهازك بالأسفل</span></div>`}
+  const V=REC.kind==="video";
+  if(REC.mr&&REC.mr.state==="recording"){if(V)setTimeout(()=>{const v=document.getElementById("rec-live");if(v&&v.srcObject!==REC.st){v.srcObject=REC.st;v.play().catch(()=>{})}},0);
+    return `${V?`<video id="rec-live" class="rec-vid live" autoplay muted playsinline></video>`:""}<div class="rec on"><span class="rec-dot" aria-hidden="true"></span><b class="num" id="rec-t">${recTime()}</b><span class="small muted grow">${V?"جاري تصوير الفيديو… (حتى ٣ دقائق)":"جاري التسجيل…"}</span><button type="button" class="btn sm danger" data-act="recStop">إيقاف</button></div>`}
+  if(REC.url)return `<div class="rec done">${V?`<video class="rec-vid" controls playsinline src="${REC.url}"></video>`:`<audio controls src="${REC.url}"></audio>`}<button type="button" class="btn sm ghost" data-act="recDiscard">حذف وإعادة التسجيل</button></div>`;
+  return `<div class="rec rec-pick"><button type="button" class="btn pri" data-act="recStart">${ICON.mic} سجّل صوتاً</button><button type="button" class="btn" data-act="recStart" data-v="video"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg> سجّل فيديو</button><span class="hint">الفيديو تصوّره من هنا (حتى ٣ دقائق)، أو ضع رابطاً خارجياً بالأسفل</span></div>`}
 
 /* ============ الاستماع للتلاوة ============ */
 const RECITERS=[["Husary_128kbps","محمود خليل الحصري"],["Husary_Muallim_128kbps","الحصري (المصحف المعلّم)"],["Minshawy_Murattal_128kbps","محمد صديق المنشاوي"],["Alafasy_128kbps","مشاري العفاسي"]];
@@ -3497,12 +3507,12 @@ Object.assign(CH,{
 });
 Object.assign(A,{
   photoDel:el=>{patch("members",el.dataset.id,{photo:""});toast("أُزيلت الصورة")},
-  recStart:async()=>{try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const mt=["audio/webm;codecs=opus","audio/mp4","audio/webm","audio/ogg"].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||"";
-    const mr=new MediaRecorder(st,mt?{mimeType:mt}:undefined);REC.chunks=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)REC.chunks.push(e.data)};
-    mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());clearInterval(REC.tm);REC.blob=new Blob(REC.chunks,{type:mr.mimeType||"audio/webm"});REC.url=URL.createObjectURL(REC.blob);render()};
-    REC.mr=mr;REC.t0=Date.now();mr.start(1000);REC.tm=setInterval(()=>{const e=document.getElementById("rec-t");if(e)e.textContent=recTime();if(Date.now()-REC.t0>20*60000)A.recStop()},500);render()}catch(e){toast("لم يُسمح باستخدام الميكروفون. فعّله من إعدادات المتصفح ثم أعد المحاولة.","err")}},
+  recStart:async el=>{const V=!!(el&&el.dataset&&el.dataset.v==="video");try{const st=await navigator.mediaDevices.getUserMedia(V?{audio:true,video:{facingMode:"user",width:{ideal:640},height:{ideal:480},frameRate:{ideal:24,max:30}}}:{audio:true});const mt=(V?["video/mp4;codecs=avc1,mp4a","video/mp4","video/webm;codecs=vp8,opus","video/webm"]:["audio/webm;codecs=opus","audio/mp4","audio/webm","audio/ogg"]).find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||"";
+    REC.kind=V?"video":"audio";REC.st=st;const mo=mt?{mimeType:mt}:{};if(V){mo.videoBitsPerSecond=600000;mo.audioBitsPerSecond=64000}const mr=new MediaRecorder(st,mo);REC.chunks=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)REC.chunks.push(e.data)};
+    mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());clearInterval(REC.tm);REC.blob=new Blob(REC.chunks,{type:mr.mimeType||(V?"video/webm":"audio/webm")});REC.st=null;REC.url=URL.createObjectURL(REC.blob);render()};
+    REC.mr=mr;REC.t0=Date.now();mr.start(1000);REC.tm=setInterval(()=>{const e=document.getElementById("rec-t");if(e)e.textContent=recTime();if(Date.now()-REC.t0>(V?180000:20*60000))A.recStop()},500);render()}catch(e){toast(V?"لم يُسمح باستخدام الكاميرا أو الميكروفون. فعّلهما من إعدادات المتصفح ثم أعد المحاولة.":"لم يُسمح باستخدام الميكروفون. فعّله من إعدادات المتصفح ثم أعد المحاولة.","err")}},
   recStop:()=>{if(REC.mr&&REC.mr.state==="recording")REC.mr.stop()},
-  recDiscard:()=>{if(REC.mr&&REC.mr.state==="recording"){REC.mr.onstop=null;REC.mr.stop()}clearInterval(REC.tm);if(REC.url)URL.revokeObjectURL(REC.url);Object.keys(REC).forEach(k=>delete REC[k]);render()},
+  recDiscard:()=>{if(REC.mr&&REC.mr.state==="recording"){REC.mr.onstop=null;REC.mr.stop()}if(REC.st)try{REC.st.getTracks().forEach(t=>t.stop())}catch(_){}clearInterval(REC.tm);if(REC.url)URL.revokeObjectURL(REC.url);Object.keys(REC).forEach(k=>delete REC[k]);render()},
   plTask:el=>plPlay(ayRange(el.dataset.s,el.dataset.f,el.dataset.t),`سورة ${SN(+el.dataset.s)}`),
   plPage:()=>{if(!Q)return;const pg=ui.mpage||1;const f=Q.p[pg-1],t=(pg<604?Q.p[pg]:Q.v.length)-1;const L=[];for(let g=f;g<=t;g++){const[si,a]=sa(g);L.push([si+1,a])}plPlay(L,`الصفحة ${pg}`)},
   plRep:()=>{PL.rep=PL.rep===1?3:PL.rep===3?5:1;PL.r=0;plBar()},
@@ -3746,14 +3756,14 @@ async function startSession(sess){
   const timer=setTimeout(()=>{if(READY.size<COLS.length){SLOW=true;render()}},10000);
   try{const{data,error}=await SB.rpc("has_director");OWNER=error?false:!data}catch(e){OWNER=false}
   offLoadQueue();
-  ASSETS={async upload(file){
+  ASSETS={async upload(file,opt){
     if(file.size>20*1024*1024)throw{code:"الملف أكبر من 20 ميجابايت"};
     const ext=(String(file.name).split(".").pop()||"bin").replace(/[^a-z0-9]/gi,"").slice(0,8)||"bin";
     const path=`${UID}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}.${ext}`;
     const up=await SB.storage.from("files").upload(path,file,{contentType:file.type||"application/octet-stream",upsert:false});if(up.error)throw{code:up.error.message};
-    const sg=await SB.storage.from("files").createSignedUrl(path,60*60*24*365*2);if(sg.error)throw{code:sg.error.message};
+    const sg=await SB.storage.from("files").createSignedUrl(path,(opt&&opt.ttl)||60*60*24*365*2);if(sg.error)throw{code:sg.error.message};
     return{id:path,url:sg.data.signedUrl}}};
-  await reloadAll();subscribe();clearTimeout(timer);SLOW=false;COLS.forEach(c=>READY.add(c));licPing();
+  await reloadAll();subscribe();clearTimeout(timer);SLOW=false;setTimeout(()=>{try{recPurge()}catch(_){}},6000);COLS.forEach(c=>READY.add(c));licPing();
   if(notifOn())setTimeout(pushSubscribe,2000);offBar();
   const h=location.hash.slice(1);if(h&&!/access_token|type=/.test(h))ui.view=h;
   render();
