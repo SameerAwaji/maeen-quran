@@ -2977,17 +2977,19 @@ function fePanel(el){let p=document.getElementById("fe-panel");if(!el){if(p)p.re
   feSetPos(p,el)}
 function feGetPos(){if(ui.fePos)return ui.fePos;try{const x=JSON.parse(localStorage.getItem("fePos")||"null");if(x)ui.fePos=x}catch(e){}return ui.fePos||{mode:"auto"}}
 function feSavePos(o){ui.fePos=o;try{localStorage.setItem("fePos",JSON.stringify(o))}catch(e){}}
-function feSetPos(p,el){const pw=p.offsetWidth||260,ph=p.offsetHeight||300,P=feGetPos(),M=12;let left,top;
+/* حدود الشاشة الآمنة (شريط الساعة والبطارية وأسفل الآيفون) */
+function safeIn(){let d=document.getElementById("sa-probe");if(!d){d=document.createElement("div");d.id="sa-probe";d.style.cssText="position:fixed;inset:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)";document.body.appendChild(d)}const cs=getComputedStyle(d);const vv=window.visualViewport;return{t:parseFloat(cs.paddingTop)||0,b:parseFloat(cs.paddingBottom)||0,h:vv?vv.height:innerHeight}}
+function feSetPos(p,el){const pw=p.offsetWidth||260,ph=p.offsetHeight||300,P=feGetPos(),M=12;const SA=safeIn();const TT=Math.max(M,SA.t+8),BB=Math.max(M,SA.b+8),VH=SA.h;let left,top;
   if(P.mode==="free"){left=P.left;top=P.top}
   else if(P.mode==="r"){left=innerWidth-pw-M;top=90}
   else if(P.mode==="l"){left=M;top=90}
   else{const r=el?el.getBoundingClientRect():{left:innerWidth/2,right:innerWidth/2,top:120,bottom:120};const spaceL=r.left,spaceR=innerWidth-r.right;
     if(spaceL>=pw+2*M||spaceR>=pw+2*M){left=spaceL>spaceR?r.left-pw-M:r.right+M;top=r.top}
     else{left=(r.left+r.right)/2>innerWidth/2?M:innerWidth-pw-M;top=r.bottom+M+ph>innerHeight?Math.max(M,r.top-ph-M):r.bottom+M}}
-  left=Math.max(M,Math.min(innerWidth-pw-M,left));top=P.mode==="free"?Math.max(M,Math.min(innerHeight-120,top)):Math.max(M,Math.min(innerHeight-Math.min(ph,innerHeight-2*M)-M,top));p.style.left=left+"px";p.style.top=top+"px";p.style.maxHeight=Math.max(120,innerHeight-top-M)+"px"}
+  if(P.mode==="r"||P.mode==="l")top=Math.max(TT,90);left=Math.max(M,Math.min(innerWidth-pw-M,left));top=P.mode==="free"?Math.max(TT,Math.min(VH-BB-120,top)):Math.max(TT,Math.min(VH-Math.min(ph,VH-TT-BB)-BB,top));p.style.left=left+"px";p.style.top=top+"px";p.style.maxHeight=Math.max(120,VH-top-BB)+"px"}
 (function(){let pd=null;
 document.addEventListener("pointerdown",e=>{const h=e.target.closest&&e.target.closest("#fe-panel .fe-h");if(!h||e.target.closest("button"))return;const p=document.getElementById("fe-panel");const r=p.getBoundingClientRect();pd={p,dx:e.clientX-r.left,dy:e.clientY-r.top};e.preventDefault()});
-document.addEventListener("pointermove",e=>{if(!pd)return;const t=Math.max(0,Math.min(innerHeight-60,e.clientY-pd.dy));pd.p.style.left=Math.max(0,Math.min(innerWidth-pd.p.offsetWidth,e.clientX-pd.dx))+"px";pd.p.style.top=t+"px";pd.p.style.maxHeight=Math.max(120,innerHeight-t-12)+"px"});
+document.addEventListener("pointermove",e=>{if(!pd)return;const SA=safeIn();const t=Math.max(SA.t+8,Math.min(SA.h-SA.b-60,e.clientY-pd.dy));pd.p.style.left=Math.max(0,Math.min(innerWidth-pd.p.offsetWidth,e.clientX-pd.dx))+"px";pd.p.style.top=t+"px";pd.p.style.maxHeight=Math.max(120,SA.h-t-Math.max(12,SA.b+8))+"px"});
 document.addEventListener("pointerup",()=>{if(!pd)return;const r=pd.p.getBoundingClientRect();feSavePos({mode:"free",left:Math.round(r.left),top:Math.round(r.top)});pd=null});
 })();
 (function(){let hov=null,drag=null;

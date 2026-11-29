@@ -2707,6 +2707,11 @@ main.wrap:has(.auth-page){padding-top:8px!important;padding-bottom:16px!importan
 .npanel>:not(:first-child){min-height:0;overflow:auto}
 #mreader .rd-pick{max-height:min(60dvh,calc(var(--vvh,100dvh) - 120px));overflow:auto;overscroll-behavior:contain}
 #mreader .rd-sheet{max-height:var(--vvh,100dvh)}
+
+/* كل لوحة أو قائمة عائمة تبقى داخل المنطقة الآمنة (تحت شريط الساعة وفوق أسفل الآيفون) */
+.npanel{top:calc(62px + env(safe-area-inset-top,0px))!important;max-height:calc(var(--vvh,100dvh) - 90px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important}
+#fe-panel{max-width:calc(100vw - 24px)}
+#toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
 <body>
