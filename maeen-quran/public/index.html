@@ -2618,6 +2618,10 @@ body:has(#mreader.rd-embed .rd-pick){padding-bottom:340px!important}
 .tn-sw{display:flex;gap:8px;flex-wrap:wrap}
 .tn-swb{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.12)}
 .tn-swb.on{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--primary)}
+/* شريط التلاوة العام مخفي: يكفي مشغل المصحف */
+#qbar{display:none!important}
+/* مشغل التلاوة في منتصف أسفل المصحف */
+#mreader.rd-playing .rd-player{left:0!important;right:0!important;inset-inline:0!important;margin-inline:auto!important;width:calc(100% - 38px)!important;max-width:620px}
 </style>
 </head>
 <body>
