@@ -2466,6 +2466,22 @@ main h2,.card-h h2,.card h2{font-weight:700;font-size:1.25rem}
 #splash.out{opacity:0;visibility:hidden;pointer-events:none}
 @keyframes splIn{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
 @keyframes splPulse{0%,100%{opacity:1}50%{opacity:.72}}
+
+/* الإحصائيات بدون الخط الذهبي الجانبي */
+.stat::before{display:none!important}
+/* المؤذن وشريط الأذان */
+.zs-mz select{max-width:170px}
+.mz-list{display:grid;gap:6px;margin:8px 0}
+.mz-it{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:12px}
+.mz-add{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0 4px}
+.mz-add input[type=text]{flex:1;min-width:140px}
+.adhbar{position:fixed;z-index:90;inset-inline:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:var(--primary);color:var(--primary-ink,#fff);box-shadow:0 12px 30px rgba(0,0,0,.25);animation:dlgUp .25s ease}
+.adhbar b{flex:1;font-size:.9rem}
+.adhbar .btn{background:rgba(255,255,255,.16);color:inherit;border-color:transparent}
+
+.zs-mz>.row{display:flex!important;flex-direction:row!important;flex:none;align-items:center}
+.zs-mz select{width:150px;min-height:40px}
+.zs-mz .btn{width:44px;min-height:40px;padding:0}
 </style>
 </head>
 <body>
