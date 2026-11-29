@@ -4048,11 +4048,13 @@ document.addEventListener("change",e=>{const el=e.target.closest&&e.target.close
 
 /* شاشة البداية: تختفي بعد اكتمال التحميل، وتحفظ شعار البرنامج ولونه لفتح أسرع المرة الجاية */
 const SPL={t0:Date.now(),done:false};
-function splashTick(){if(SPL.done||MODE==="loading")return;SPL.done=true;const el=document.getElementById("splash");
-  try{const bg=(getComputedStyle(document.documentElement).getPropertyValue("--primary")||"").trim()||"#1f3559";const lg=logoMark();localStorage.setItem("maeen-splash",JSON.stringify({bg,logo:lg&&lg.length<400000?lg:""}))}catch(e){}
+function splashBg(){const b=brand();if(b.splashBg)return b.splashBg;if(b.primary&&/^#[0-9a-f]{6}$/i.test(b.primary)){const h=b.primary.slice(1);return "#"+[0,2,4].map(i=>Math.round(parseInt(h.substr(i,2),16)*.42).toString(16).padStart(2,"0")).join("")}return "#0d182b"}
+function splashReady(){if(MODE==="loading")return false;if(MODE==="live")return typeof READY!=="undefined"&&typeof COLS!=="undefined"&&READY.size>=COLS.length;return true}
+function splashTick(){if(SPL.done||!splashReady())return;SPL.done=true;const el=document.getElementById("splash");
+  try{const bg=splashBg();const lg=logoMark();localStorage.setItem("maeen-splash",JSON.stringify({bg,logo:lg&&lg.length<400000?lg:""}))}catch(e){}
   if(!el)return;setTimeout(()=>{el.classList.add("out");setTimeout(()=>el.remove(),500)},Math.max(0,700-(Date.now()-SPL.t0)))}
 {const _rs=render;render=function(){const r=_rs.apply(this,arguments);try{splashTick()}catch(e){}return r}}
-setTimeout(()=>{const el=document.getElementById("splash");if(el){el.classList.add("out");setTimeout(()=>el.remove(),500)}},12000);
+setTimeout(()=>{const el=document.getElementById("splash");if(el){el.classList.add("out");setTimeout(()=>el.remove(),500)}},25000);
 
 /* ============ الأذان: إشعار باسم الصلاة ووقتها، واختيار المؤذن، وزر إيقاف ============ */
 const adhList=()=>(cfg().adhans||[]).filter(a=>a&&a.url&&a.n);
