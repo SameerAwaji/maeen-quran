@@ -4294,5 +4294,10 @@ if(A.saveTasmee){const _st=A.saveTasmee;A.saveTasmee=()=>{const rid=ui.tmRecit;c
 
 /* النوافذ تتبع المساحة الظاهرة فعلاً (مع لوحة المفاتيح في الجوال) فلا تتجاوز الشاشة */
 (function(){const vv=window.visualViewport;if(!vv)return;const st=document.documentElement.style;const f=()=>{st.setProperty("--vvh",Math.round(vv.height)+"px");st.setProperty("--vvt",Math.round(vv.offsetTop)+"px")};vv.addEventListener("resize",f);vv.addEventListener("scroll",f);f()})();
+/* آيفون: بعد إغلاق الكيبورد أو قائمة الاختيار (select) يبقى الشريط السفلي مرفوعاً — نعيد حساب التخطيط */
+(function(){const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);if(!iOS)return;let t;
+  const fix=()=>{clearTimeout(t);t=setTimeout(()=>{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.type!=="checkbox"&&a.type!=="radio")return;const x=scrollX,y=scrollY;scrollTo(x,y+1);scrollTo(x,y);document.querySelectorAll(".tabbar").forEach(b=>{const d=b.style.display;b.style.display="none";void b.offsetHeight;b.style.display=d})},320)};
+  addEventListener("focusout",fix,true);document.addEventListener("change",e=>{if(e.target&&e.target.tagName==="SELECT")fix()},true);
+  if(window.visualViewport)visualViewport.addEventListener("resize",fix);addEventListener("pageshow",fix);addEventListener("orientationchange",fix);document.addEventListener("visibilitychange",()=>{if(!document.hidden)fix()})})();
 boot();
 
