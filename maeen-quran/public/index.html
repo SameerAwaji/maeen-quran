@@ -2698,6 +2698,15 @@ main.wrap:has(.auth-page){padding-top:8px!important;padding-bottom:16px!importan
 @media (min-width:900px){header.top nav.nav{flex-wrap:wrap;overflow:visible!important;row-gap:4px;-webkit-mask-image:none!important;mask-image:none!important}header.top nav.nav>:is(button,a){padding:6px 11px;font-size:15px}}
 
 .bk-st .mbar{display:block!important;width:100%;height:8px;min-height:8px}
+
+/* حدود آمنة لكل نافذة وقائمة منبثقة: لا تتجاوز ارتفاع الشاشة الظاهر */
+.modal{height:var(--vvh,100dvh)!important;top:var(--vvt,0px)!important;bottom:auto!important}
+.dlg{max-height:calc(var(--vvh,100dvh) - env(safe-area-inset-top,0px) - 12px)!important}
+@media (min-width:700px){.dlg{max-height:calc(var(--vvh,100dvh) - 40px)!important}}
+.npanel{max-height:calc(var(--vvh,100dvh) - 90px)!important}
+.npanel>:not(:first-child){min-height:0;overflow:auto}
+#mreader .rd-pick{max-height:min(60dvh,calc(var(--vvh,100dvh) - 120px));overflow:auto;overscroll-behavior:contain}
+#mreader .rd-sheet{max-height:var(--vvh,100dvh)}
 </style>
 </head>
 <body>
