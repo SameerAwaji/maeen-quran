@@ -2483,6 +2483,10 @@ main h2,.card-h h2,.card h2{font-weight:700;font-size:1.25rem}
 
 /* خط بطاقات الإحصائيات: لون قابل للتخصيص من الألوان */
 .stat::before{background:var(--statbar,var(--accent))}
+
+/* شاشة البداية: في منتصف الشاشة الظاهرة فعلاً، وشعار أصغر قليلاً */
+#splash{inset:auto 0 auto 0;top:0;height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center}
+#splash img{width:min(26vw,112px);height:min(26vw,112px);margin-top:calc(env(safe-area-inset-top,0px) * -.5)}
 </style>
 </head>
 <body>
