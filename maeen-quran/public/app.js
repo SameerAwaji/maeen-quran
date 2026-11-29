@@ -4026,19 +4026,19 @@ async function shRender(){const key=shKey();if(SH.key===key&&SH.blob)return SH.b
     /* التفسير */
     const TF=shTafs();const tfOk=RD.shF&&TF.length&&TF.every(x=>x[1]!==null&&x[1]!==undefined);const tfL=[];const TS=34;const SF='-apple-system,"SF Arabic","SF Pro Display","Segoe UI",Tahoma,sans-serif';
     if(RD.shF&&tfOk){c.font=`500 ${TS}px ${SF}`;TF.filter(x=>x[1]).forEach(([g,x])=>{let cur="";String((TF.length>1?"("+AR_D(sa(g)[1])+") ":"")+x).split(/\s+/).forEach(wd=>{const tt=cur?cur+" "+wd:wd;if(c.measureText(tt).width>CW&&cur){tfL.push(cur);cur=wd}else cur=tt});if(cur)tfL.push(cur);tfL.push("")})}
-    const LH=Math.round(FS*2);const FH=Math.round((W-2*80)*110/1000);const top=80;const textTop=top+FH+110;const tfTop=textTop+lines.length*LH+(tfL.length?40:0);const badge=RD.shB!==false;
-    const H=Math.round(tfTop+(tfL.length?60+tfL.length*Math.round(TS*1.75):0)+(badge?190:70));cv.width=W;cv.height=H;
+    const LH=Math.round(FS*2);const FH=Math.round((W-2*80)*112/1000);const top=80;const textTop=top+FH+110;const tfTop=textTop+lines.length*LH+(tfL.length?40:0);const badge=RD.shB!==false;
+    const H=Math.round(tfTop+(tfL.length?60+tfL.length*Math.round(TS*1.75):0)+(badge?183:70));cv.width=W;cv.height=H;
     c.fillStyle=C.bg;c.fillRect(0,0,W,H);c.direction="rtl";
     /* إطار اسم السورة */
     const fr=await shFrameImg(C,W-160,FH);if(fr)c.drawImage(fr,80,top,W-160,FH);
-    const sg=String.fromCharCode(0xF100+si);c.fillStyle=C.ink;c.textAlign="center";c.textBaseline="alphabetic";{c.font="100px 'QCF4_QBSML'";const m=c.measureText(sg);const iw=(m.actualBoundingBoxLeft+m.actualBoundingBoxRight)||m.width,ia=m.actualBoundingBoxAscent||70,id=m.actualBoundingBoxDescent||20;const fw=W-160;const k=Math.min(fw*.24/iw,FH*.56/(ia+id))*100;c.font=`${k}px 'QCF4_QBSML'`;c.fillText(sg,W/2,top+FH/2+(ia-id)*k/200)}
+    const sg=String.fromCharCode(0xF100+si);c.fillStyle=C.ink;c.textAlign="center";c.textBaseline="alphabetic";{c.font="100px 'QCF4_QBSML'";const m=c.measureText(sg);const iw=(m.actualBoundingBoxLeft+m.actualBoundingBoxRight)||m.width,ia=m.actualBoundingBoxAscent||70,id=m.actualBoundingBoxDescent||20;const fw=W-160;const k=Math.min(fw*.235/iw,FH*.68/(ia+id))*100;c.font=`${k}px 'QCF4_QBSML'`;c.fillText(sg,W/2,top+FH/2+(ia-id)*k/200)}
     /* الآيات */
     lines.forEach((L,i)=>{const y=textTop+i*LH+FS*.55;if(L.items){let x=W/2+L.w/2;L.items.forEach(it=>{c.font=`${FS}px '${it.font}'`;c.textAlign="right";c.fillText(it.ch,x,y);x-=it.w})}else{c.font=`${L.f}px 'KFGQPC Hafs','Amiri Quran',serif`;c.textAlign="center";c.fillText(L.txt,W/2,y)}});
     if(tfL.length){c.fillStyle=shMix(C.ink,C.bg,.45);c.fillRect(P,tfTop,CW,1.5);c.fillStyle=shMix(C.ink,C.bg,.85);c.font=`700 ${TS}px ${SF}`;c.textAlign="right";c.fillText((RTAF.find(r=>r[0]===RD.shF)||[,"التفسير"])[1],W-P,tfTop+56);c.font=`500 ${TS}px ${SF}`;c.fillStyle=shMix(C.ink,C.bg,.75);tfL.forEach((l,i)=>c.fillText(l,W-P,tfTop+56+(i+1)*Math.round(TS*1.75)))}
-    if(badge){const by=H-150;const lg=await new Promise(r=>{try{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=logoMark()}catch(e){r(null)}});
-      if(lg){const s=60,T=80;const x=W/2-T/2;c.save();c.beginPath();c.roundRect?c.roundRect(x,by-10,T,T,20):c.rect(x,by-10,T,T);c.fillStyle=shMix(C.ink,C.bg,.16);c.fill();
-        const g=shGray(lg,s,C);c.drawImage(g,W/2-s/2,by,s,s);c.restore()}
-      c.fillStyle=shMix(C.ink,C.bg,.5);c.font=`600 30px ${SF}`;c.textAlign="center";c.fillText("بواسطة "+PLATFORM_NAME,W/2,by+(lg?122:40))}
+    if(badge){const by=H-149;const lg=await new Promise(r=>{try{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=logoMark()}catch(e){r(null)}});
+      if(lg){const s=48,T=66;const x=W/2-T/2;c.save();c.beginPath();c.roundRect?c.roundRect(x,by-8,T,T,16):c.rect(x,by-8,T,T);c.fillStyle=shMix(C.ink,C.bg,.16);c.fill();
+        const g=shGray(lg,s,C);c.drawImage(g,W/2-s/2,by-8+(T-s)/2,s,s);c.restore()}
+      c.fillStyle=shMix(C.ink,C.bg,.38);c.font=`600 27px ${SF}`;c.textAlign="center";c.fillText("بواسطة "+PLATFORM_NAME,W/2,by+(lg?105:40))}
     const blob=await new Promise(r=>cv.toBlob(r,"image/png"));if(tok!==SH.tok)return null;if(SH.url)URL.revokeObjectURL(SH.url);SH.blob=blob;SH.url=blob?URL.createObjectURL(blob):null;SH.key=tfOk||!RD.shF?key:"";SH.busy=false;
     if(RD.on&&RD.sheet==="share"){const pv=document.querySelector("#mreader .sh-prev");if(pv&&SH.url)pv.innerHTML=`<img src="${SH.url}" alt="معاينة الصورة">`}
     if(RD.shF&&!tfOk)setTimeout(()=>{if(RD.on&&RD.sheet==="share")shRender()},700);return blob}
