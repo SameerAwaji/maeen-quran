@@ -2679,6 +2679,25 @@ main.wrap:has(.auth-page){padding-top:8px!important;padding-bottom:16px!importan
 /* الدخول برقم الجوال */
 .ph-alt{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:12px;text-align:center}
 .ph-alt>span{font-size:13px;color:var(--muted)}
+
+/* مسافات آمنة: لا يلتصق نص بزر ولا زر ببطاقة (جوال وكمبيوتر) */
+.card + .row,.card + .btn,.card + .stack > .row:first-child{margin-top:10px}
+:is(p,.hint,.small,.muted,.desc,.t) + :is(.row,.wk-act,.btn,a.btn){margin-top:10px}
+.card > :is(p,div:not(.card-h):not(.row):not(.list)) + .row{margin-top:12px}
+.bk-card{display:flex;flex-direction:column;gap:10px}.bk-card > *{margin:0}
+.bk-card .mbar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink,#888) 12%,transparent);overflow:hidden}.bk-card .mbar i{display:block;height:100%;background:var(--primary)}
+.row{row-gap:8px}
+
+.hb{row-gap:10px}
+.lesson .rng.row,.task .rng.row,.rng.row:has(.listen){margin-top:8px}
+.hint + :is(.dz-tpls,.grid,.stack,.list){margin-top:10px}
+
+.app-stack:has(>.subtabs)>*{grid-column:1/-1}
+
+/* شريط التنقل العلوي على الكمبيوتر: يلتف بدل ما يختفي جزء منه */
+@media (min-width:900px){header.top nav.nav{flex-wrap:wrap;overflow:visible!important;row-gap:4px;-webkit-mask-image:none!important;mask-image:none!important}header.top nav.nav>:is(button,a){padding:6px 11px;font-size:15px}}
+
+.bk-st .mbar{display:block!important;width:100%;height:8px;min-height:8px}
 </style>
 </head>
 <body>

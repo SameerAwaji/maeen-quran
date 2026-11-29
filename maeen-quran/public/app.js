@@ -4197,12 +4197,12 @@ function autoCerts(sid){const s=get("members",sid);if(!s)return[];const out=[];c
   const jz=Object.values(mp).filter(v=>v==="m"||v==="x").length;if(jz>=30)out.unshift({k:"khatm",title:"شهادة ختم حفظ القرآن الكريم",body:"لإتمامه حفظ كتاب الله تعالى كاملاً، جعله الله حجة له وشفيعاً"});
   if(s.track==="tilawa"&&totalPages(s)>=604)out.unshift({k:"tkhatm",title:"شهادة ختم القرآن الكريم تلاوةً",body:"لإتمامه ختم كتاب الله تعالى تلاوةً، تقبّل الله منه"});
   const seen=zls.get("acert:"+sid,{});let ch=false;out.forEach(c=>{if(!seen[c.k]){seen[c.k]=today();ch=true}c.date=seen[c.k]});if(ch)zls.set("acert:"+sid,seen);
-  return out.filter(c=>!S.certs.some(z=>z.studentId===sid&&z.title===c.title))}
+  const nz=t=>String(t||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/\s+/g," ").trim();return out.filter(c=>!S.certs.some(z=>z.studentId===sid&&nz(z.title)===nz(c.title)))}
 function autoCertsHTML(sid){const L=autoCerts(sid);if(!L.length)return"";return `<div class="grid g3">${L.map(c=>`<div class="cert-card"><div class="cert-ic">${STAR}</div><div style="min-width:0;flex:1"><b>${esc(c.title)}</b><div class="small muted">إنجاز تلقائي · ${fmtShort(c.date)}</div></div><div class="row"><button class="btn sm pri" data-act="acertDl" data-id="${sid}" data-k="${c.k}">تحميل</button></div></div>`).join("")}</div>`}
 A.acertDl=async el=>{const sid=el.dataset.id;const c=autoCerts(sid).find(x=>x.k===el.dataset.k);if(!c)return;const s=get("members",sid);const o={...c,studentId:sid,issuedBy:s&&s.teacherId,signer:s&&nameOf(s.teacherId)};toast("جاري تجهيز الشهادة…");const blob=await certBlob(o);const name=`شهادة-${(s&&s.name||"").replace(/\s+/g,"-")}.png`;
   if(DL){try{await DL.save({filename:name,data:blob});return}catch(e){if(e&&e.code==="declined")return}}const url=URL.createObjectURL(blob);openModal(esc(c.title),`<img src="${url}" alt="الشهادة" style="width:100%;border-radius:8px;border:1px solid var(--line)"><div class="row" style="margin-top:10px;justify-content:center"><button type="button" class="btn pri" data-act="acertShare" data-url="${url}" data-n="${esc(name)}">مشاركة أو حفظ</button></div><p class="hint">أو اضغط مطولاً على الصورة لحفظها</p>`,"noop",{},"إغلاق")};
 A.acertShare=async el=>{try{const b=await (await fetch(el.dataset.url)).blob();const f=new File([b],el.dataset.n,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==="AbortError")return}const a=document.createElement("a");a.href=el.dataset.url;a.download=el.dataset.n;a.click()};
-function acertCelebrate(m){try{const L=autoCerts(m.id);const k="acel:"+m.id;const done=zls.get(k,[]);const nw=L.find(c=>!done.includes(c.k));if(nw){zls.set(k,[...done,...L.map(c=>c.k)]);if(done.length||L.length===1)setTimeout(()=>{try{celebrate(`مبارك! ${nw.title.replace("شهادة ","")}`)}catch(e){}},600)}}catch(e){}}
+function acertCelebrate(m){try{const L=autoCerts(m.id);const k="acel:"+m.id;if(zls.get(k,null)==null){zls.set(k,L.map(c=>c.k));return}const done=zls.get(k,[]);const nw=L.find(c=>!done.includes(c.k));if(nw){zls.set(k,[...done,...L.map(c=>c.k)]);setTimeout(()=>{try{celebrate(`مبارك! ${nw.title.replace("شهادة ","")}`)}catch(e){}},600)}}catch(e){}}
 
 /* ٣) مراجعة الأخطاء بالبطاقات: تُخفى الكلمة ثم تكشفها */
 function mkDeck(sid){let M={};try{M=heatMap(sid)}catch(e){}const ok=zls.get("mkok:"+sid,{});const lim=addDays(today(),-7);
@@ -4280,6 +4280,14 @@ if(typeof homeExtras==="function"){const _he=homeExtras;homeExtras=function(g,m,
 /* حفظ مواضع التسميع في تقييم التسميع المفتوح */
 if(A.saveTasmee){const _st=A.saveTasmee;A.saveTasmee=()=>{const rid=ui.tmRecit;const L=[];if(rid){try{Object.entries(ui.marks).forEach(([k,x])=>{if(!x)return;const[g,w]=k.split(":").map(Number);const[si,a]=sa(g);L.push({g,w,c:x.c,h:x.h,t:MT(x.t),word:wtext(g,w),sn:Q.s[si][0],a})})}catch(e){}}
   _st();if(rid&&L.length){const r=get("recits",rid);if(r){patch("recits",rid,{tanbih:n0(r.tanbih)+L.filter(x=>x.t==="t").length,talqin:n0(r.talqin)+L.filter(x=>x.t==="l").length,marks:[...(r.marks||[]),...L]});ui.tmRecit=null;toast("حُفظت المواضع وأُضيفت لتقييم التسميع");setTimeout(()=>{const r2=get("recits",rid);if(r2)recitReviewForm(r2)},500)}}}}
+
+
+/* الأزرار داخل الصفحة (تبويبات الطالب، الفلاتر…): الصفحة تبقى مكانها ولا تقفز لفوق */
+["stab","ctab","ptab","rtype","dmode","mType","mkf","nFilter","pday","schMode","trF","zadCat","pm","khPick"].forEach(k=>{const f=A[k];if(!f)return;A[k]=el=>{
+  const sel=el&&el.dataset&&el.dataset.v!=null?`[data-act="${k}"][data-v="${CSS.escape(el.dataset.v)}"]`:null;const t0=el&&el.getBoundingClientRect?el.getBoundingClientRect().top:null;const y0=scrollY;
+  document.body.style.minHeight=(y0+innerHeight)+"px";const r=f(el);
+  requestAnimationFrame(()=>{try{const n=sel&&document.querySelector(sel);if(n&&t0!=null){const dy=n.getBoundingClientRect().top-t0;if(Math.abs(dy)>1)scrollTo({top:scrollY+dy,behavior:"instant"})}else if(scrollY!==y0)scrollTo({top:y0,behavior:"instant"})}catch(e){}});return r}});
+{const _go=go;go=function(v){document.body.style.minHeight="";const r=_go(v);try{window.scrollTo({top:0,behavior:"instant"})}catch(e){}return r}}
 
 boot();
 
