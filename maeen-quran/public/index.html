@@ -2648,6 +2648,13 @@ main.wrap:has(.auth-page){padding-top:8px!important;padding-bottom:16px!importan
 
 /* مشغّل المصحف: يختفي مع أي نافذة (فهرس، تكرار…) ومع إخفاء الأزرار، ويرجع بالضغط على الشاشة */
 #mreader.rd-playing.rd-has-sheet .rd-player,#mreader.rd-playing.rd-hide .rd-player{display:none!important}
+
+/* تسميع بالفيديو */
+.rec-vid{width:100%;max-height:420px;border-radius:14px;background:#000;display:block;aspect-ratio:4/3;object-fit:contain}
+.rec-vid.live{transform:scaleX(-1);margin-bottom:8px}
+.rec.rec-pick{flex-wrap:wrap;gap:8px}
+.rec.rec-pick .hint{flex-basis:100%}
+.rec.done{flex-direction:column;align-items:stretch;gap:8px}
 </style>
 </head>
 <body>
