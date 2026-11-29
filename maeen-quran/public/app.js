@@ -4042,7 +4042,11 @@ Object.assign(RACT,{
   shGo:()=>{if((RD.shM||"img")==="txt"){const t=shText();try{if(navigator.share){navigator.share({text:t}).catch(()=>{});return}}catch(e){}copy(t);return}
     if(!SH.blob||SH.key!==shKey()){toast("لحظة، جاري تجهيز الصورة…");shRender().then(()=>toast("الصورة جاهزة، اضغط مشاركة"));return}
     const f=shFile();try{if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}}catch(e){}shDownload()},
-  shSave:()=>{if(!SH.blob||SH.key!==shKey()){toast("لحظة، جاري تجهيز الصورة…");shRender().then(()=>shDownload());return}const f=shFile();try{if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});toast("اختر «حفظ الصورة» من القائمة");return}}catch(e){}shDownload()}});
+  shSave:()=>{const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+    if(!SH.blob||SH.key!==shKey()){toast("لحظة، جاري تجهيز الصورة…");shRender().then(()=>{if(ios)shPhoto();else shDownload()});return}
+    if(ios){const f=shFile();try{if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});toast("اختر «حفظ الصورة» لتنحفظ في ألبوم الصور");return}}catch(e){}shPhoto();return}shDownload()}});
+/* على الآيفون: عرض الصورة كاملة والضغط المطوّل عليها يعطي «حفظ في الصور» */
+function shPhoto(){if(!SH.url)return;let o=document.getElementById("sh-photo");if(o)o.remove();o=document.createElement("div");o.id="sh-photo";o.className="sh-photo";o.innerHTML=`<img src="${SH.url}" alt="صورة الآية"><p>اضغط مطوّلاً على الصورة واختر «حفظ في الصور»</p><button type="button" class="btn">إغلاق</button>`;o.querySelector("button").onclick=()=>o.remove();o.addEventListener("click",e=>{if(e.target===o)o.remove()});document.body.appendChild(o)}
 document.addEventListener("change",e=>{const el=e.target.closest&&e.target.closest('#mreader [data-rchange="shF"]');if(!el)return;RD.shF=el.value;shRefresh()},true);
 document.addEventListener("change",e=>{const el=e.target.closest&&e.target.closest('#mreader [data-rchange]');if(!el||RD.sheet!=="share"||!/^r[FT][SA]$/.test(el.dataset.rchange))return;setTimeout(()=>{SH.key="";shRender()},60)},true);
 
