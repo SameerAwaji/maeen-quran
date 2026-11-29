@@ -2730,6 +2730,13 @@ main.wrap:has(.auth-page){padding-top:8px!important;padding-bottom:16px!importan
 #mreader .rd-mkz.h::after{content:"";position:absolute;top:2px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:currentColor;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
 #mreader .rd-mkz.t{color:#b45309}#mreader .rd-mkz.l{color:#991b1b}
 #mreader.rd-embed .rd-pick{bottom:var(--emB,calc(76px + env(safe-area-inset-bottom,0px)))!important;max-height:calc(var(--vvh,100dvh) - var(--emB,90px) - 110px)!important;overflow-y:auto!important;overscroll-behavior:contain}
+
+/* وسم الحرف بين السطور (اختياري من إعدادات المصحف) */
+#mreader.mk-gap .rd-mkb{display:flex!important;transform:translate(-50%,-50%);padding:0 .45em;gap:.3em;border-radius:1em;line-height:1.35;box-shadow:0 1px 3px rgba(0,0,0,.35);z-index:3}
+#mreader.mk-gap .rd-mkb b{font-size:1.25em;line-height:1.2}
+#mreader.mk-gap .rd-mkb small{font-size:.85em}
+#mreader .rd-mkz{border-radius:3px}
+#mreader .rd-mkz.h::after{top:-5px;width:5px;height:5px;margin-left:-2.5px}
 </style>
 </head>
 <body>
