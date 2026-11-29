@@ -2724,6 +2724,12 @@ main.wrap:has(.auth-page){padding-top:8px!important;padding-bottom:16px!importan
 .pv-bar .btn{height:28px;min-height:0;padding:0 9px!important;font-size:.76rem;white-space:nowrap}
 .pv-bar .uh .btn{min-width:28px;padding:0 6px!important}
 }
+
+/* وسوم الخطأ داخل حدود الكلمة فقط — لا تغطي السطر الذي فوقها */
+#mreader .rd-mkb{display:none!important}
+#mreader .rd-mkz.h::after{content:"";position:absolute;top:2px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:currentColor;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+#mreader .rd-mkz.t{color:#b45309}#mreader .rd-mkz.l{color:#991b1b}
+#mreader.rd-embed .rd-pick{bottom:var(--emB,calc(76px + env(safe-area-inset-bottom,0px)))!important;max-height:calc(var(--vvh,100dvh) - var(--emB,90px) - 110px)!important;overflow-y:auto!important;overscroll-behavior:contain}
 </style>
 </head>
 <body>
