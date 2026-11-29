@@ -2603,6 +2603,11 @@ body.rd-open #mreader .rd-sb,body.rd-open #mreader .rd-sheet,body.rd-open #mread
 #mreader .rp-card .rp-x{order:3}
 #mreader .rp-card .rp-t{order:2;flex:1;text-align:center}
 #mreader .rp-card .rp-sp{order:1;width:40px;flex:none}
+/* المصحف المدمج: لوحة تحديد الأخطاء ثابتة أسفل الشاشة، والصفحة تنسحب لفوق حتى ما تغطي الآية المحددة */
+#mreader.rd-embed:has(.rd-pick){transform:none!important;contain:none!important}
+#mreader.rd-embed .rd-pick{position:fixed!important;left:8px!important;right:8px!important;top:auto!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;z-index:96!important;max-width:620px;margin:0 auto}
+body:has(#mreader.rd-embed .rd-pick){padding-bottom:340px!important}
+#mreader.rd-embed .rd-sheet{top:var(--emT,calc(96px + env(safe-area-inset-top,0px)))!important;bottom:var(--emB,calc(76px + env(safe-area-inset-bottom,0px)))!important}
 </style>
 </head>
 <body>
