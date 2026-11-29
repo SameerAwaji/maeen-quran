@@ -2487,6 +2487,14 @@ main h2,.card-h h2,.card h2{font-weight:700;font-size:1.25rem}
 /* شاشة البداية: في منتصف الشاشة الظاهرة فعلاً، وشعار أصغر قليلاً */
 #splash{inset:auto 0 auto 0;top:0;height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center}
 #splash img{width:min(26vw,112px);height:min(26vw,112px);margin-top:calc(env(safe-area-inset-top,0px) * -.5)}
+
+.mz-it .grow{flex:1}.mz-ok{color:var(--ok);font-weight:700}
+.mz-it{flex-wrap:wrap}
+
+.mz-it{flex-wrap:nowrap!important}.mz-it .grow{min-width:0}.mz-it .btn,.mz-it label.btn{flex:none!important;width:auto!important;min-height:34px;padding:4px 12px}
+
+.mz-list .mz-it{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px}
+.mz-list .mz-it>.grow{display:block}
 </style>
 </head>
 <body>
