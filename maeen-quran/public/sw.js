@@ -1,7 +1,7 @@
 /* عامل الخدمة: يعمل الموقع بدون إنترنت، ويستقبل الإشعارات والمنصة مقفلة */
-const V = "maeen-v8";
+const V = "maeen-v9";
 const FC = "maeen-mushaf-1"; // خطوط وصفحات المصحف والتفاسير: تبقى محفوظة حتى مع تحديث المنصة
-const SHELL = ["./", "index.html", "app.js", "config.js", "vendor/supabase.js", "manifest.webmanifest", "icon-192.png"];
+const SHELL = ["./", "index.html", "app.js", "config.js", "vendor/supabase.js", "manifest.webmanifest", "icon-192.png", "splash.js", "splash-logo.png"];
 const NET_FIRST = /\/(index\.html|app\.js|config\.js)?$/;
 
 self.addEventListener("install", e => {
