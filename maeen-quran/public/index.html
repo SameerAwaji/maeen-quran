@@ -2608,6 +2608,16 @@ body.rd-open #mreader .rd-sb,body.rd-open #mreader .rd-sheet,body.rd-open #mread
 #mreader.rd-embed .rd-pick{position:fixed!important;left:8px!important;right:8px!important;top:auto!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;z-index:96!important;max-width:620px;margin:0 auto}
 body:has(#mreader.rd-embed .rd-pick){padding-bottom:340px!important}
 #mreader.rd-embed .rd-sheet{top:var(--emT,calc(96px + env(safe-area-inset-top,0px)))!important;bottom:var(--emB,calc(76px + env(safe-area-inset-bottom,0px)))!important}
+.tn-brand{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.tn-brow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.tn-logo{width:96px;height:96px;border-radius:18px;border:1.5px dashed var(--line);display:grid;place-items:center;cursor:pointer;overflow:hidden;background:var(--surface-2);flex:none}
+.tn-logo img{width:100%;height:100%;object-fit:contain}
+.tn-logo img.tn-pick{cursor:crosshair;outline:3px solid var(--primary)}
+.tn-colors{display:flex;flex-direction:column;gap:8px;flex:1;min-width:200px}
+.tn-colors input[type=color]{width:46px;height:40px;padding:2px;border-radius:10px}
+.tn-sw{display:flex;gap:8px;flex-wrap:wrap}
+.tn-swb{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.12)}
+.tn-swb.on{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--primary)}
 </style>
 </head>
 <body>
