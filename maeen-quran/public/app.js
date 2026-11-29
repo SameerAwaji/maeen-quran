@@ -932,7 +932,7 @@ function settingsView(m){
   return `<h1>الإدارة</h1>
   <div class="grid g2">${prof}
   ${can(m,"settings.manage")?`<div class="card"><div class="card-h"><h2>الحلقة والخصوصية</h2></div><form class="stack" data-form="circleName" style="margin-bottom:10px"><div class="fg">${fld("اسم المنصة / البرنامج",inp("circleName",c.circleName,"text","required"),"يظهر أعلى الموقع. والحلقات نفسها تُدار من «الحلقات»")}${fld("اسم البرنامج / الفصل",inp("termName",c.termName,"text","placeholder='مثال: الفصل الأول 1448'"))}</div><div class="fg">${fld("بداية البرنامج",inp("termStart",c.termStart,"date"))}${fld("نهاية البرنامج",inp("termEnd",c.termEnd,"date"))}</div><span class="hint">تُستخدم في تقرير «كامل البرنامج».</span><div><button class="btn sm pri">حفظ</button></div></form>
-  ${sw("studentSeeGrades","إظهار التقديرات للطالب","تقدير الحفظ والمراجعة والأداء في سجله")}${sw("studentSeeNotes","إظهار ملاحظات المعلم للطالب")}${sw("studentSeeReport","إظهار التقرير الشهري للطالب")}${sw("parentsEnabled","تفعيل حسابات أولياء الأمور")}${sw("parentSeeReport","إظهار التقرير الكامل لولي الأمر")}${sw("parentSeeNotes","إظهار الملاحظات لولي الأمر")}${sw("showPoints","نظام النقاط","يظهر للطالب نقاطه الشهرية")}${sw("leaderboard","لوحة الشرف للطلاب","ترتيب الطلاب وأوائلهم ظاهر للطلاب وأولياء الأمور")}${sw("boardPoints","إظهار النقاط في لوحة الشرف","عند الإخفاء يظهر الترتيب فقط دون النقاط")}</div>`:""}</div>
+  ${sw("studentSeeGrades","إظهار التقديرات للطالب","تقدير الحفظ والمراجعة والأداء في سجله")}${sw("studentSeeNotes","إظهار ملاحظات المعلم للطالب")}${sw("studentSeeReport","إظهار التقرير الشهري للطالب")}${sw("parentsEnabled","تفعيل حسابات أولياء الأمور")}${sw("phoneAuth","الدخول والتسجيل برقم الجوال (رمز عبر واتساب)","فعّله فقط بعد ربط Twilio في Supabase ← Authentication ← Phone")}${sw("parentSeeReport","إظهار التقرير الكامل لولي الأمر")}${sw("parentSeeNotes","إظهار الملاحظات لولي الأمر")}${sw("showPoints","نظام النقاط","يظهر للطالب نقاطه الشهرية")}${sw("leaderboard","لوحة الشرف للطلاب","ترتيب الطلاب وأوائلهم ظاهر للطلاب وأولياء الأمور")}${sw("boardPoints","إظهار النقاط في لوحة الشرف","عند الإخفاء يظهر الترتيب فقط دون النقاط")}</div>`:""}</div>
   ${can(m,"settings.manage")?divAdminCard(m):""}
   ${isPA(m)?`<div class="card"><div class="card-h"><h2>مسؤول المنصة</h2><button class="btn sm pri" data-act="go" data-v="tenants">فتح الصفحة</button></div><p class="small muted">من هنا تضيف البرامج الجديدة (لكل برنامج هويته وقاعدة بياناته)، والتصميم والتخصيص كله من «التخصيص». لإضافة مسؤول منصة آخر: افتح بيانات العضو وفعّل «مسؤول المنصة».</p></div>`:""}
   ${can(m,"perms.manage")?`<div class="card"><div class="card-h"><h2>سلة المحذوفات</h2><button class="btn sm" data-act="go" data-v="trash">فتح السلة</button></div><p class="small muted">أي طالب أو سجل أو مهمة أو حلقة تُحذف تبقى 30 يوماً، ويمكن استرجاعها بضغطة.</p></div>`:""}
@@ -1687,6 +1687,7 @@ function reciteView(m){
 function recitReviewForm(r){
   const body=`<p><b>${esc(nameOf(r.studentId))}</b> · ${esc(r.title||"")} · <span class="muted">${fmtShort(r.date)}</span></p>${r.note?`<p class="small muted">ملاحظة الطالب: ${esc(r.note)}</p>`:""}
   ${recitMedia(r,false)}
+  <div class="row" style="margin:8px 0"><button type="button" class="btn sm" data-act="recitMushaf" data-id="${r.id}">📖 سجّل الأخطاء على المصحف</button>${(r.marks||[]).length?`<span class="small muted">${(r.marks||[]).length} موضعاً مسجّلاً على المصحف</span>`:""}</div>
   <div class="fg">${fld("التقدير",gradeSel("grade",r.grade))}${errFields(r)}</div>
   ${fld("ملاحظاتك للطالب",`<textarea name="feedback" id="f-feedback">${esc(r.feedback||"")}</textarea>`)}`;
   openModal("تقييم التسميع الصوتي",body,"recitReview",{id:r.id},"حفظ التقييم",`<button type="button" class="btn danger" data-act="delRecit" data-id="${r.id}">حذف</button>`);
@@ -3372,7 +3373,7 @@ function marksView(m,sid,embed){sid=sid||m.id;if(m&&m.role==="parent"&&!(m.child
   const rep={};all.forEach(x=>{const k=x.g+":"+x.w;(rep[k]=rep[k]||[]).push(x)});const R=Object.values(rep).filter(a=>a.length>1).sort((a,b)=>b.length-a.length).slice(0,8);
   const show=x=>f==="all"||MT(x.t)===f;const who=m.role==="parent"?"ابنك":embed?"الطالب":"";
   const body=all.length?`<div class="mk-sum"><div class="mk-tile mk-t"><b class="num">${c.t}</b><span>تنبيه</span></div><div class="mk-tile mk-l"><b class="num">${c.l}</b><span>تلقين</span></div><div class="mk-tile"><b class="num">${L.length}</b><span>جلسة تسميع</span></div></div>
-  <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="heatGo" data-id="${sid}">عرضها على المصحف</button><div class="seg modeseg">${[["all","الكل"],["t","التنبيهات"],["l","التلقين"]].map(([k,lb])=>`<button data-act="mkf" data-v="${k}" class="${f===k?"on":""}">${lb}</button>`).join("")}</div></div>
+  <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="heatGo" data-id="${sid}">عرضها على المصحف</button><button class="btn sm pri" data-act="mkReview" data-id="${sid}">🃏 راجع بالبطاقات</button><div class="seg modeseg">${[["all","الكل"],["t","التنبيهات"],["l","التلقين"]].map(([k,lb])=>`<button data-act="mkf" data-v="${k}" class="${f===k?"on":""}">${lb}</button>`).join("")}</div></div>
   ${R.length?`<section class="card mk-rep"><div class="card-h"><h2>تكررت أكثر من مرة</h2><span class="small muted">${who?"":"ركّز عليها في مراجعتك"}</span></div><div class="mgrid">${R.map(a=>markCard(a[0],`<span class="pill p-bad">${a.length===2?"مرتان":a.length+" مرات"}</span>`)).join("")}</div></section>`:""}
   ${L.map(l=>{const M=l.marks.filter(show);if(!M.length)return"";return `<section class="card"><div class="card-h"><h2>${fmtD(l.date,{weekday:"long",day:"numeric",month:"long"})}</h2><span class="small muted">${amountTxt(l)}</span></div><div class="mgrid">${M.map(x=>markCard(x)).join("")}</div></section>`}).join("")}`
   :empty(`لا توجد ملاحظات تسميع بعد. عندما يعلّم المعلم مواضع التنبيه أو التلقين في المصحف تظهر هنا مرتبة.`);
@@ -3425,7 +3426,7 @@ function weekSummary(s){const t=today(),f=addDays(t,-6);const x=stats(s.id,f,t);
 function weekCard(s){const w=weekSummary(s),x=w.x;const att=x.att.present+x.att.late,cnt=att+x.att.absent;
   return `<section class="card week-card"><div class="card-h"><h2>ملخص الأسبوع</h2><span class="small muted num">${fmtShort(w.f)} ← ${fmtShort(w.t)}</span></div>
   <div class="wk-grid"><div><b class="num">${cnt?att+"/"+cnt:"—"}</b><span>أيام الحضور</span></div><div><b class="num">${x.tasks?x.done+"/"+x.tasks:"—"}</b><span>المهام المنجزة</span></div><div><b class="num">${w.pages}</b><span>${s.track==="tilawa"?"أوجه مقروءة":"أوجه محفوظة"}</span></div><div><b class="num">${x.errT+x.errL}</b><span>تنبيه ${x.errT} · تلقين ${x.errL}</span></div></div>
-  ${w.notes.length?`<div class="nsecs">${w.notes.map(([d,n])=>`<div class="nsec nsec-msg"><div class="nsec-h"><b>ملاحظة المعلم</b><span class="small muted">${fmtShort(d)}</span></div><p>${esc(n)}</p></div>`).join("")}</div>`:""}<div class="wk-act"><button class="btn sm" data-act="wkShare" data-id="${s.id}">مشاركة الملخص</button><button class="btn sm" data-act="wkImg" data-id="${s.id}">حفظ كصورة</button></div></section>`}
+  ${w.notes.length?`<div class="nsecs">${w.notes.map(([d,n])=>`<div class="nsec nsec-msg"><div class="nsec-h"><b>ملاحظة المعلم</b><span class="small muted">${fmtShort(d)}</span></div><p>${esc(n)}</p></div>`).join("")}</div>`:""}<div class="wk-act"><button class="btn sm" data-act="wkShare" data-id="${s.id}">مشاركة الملخص</button><button class="btn sm" data-act="wkImg" data-id="${s.id}">حفظ كصورة</button>${(()=>{try{const v=me();return v&&isStaff(v)&&waNum(s.guardianPhone)?`<button class="btn sm meet" data-act="wkWa" data-id="${s.id}">واتساب ولي الأمر</button>`:""}catch(e){return""}})()}</div></section>`}
 function weekText(s){const w=weekSummary(s),x=w.x;const att=x.att.present+x.att.late,cnt=att+x.att.absent;return `ملخص أسبوع ${s.name} (${fmtShort(w.f)} إلى ${fmtShort(w.t)})\n• الحضور: ${cnt?att+" من "+cnt+" أيام":"لم يُسجَّل"}\n• المهام المنجزة: ${x.done} من ${x.tasks}\n• ${s.track==="tilawa"?"التلاوة":"الحفظ"}: ${w.pages} وجه\n• التنبيهات: ${x.errT} · التلقين: ${x.errL}${w.notes.length?"\nملاحظات المعلم:\n"+w.notes.map(([d,n])=>"- "+n).join("\n"):""}`}
 
 /* ============ الإشعارات ============ */
@@ -4176,5 +4177,109 @@ Object.assign(A,{tnSw:el=>tnSetColor(el.dataset.v),
     I.onclick=ev=>{const r=I.getBoundingClientRect();const cv=document.createElement("canvas");cv.width=I.naturalWidth;cv.height=I.naturalHeight;const x=cv.getContext("2d");x.drawImage(I,0,0);
       const px=Math.floor((ev.clientX-r.left)/r.width*cv.width),py=Math.floor((ev.clientY-r.top)/r.height*cv.height);const d=x.getImageData(Math.max(0,px),Math.max(0,py),1,1).data;if(d[3]>40)tnSetColor(tnHex(d[0],d[1],d[2]));I.classList.remove("tn-pick");I.onclick=null;if(h)h.textContent="";ev.preventDefault();ev.stopPropagation()}},
   tnIcon:el=>{const t=TN.list.find(x=>x.id===el.dataset.id);if(!t||!t.data.logo)return;const S=+el.dataset.s;const im=new Image();im.onload=()=>{const cv=document.createElement("canvas");cv.width=cv.height=S;const x=cv.getContext("2d");x.fillStyle="#ffffff";x.fillRect(0,0,S,S);const pad=S*.12,k=Math.min((S-2*pad)/im.width,(S-2*pad)/im.height);const w=im.width*k,h=im.height*k;x.drawImage(im,(S-w)/2,(S-h)/2,w,h);cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`icon-${S}.png`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)},"image/png")};im.src=t.data.logo}});
+
+/* ===================== اقتراحات ٢٠٢٦/١١: إحصائية البرنامج، المتابعة، المراجعة، الشهادات، النسخ، الجوال ===================== */
+/* ٩) إنجاز البرنامج هذا الشهر — يحسبه المدير (يرى الكل) ويحفظه في config/stats ليراه الجميع */
+function progStatsCalc(){const mo=today().slice(0,7);const[f,t]=monthRange(mo);let tp=0,np=0,rp=0;const act=new Set();
+  S.logs.forEach(l=>{if(!l.date||l.date<f||l.date>t)return;tp+=n0(l.tPages);np+=n0(l.newPages);rp+=n0(l.revPages);if(l.attendance==="present"||l.attendance==="late")act.add(l.studentId)});
+  const done=S.tasks.filter(x=>x.date>=f&&x.date<=t&&x.done).length;const r1=v=>Math.round(v*10)/10;
+  return{month:mo,tp:r1(tp),np:r1(np),rp:r1(rp),done,act:act.size,at:new Date().toISOString()}}
+function progStatsSync(m){try{if(!m||!isAdmin(m)||MODE!=="live")return;const cur=get("config","stats")||{};const k="pstat:"+today();if(XW.pst===k)return;XW.pst=k;const v=progStatsCalc();
+  if(cur.month===v.month&&cur.tp===v.tp&&cur.np===v.np&&cur.done===v.done&&cur.rp===v.rp)return;put("config","stats",v)}catch(e){}}
+function progStatsCard(m){let v=null;try{v=isAdmin(m)||MODE==="demo"?progStatsCalc():get("config","stats")}catch(e){}if(!v||v.month!==today().slice(0,7))return"";if(!(v.tp||v.np||v.done))return"";
+  const it=[[v.tp,"وجه قرأناها"],[v.np,"وجه حفظناها"],...(v.rp?[[v.rp,"وجه راجعناها"]]:[]),[v.done,"مهمة أُنجزت"]];
+  return `<section class="card ps-card"><div class="card-h"><h2>إنجاز البرنامج هذا الشهر</h2><span class="small muted">${esc(cfg().circleName||"")}</span></div><div class="ps-grid">${it.map(([n,l])=>`<div><b class="num">${AR_D(n)}</b><span>${l}</span></div>`).join("")}</div><p class="small muted ps-h">كل صفحة تقرؤها تُضاف لإنجاز البرنامج كله</p></section>`}
+
+/* ٨) شهادات إتمام تلقائية: كل جزء يكتمل في خريطة الحفظ، وختم القرآن تلاوةً */
+const JUZ_NM=j=>j===30?"جزء عمّ":j===29?"جزء تبارك":j===28?"جزء قد سمع":`الجزء ${AR_D(j)}`;
+function autoCerts(sid){const s=get("members",sid);if(!s)return[];const out=[];const mp=s.hifzMap||{};
+  Object.keys(mp).map(Number).filter(j=>j>=1&&j<=30&&(mp[j]==="m"||mp[j]==="x")).sort((a,b)=>b-a).forEach(j=>out.push({k:"j"+j,title:`شهادة إتمام حفظ ${JUZ_NM(j)}`,body:`لإتمامه حفظ ${JUZ_NM(j)} من كتاب الله تعالى، سائلين الله له الثبات والقبول`}));
+  const jz=Object.values(mp).filter(v=>v==="m"||v==="x").length;if(jz>=30)out.unshift({k:"khatm",title:"شهادة ختم حفظ القرآن الكريم",body:"لإتمامه حفظ كتاب الله تعالى كاملاً، جعله الله حجة له وشفيعاً"});
+  if(s.track==="tilawa"&&totalPages(s)>=604)out.unshift({k:"tkhatm",title:"شهادة ختم القرآن الكريم تلاوةً",body:"لإتمامه ختم كتاب الله تعالى تلاوةً، تقبّل الله منه"});
+  const seen=zls.get("acert:"+sid,{});let ch=false;out.forEach(c=>{if(!seen[c.k]){seen[c.k]=today();ch=true}c.date=seen[c.k]});if(ch)zls.set("acert:"+sid,seen);
+  return out.filter(c=>!S.certs.some(z=>z.studentId===sid&&z.title===c.title))}
+function autoCertsHTML(sid){const L=autoCerts(sid);if(!L.length)return"";return `<div class="grid g3">${L.map(c=>`<div class="cert-card"><div class="cert-ic">${STAR}</div><div style="min-width:0;flex:1"><b>${esc(c.title)}</b><div class="small muted">إنجاز تلقائي · ${fmtShort(c.date)}</div></div><div class="row"><button class="btn sm pri" data-act="acertDl" data-id="${sid}" data-k="${c.k}">تحميل</button></div></div>`).join("")}</div>`}
+A.acertDl=async el=>{const sid=el.dataset.id;const c=autoCerts(sid).find(x=>x.k===el.dataset.k);if(!c)return;const s=get("members",sid);const o={...c,studentId:sid,issuedBy:s&&s.teacherId,signer:s&&nameOf(s.teacherId)};toast("جاري تجهيز الشهادة…");const blob=await certBlob(o);const name=`شهادة-${(s&&s.name||"").replace(/\s+/g,"-")}.png`;
+  if(DL){try{await DL.save({filename:name,data:blob});return}catch(e){if(e&&e.code==="declined")return}}const url=URL.createObjectURL(blob);openModal(esc(c.title),`<img src="${url}" alt="الشهادة" style="width:100%;border-radius:8px;border:1px solid var(--line)"><div class="row" style="margin-top:10px;justify-content:center"><button type="button" class="btn pri" data-act="acertShare" data-url="${url}" data-n="${esc(name)}">مشاركة أو حفظ</button></div><p class="hint">أو اضغط مطولاً على الصورة لحفظها</p>`,"noop",{},"إغلاق")};
+A.acertShare=async el=>{try{const b=await (await fetch(el.dataset.url)).blob();const f=new File([b],el.dataset.n,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==="AbortError")return}const a=document.createElement("a");a.href=el.dataset.url;a.download=el.dataset.n;a.click()};
+function acertCelebrate(m){try{const L=autoCerts(m.id);const k="acel:"+m.id;const done=zls.get(k,[]);const nw=L.find(c=>!done.includes(c.k));if(nw){zls.set(k,[...done,...L.map(c=>c.k)]);if(done.length||L.length===1)setTimeout(()=>{try{celebrate(`مبارك! ${nw.title.replace("شهادة ","")}`)}catch(e){}},600)}}catch(e){}}
+
+/* ٣) مراجعة الأخطاء بالبطاقات: تُخفى الكلمة ثم تكشفها */
+function mkDeck(sid){let M={};try{M=heatMap(sid)}catch(e){}const ok=zls.get("mkok:"+sid,{});const lim=addDays(today(),-7);
+  return Object.values(M).filter(o=>!(ok[o.g+":"+o.w]&&ok[o.g+":"+o.w]>lim&&ok[o.g+":"+o.w]>=o.last)).sort((a,b)=>b.n-a.n||(a.last<b.last?1:-1)).slice(0,25)}
+function ayWords(g){try{if(MQ&&MQ.a[g]!=null){const a=MQ.a[g],b=MQ.a[g+1]!=null?MQ.a[g+1]:a+80;return MQ.w.slice(a,b).filter(Boolean)}}catch(e){}return Q&&Q.v[g]?Q.v[g].split(" "):[]}
+function mkCardHTML(){const R=XW.mk;if(!R)return"";const o=R.list[R.i];if(!o)return `<div class="mk-done"><b>أنهيت مراجعة أخطائك</b><p class="small muted">أتقنت ${AR_D(R.ok)} من ${AR_D(R.list.length)}. ما لم تتقنه سيظهر لك في المراجعة القادمة.</p></div>`;
+  const[si,a]=sa(o.g);const W=ayWords(o.g);const tw=o.word||wtext(o.g,o.w)||"";
+  const html=W.map((w,i)=>i===o.w?(R.show?`<mark class="mk-hit ${o.l?"l":"t"}">${esc(w)}</mark>`:`<span class="mk-hide">${"ـ".repeat(Math.max(3,Math.min(8,[...w].length)))}</span>`):esc(w)).join(" ");
+  return `<div class="mk-fc"><div class="mk-meta"><span>${esc(Q.s[si][0])} · آية ${AR_D(a)} · ص ${AR_D(pageOf(o.g))}</span><span class="pill ${o.l?"p-bad":"p-warn"}">${o.l?"تلقين":"تنبيه"}${o.n>1?" ×"+AR_D(o.n):""}</span></div>
+  <p class="mk-ay qtxt">${html}</p>${R.show?`<p class="small muted" style="text-align:center">الكلمة: <b class="qtxt">${esc(tw)}</b></p>`:""}
+  <div class="mk-prog"><i style="width:${Math.round(R.i/R.list.length*100)}%"></i></div><p class="small muted" style="text-align:center">${AR_D(R.i+1)} من ${AR_D(R.list.length)}</p>
+  ${R.show?`<div class="row" style="justify-content:center;gap:10px"><button type="button" class="btn" data-act="mkNext" data-v="0">أحتاج مراجعة</button><button type="button" class="btn pri" data-act="mkNext" data-v="1">أتقنتها ✓</button></div>`:`<div class="row" style="justify-content:center"><button type="button" class="btn pri big" data-act="mkShow">اكشف الكلمة</button></div>`}</div>`}
+A.mkReview=el=>{const sid=el.dataset.id||(me()&&me().id);if(!Q){try{loadQuran()}catch(e){}toast("جاري تحميل المصحف… أعد المحاولة بعد لحظة");return}const L=mkDeck(sid);if(!L.length){toast("لا توجد أخطاء تحتاج مراجعة الآن، بارك الله فيك");return}XW.mk={sid,list:L,i:0,show:false,ok:0};openModal("راجع أخطائي",`<div id="mk-box">${mkCardHTML()}</div><p class="hint">تُخفى الكلمة التي أخطأت فيها؛ تذكّرها ثم اكشفها. ما تتقنه يختفي من المراجعة أسبوعاً.</p>`,"noop",{},"إغلاق")};
+A.mkShow=()=>{if(!XW.mk)return;XW.mk.show=true;const b=document.getElementById("mk-box");if(b)b.innerHTML=mkCardHTML()};
+A.mkNext=el=>{const R=XW.mk;if(!R)return;const o=R.list[R.i];if(o&&el.dataset.v==="1"){R.ok++;const ok=zls.get("mkok:"+R.sid,{});ok[o.g+":"+o.w]=today();zls.set("mkok:"+R.sid,ok)}R.i++;R.show=false;const b=document.getElementById("mk-box");if(b)b.innerHTML=mkCardHTML()};
+
+/* ٦) تقييم التسميع على المصحف: يفتح وضع التسميع للطالب، والمواضع تُضاف للتقييم */
+A.recitMushaf=el=>{const r=get("recits",el.dataset.id);if(!r)return;const s=get("members",r.studentId);if(!s)return;if(!Q){try{loadQuran()}catch(e){}}
+  closeModal();ui.mstu=s.id;ui.tasmee=true;ui.marks={};ui.mpick=null;ui.tmRecit=r.id;
+  try{const t=String(r.title||"");const si=Q.s.map((x,i)=>[i,x[0]]).filter(([i,n])=>t.includes(n)).sort((a,b)=>b[1].length-a[1].length)[0];if(si){const num=(t.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).match(/\d+/)||[])[0];const a=Math.max(1,Math.min(Q.s[si[0]][1]||286,+num||1));ui.mpage=pageOf(gOf(si[0]+1,a))}}catch(e){}
+  toast("اضغط على الكلمة لتسجيل تنبيه أو تلقين، ثم «حفظ المواضع»");go("mushaf")};
+
+/* ٧) ملخص الأسبوع: إرسال مباشر لواتساب ولي الأمر */
+A.wkWa=el=>{const s=get("members",el.dataset.id);if(!s)return;const n=waNum(s.guardianPhone);const t=weekText(s);if(!n){toast("لا يوجد رقم ولي أمر لهذا الطالب. أضفه من «تعديل البيانات».","err");return}window.open(`https://wa.me/${n}?text=${encodeURIComponent("السلام عليكم ورحمة الله\n"+t)}`,"_blank","noopener")};
+
+/* ٥) المتابعة اليومية: أخطاء متكررة، وتسميع ينتظر التقييم */
+if(typeof alertsFor==="function"){const _af=alertsFor;alertsFor=function(st){const out=_af(st);const d=today();
+  st.forEach(s=>{try{const L=logsOf(s.id).filter(l=>l.date>=addDays(d,-14)&&(l.marks||[]).length);const C={};L.forEach(l=>l.marks.forEach(x=>{const k=x.g+":"+x.w;C[k]=(C[k]||0)+1}));const rep=Object.values(C).filter(n=>n>=2).length;if(rep>=3)out.push({s,k:"err",n:rep,t:`تكرّر خطؤه في ${rep} مواضع خلال أسبوعين`})}catch(e){}
+    const R=(S.recits||[]).filter(r=>r.studentId===s.id&&r.status!=="reviewed"&&r.kind!=="self"&&r.date&&r.date<=addDays(d,-2));if(R.length)out.push({s,k:"rec",n:R.length,id:R[0].id,t:`${R.length>1?R.length+" تسميعات":"تسميع"} ينتظر تقييمك منذ ${fmtShort(R[0].date)}`})});
+  return out}}
+if(typeof staffAlerts==="function")staffAlerts=function(m){const A0=alertsFor(myStudents(m));if(!A0.length)return"";const LB={absent:["غياب","p-bad"],tasks:["مهام","p-warn"],exam:["اختبار","p-ok"],err:["أخطاء","p-bad"],rec:["تسميع","p-info"],idle:["انقطاع",""]};
+  const btn=a=>a.k==="exam"?`<button class="btn sm pri" data-act="examFromGoal" data-id="${a.s.id}">جدولة اختبار</button>`:a.k==="rec"?`<button class="btn sm pri" data-act="reviewRecit" data-id="${a.id}">استماع وتقييم</button>`:a.k==="err"?`<button class="btn sm" data-act="heatGo" data-id="${a.s.id}">عرضها على المصحف</button>`:`<button class="btn sm" data-act="alertMsg" data-id="${a.s.id}" data-k="${a.k}" data-n="${a.n||0}">رسالة لولي الأمر</button>`;
+  const ord={rec:0,absent:1,err:2,tasks:3,idle:4,exam:5};const L=[...A0].sort((x,y)=>(ord[x.k]??9)-(ord[y.k]??9));
+  return `<div class="card alert-card"><div class="card-h"><h2>يحتاج متابعة اليوم</h2><span class="pill p-bad">${L.length}</span></div><div class="list">${L.slice(0,14).map(a=>`<div class="li"><span class="pill ${(LB[a.k]||LB.idle)[1]}">${(LB[a.k]||LB.idle)[0]}</span><div class="grow clickable" data-act="openStudent" data-id="${a.s.id}"><div class="t">${esc(a.s.name)}</div><div class="small muted">${a.t}</div></div>${btn(a)}</div>`).join("")}</div></div>`};
+
+/* ١١) النسخة الاحتياطية: تذكير أسبوعي للمدير، ومعرفة المساحة المستخدمة */
+function bkCard(m){if(!m||!can(m,"perms.manage")||MODE==="demo")return"";const at=zls.get("bkAt:"+m.id,"");const due=!at||at<addDays(today(),-7);const st=XW.stor;
+  if(!due&&!st)return `<div class="row-card bk-card"><span class="ti">💾</span><div class="grow"><b>النسخة الاحتياطية</b><div class="small muted">آخر نسخة: ${fmtShort(at)}</div></div><div class="row"><button class="btn sm" data-act="storCalc">المساحة المستخدمة</button></div></div>`;
+  return `<section class="card bk-card ${due?"due":""}"><div class="card-h"><h2>💾 النسخة الاحتياطية</h2>${due?`<span class="pill p-warn">${at?"مرّ أسبوع":"لم تُؤخذ بعد"}</span>`:""}</div><p class="small muted">${at?`آخر نسخة: ${fmtShort(at)}. `:""}خذ نسخة كل أسبوع واحفظها في مكان آمن (مثل Google Drive).</p>
+  ${st?`<div class="bk-st"><div class="row between small"><span>مساحة الملفات المستخدمة</span><b class="num">${st.mb} م.ب من ${st.cap} م.ب</b></div><div class="mbar"><i style="width:${Math.min(100,Math.round(st.mb/st.cap*100))}%;${st.mb/st.cap>.8?"background:var(--bad)":""}"></i></div><div class="small muted">${AR_D(st.n)} ملف${st.v?` · منها ${AR_D(st.v)} فيديو`:""}${st.mb/st.cap>.8?" · اقتربت من الحد، احذف الملفات القديمة أو رقِّ الخطة":""}</div></div>`:""}
+  <div class="row"><button class="btn pri" data-act="backup">تنزيل نسخة احتياطية الآن</button><button class="btn" data-act="storCalc">${st?"إعادة الحساب":"المساحة المستخدمة"}</button></div></section>`}
+if(A.backup){const _bk=A.backup;A.backup=()=>{_bk();const m=me();if(m)zls.set("bkAt:"+m.id,today());setTimeout(render,600)}}
+A.storCalc=async()=>{if(!SB){toast("غير متاح في العرض التجريبي");return}toast("جاري حساب المساحة…");let n=0,b=0,v=0;
+  try{const top=await SB.storage.from("files").list("",{limit:1000});if(top.error)throw top.error;for(const f of (top.data||[])){if(f.id&&f.metadata){n++;b+=n0(f.metadata.size);continue}const sub=await SB.storage.from("files").list(f.name,{limit:1000});(sub.data||[]).forEach(x=>{if(!x.metadata)return;n++;b+=n0(x.metadata.size);if(/^video\//.test(x.metadata.mimetype||"")||/\.(mp4|webm|mov)$/i.test(x.name))v++})}
+    XW.stor={n,v,mb:Math.round(b/1048576*10)/10,cap:n0(cfg().storCapMB)||1024};render()}catch(e){toast("تعذّر حساب المساحة: "+((e&&e.message)||""),"err")}};
+
+/* ١) التذكير الذكي بالورد: وقت التذكير يُحفظ مع اشتراك الإشعارات ليرسله السيرفر حتى والتطبيق مغلق */
+if(typeof pushSubscribe==="function"&&typeof SB!=="undefined"){const _ps=pushSubscribe;pushSubscribe=async function(){await _ps();try{if(!pushReady())return;const m=me();if(!m||m.role!=="student")return;const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();if(!sub)return;const j=sub.toJSON();const id=await sha1(j.endpoint);const wd=nPref(m).wd||"20:00";
+  await SB.from("push_subs").upsert({id,data:{endpoint:j.endpoint,keys:j.keys,memberId:m.id,ua:navigator.userAgent.slice(0,120),at:new Date().toISOString(),wirdAt:wd==="off"?null:wd,role:"student"}})}catch(e){}}}
+if(CH.nPref){const _np=CH.nPref;CH.nPref=el=>{_np(el);if(el.dataset.k==="wd"&&MODE==="live")try{pushSubscribe()}catch(e){}}}
+
+/* ١٠) الدخول برقم الجوال (رمز عبر واتساب) — يظهر عندما يفعّله المدير بعد ربط Twilio في Supabase */
+const phoneAuthOn=()=>{try{return !!(cfg().phoneAuth)}catch(e){return false}};
+const e164=p=>{let d=String(p||"").replace(/[٠-٩]/g,x=>"٠١٢٣٤٥٦٧٨٩".indexOf(x)).replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.startsWith("05")&&d.length===10)d="966"+d.slice(1);else if(d.startsWith("5")&&d.length===9)d="966"+d;return d.length>=11?"+"+d:""};
+function phoneAuthHTML(){const st=ui.ph||{};
+  if(st.sent)return `<form class="card stack" data-form="phVerify"><h2>أدخل الرمز</h2><p class="small muted">أرسلنا رمزاً إلى واتساب الرقم <b dir="ltr">${esc(st.phone)}</b></p>${fld("الرمز",inp("code","","text","required inputmode='numeric' autocomplete='one-time-code' maxlength='8' dir='ltr' style='text-align:center;letter-spacing:6px;font-size:22px'"))}<button class="btn pri big">تأكيد</button><div class="row between"><button type="button" class="btn ghost sm" data-act="phBack">تغيير الرقم</button><button type="button" class="btn ghost sm" data-act="phResend">إعادة الإرسال</button></div></form>`;
+  return `<form class="card stack" data-form="phSend"><h2>${ui.auth==="signup"?"إنشاء حساب برقم الجوال":"الدخول برقم الجوال"}</h2>${ui.auth==="signup"?fld("الاسم الكامل",inp("name","","text","required")):""}${fld("رقم الجوال",inp("phone","","tel","required inputmode='tel' dir='ltr' placeholder='05xxxxxxxx' autocomplete='tel'"))}<button class="btn pri big">أرسل الرمز عبر واتساب</button><button type="button" class="btn ghost sm" data-act="phOff">${ui.auth==="signup"?"التسجيل بالإيميل بدلاً من ذلك":"الدخول بالإيميل بدلاً من ذلك"}</button></form>`}
+if(typeof FORMS!=="undefined")FORMS.phSend=async fd=>{const phone=e164(fd.get("phone"));if(!phone){toast("اكتب رقم جوال صحيح","err");return}const name=String(fd.get("name")||"").trim();
+  const{error}=await SB.auth.signInWithOtp({phone,options:{channel:"whatsapp",shouldCreateUser:ui.auth==="signup",data:name?{name,phone}:undefined}});if(error){toast(/not found|Signups not allowed|User not found/i.test(error.message)?"هذا الرقم غير مسجّل. أنشئ حساباً جديداً أولاً":AUTH_ERR(error),"err");return}ui.ph={sent:true,phone,name};render()};
+if(typeof FORMS!=="undefined")FORMS.phVerify=async fd=>{const st=ui.ph||{};const{data,error}=await SB.auth.verifyOtp({phone:st.phone,token:String(fd.get("code")||"").trim(),type:"sms"});if(error){toast("الرمز غير صحيح أو انتهت صلاحيته","err");return}ui.ph=null;if(data&&data.session)startSession(data.session)};
+A.phOn=()=>{ui.ph={on:true};render()};A.phOff=()=>{ui.ph=null;render()};A.phBack=()=>{ui.ph={on:true};render()};
+A.phResend=async()=>{const st=ui.ph||{};if(!st.phone)return;const{error}=await SB.auth.signInWithOtp({phone:st.phone,options:{channel:"whatsapp",shouldCreateUser:false}});toast(error?AUTH_ERR(error):"أُعيد إرسال الرمز",error?"err":"")};
+if(typeof authView==="function"){const _av=authView;authView=function(){let h=_av();if(!phoneAuthOn()||!(ui.auth==="login"||ui.auth==="signup"||!ui.auth))return h;
+  if(ui.ph){return h.replace(/<form class="card stack" data-form="(login|signup)">[\s\S]*?<\/form>/,phoneAuthHTML())}
+  return h.replace(/(<form class="card stack" data-form="(?:login|signup)">[\s\S]*?<\/form>)/,`$1<div class="ph-alt"><span>أو</span><button type="button" class="btn big" data-act="phOn">📱 ${ui.auth==="signup"?"التسجيل":"الدخول"} برقم الجوال (واتساب)</button></div>`)}}
+
+/* ربط البطاقات الجديدة بالصفحات الرئيسية */
+if(typeof HOME_BLOCKS!=="undefined"){HOME_BLOCKS.staff.splice(2,0,["pstats","إنجاز البرنامج هذا الشهر",1],["backup","النسخة الاحتياطية",1]);
+HOME_BLOCKS.student.splice(4,0,["pstats","إنجاز البرنامج هذا الشهر",1]);HOME_BLOCKS.student.push(["acerts","شهادات الإنجاز",1]);
+HOME_BLOCKS.parent.push(["pstats","إنجاز البرنامج هذا الشهر",1],["acerts","شهادات الإنجاز",1])}
+if(typeof homeExtras==="function"){const _he=homeExtras;homeExtras=function(g,m,B){_he(g,m,B);const add=(k,h)=>{if(h&&String(h).trim())B[k]=h};
+  try{add("pstats",progStatsCard(m))}catch(e){}try{if(g==="staff"){progStatsSync(m);add("backup",bkCard(m))}}catch(e){}
+  const sid=g==="student"?m.id:g==="parent"?ui.kid:null;if(sid){try{const h=autoCertsHTML(sid);if(h)add("acerts",foldHTML(g==="student"?"شهادات إنجازي":"شهادات الإنجاز",autoCerts(sid).length,h,g==="student"))}catch(e){}if(g==="student")acertCelebrate(m)}
+  try{if(sid&&B.errmap&&mkDeck(sid).length)B.errmap=B.errmap.replace(/(<div class="em-pages">)/,`<button class="btn pri mk-btn" data-act="mkReview" data-id="${sid}">🃏 راجع أخطائي بالبطاقات</button>$1`)}catch(e){}}}
+/* حفظ مواضع التسميع في تقييم التسميع المفتوح */
+if(A.saveTasmee){const _st=A.saveTasmee;A.saveTasmee=()=>{const rid=ui.tmRecit;const L=[];if(rid){try{Object.entries(ui.marks).forEach(([k,x])=>{if(!x)return;const[g,w]=k.split(":").map(Number);const[si,a]=sa(g);L.push({g,w,c:x.c,h:x.h,t:MT(x.t),word:wtext(g,w),sn:Q.s[si][0],a})})}catch(e){}}
+  _st();if(rid&&L.length){const r=get("recits",rid);if(r){patch("recits",rid,{tanbih:n0(r.tanbih)+L.filter(x=>x.t==="t").length,talqin:n0(r.talqin)+L.filter(x=>x.t==="l").length,marks:[...(r.marks||[]),...L]});ui.tmRecit=null;toast("حُفظت المواضع وأُضيفت لتقييم التسميع");setTimeout(()=>{const r2=get("recits",rid);if(r2)recitReviewForm(r2)},500)}}}}
+
 boot();
 

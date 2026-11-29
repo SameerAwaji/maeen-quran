@@ -2655,6 +2655,30 @@ main.wrap:has(.auth-page){padding-top:8px!important;padding-bottom:16px!importan
 .rec.rec-pick{flex-wrap:wrap;gap:8px}
 .rec.rec-pick .hint{flex-basis:100%}
 .rec.done{flex-direction:column;align-items:stretch;gap:8px}
+
+/* إنجاز البرنامج هذا الشهر */
+.ps-card .ps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.ps-card .ps-grid>div{background:color-mix(in srgb,var(--primary,#24406F) 8%,transparent);border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.ps-card .ps-grid b{font-size:26px;font-weight:800;color:var(--primary,#24406F)}
+.ps-card .ps-grid span{font-size:13px;color:var(--muted)}
+.ps-card .ps-h{margin:10px 0 0;text-align:center}
+/* بطاقات مراجعة الأخطاء */
+.mk-btn{width:100%;margin:6px 0 10px}
+.mk-fc{display:flex;flex-direction:column;gap:12px}
+.mk-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.mk-ay{font-size:26px;line-height:2.1;text-align:center;margin:4px 0;font-family:var(--quran-font,'KFGQPC Uthmanic Script HAFS','Amiri Quran',serif)}
+.mk-hide{display:inline-block;color:transparent;background:color-mix(in srgb,var(--gold,#f5c547) 35%,transparent);border-bottom:2px dashed var(--gold,#f5c547);border-radius:6px;min-width:3em;letter-spacing:2px}
+.mk-hit{background:color-mix(in srgb,var(--gold,#f5c547) 30%,transparent);color:inherit;border-radius:6px;padding:0 4px}
+.mk-hit.l{background:color-mix(in srgb,var(--bad,#e5484d) 25%,transparent)}
+.mk-prog{height:6px;border-radius:99px;background:color-mix(in srgb,var(--ink,#888) 12%,transparent);overflow:hidden}
+.mk-prog i{display:block;height:100%;background:var(--primary,#24406F)}
+.mk-done{text-align:center;padding:18px 6px}
+/* النسخة الاحتياطية */
+.bk-card.due{border-color:color-mix(in srgb,var(--gold,#f5c547) 60%,transparent)}
+.bk-st{margin:8px 0 12px;display:flex;flex-direction:column;gap:6px}
+/* الدخول برقم الجوال */
+.ph-alt{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:12px;text-align:center}
+.ph-alt>span{font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
