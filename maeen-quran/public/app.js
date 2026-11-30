@@ -4313,11 +4313,5 @@ if(A.saveTasmee){const _st=A.saveTasmee;A.saveTasmee=()=>{const rid=ui.tmRecit;c
   const fix=()=>{clearTimeout(t);t=setTimeout(()=>{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.type!=="checkbox"&&a.type!=="radio")return;const x=scrollX,y=scrollY;scrollTo(x,y+1);scrollTo(x,y);document.querySelectorAll(".tabbar").forEach(b=>{const d=b.style.display;b.style.display="none";void b.offsetHeight;b.style.display=d})},320)};
   addEventListener("focusout",fix,true);document.addEventListener("change",e=>{if(e.target&&e.target.tagName==="SELECT")fix()},true);
   if(window.visualViewport)visualViewport.addEventListener("resize",fix);addEventListener("pageshow",fix);addEventListener("orientationchange",fix);document.addEventListener("visibilitychange",()=>{if(!document.hidden)fix()})})();
-/* آيفون كتطبيق (PWA + black-translucent): أحياناً يقصر ارتفاع الشاشة بمقدار شريط الساعة فيرتفع الشريط السفلي — نعوّض الفرق */
-(function(){const SA=(navigator.standalone===true)||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);if(!SA)return;let pr=null;
-  const run=()=>{try{if(!pr){pr=document.createElement("div");pr.style.cssText="position:fixed;top:0;left:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;box-sizing:content-box;padding-top:env(safe-area-inset-top,0px)";document.body.appendChild(pr)}
-    const st=parseFloat(getComputedStyle(pr).paddingTop)||0;const port=innerHeight>=innerWidth;const sh=port?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);const g=Math.round(sh-innerHeight);
-    const v=(st>0&&g>2&&g<=st+10)?g:0;document.documentElement.style.setProperty("--pwaG",v+"px");document.documentElement.classList.toggle("pwa-gap",v>0)}catch(e){}};
-  run();addEventListener("resize",()=>setTimeout(run,60));addEventListener("orientationchange",()=>setTimeout(run,350));addEventListener("pageshow",run);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(run,200)})})();
 boot();
 
