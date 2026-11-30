@@ -2761,6 +2761,12 @@ main.wrap:has(.auth-page){padding-top:8px!important;padding-bottom:16px!importan
 #mreader.mk-off .rd-mkz,#mreader.mk-off .rd-mkb{display:none!important}
 #mreader.mk-off .mushaf .w[class*="mk-"]{background:none!important;box-shadow:none!important;color:inherit!important;-webkit-text-fill-color:currentColor!important}
 #mreader.mk-gap .rd-mkb{transform:translate(-50%,-88%)!important}
+
+/* تعويض فرق ارتفاع الشاشة في وضع التطبيق على الآيفون */
+html.pwa-gap .tabbar{bottom:calc(0px - var(--pwaG,0px))!important}
+html.pwa-gap #mreader:not(.rd-embed){bottom:calc(0px - var(--pwaG,0px))!important;height:auto!important}
+html.pwa-gap .modal{height:calc(var(--vvh,100dvh) + var(--pwaG,0px))!important}
+html.pwa-gap body{min-height:calc(100% + var(--pwaG,0px))}
 </style>
 </head>
 <body>
