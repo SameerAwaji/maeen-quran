@@ -2644,7 +2644,7 @@ function mkClusX(txt,c){const k=txt+"|"+c;if(MKX[k])return MKX[k];try{if(!_mkSp)
   _mkSp.textContent=txt;const tn=_mkSp.firstChild;const cl=CLUS(txt);let s=0;for(let i=0;i<c;i++)s+=cl[i].length;const e=s+cl[c].length;const sr=_mkSp.getBoundingClientRect();if(!sr.width)return null;
   const rg=document.createRange();rg.setStart(tn,s);rg.setEnd(tn,e);const rs=[...rg.getClientRects()].filter(r=>r.width>0);if(!rs.length)return null;const L=Math.min(...rs.map(r=>r.left)),R=Math.max(...rs.map(r=>r.right));
   return MKX[k]=[(sr.right-R)/sr.width,(sr.right-L)/sr.width]}catch(e){return null}}
-function mkSty(){return zls.get("mksty","in")==="gap"?"gap":"in"}
+function mkSty(){return zls.get("mksty","gap")==="in"?"in":"gap"}
 function rMkZ(o){o=o||document.getElementById("mreader");if(!o)return;o.querySelectorAll(".rd-mkz,.rd-mkb").forEach(x=>x.remove());let HM=null;try{const sid=rHeatSid();if(sid&&zls.get("rheat",true)!==false)HM=heatMap(sid)}catch(e){}const ST=mkSty();o.classList.toggle("mk-gap",ST==="gap");const PB=[];
   o.querySelectorAll(".rd-stage>.rd-page [data-rk], .rd-stage>.rd-spread .rd-page [data-rk]").forEach(w=>{const k=w.dataset.rk;const m=ui.marks[k]||(HM&&HM[k]);if(!m||m.c==null)return;const[g,wi]=k.split(":").map(Number);const txt=wtext(g,wi);const cl=CLUS(txt);if(!cl[m.c])return;
     const t=ui.marks[k]?MT(m.t):(m.lt||"t");const pg=w.closest(".rd-page");const r=w.getBoundingClientRect(),pr=pg.getBoundingClientRect();if(!r.width)return;
@@ -2652,7 +2652,7 @@ function rMkZ(o){o=o||document.getElementById("mreader");if(!o)return;o.querySel
     if(P){x2=r.right-P[0]*r.width;x1=r.right-P[1]*r.width}else{const wt=c=>{const b=c[0];return /[اأإآٱدذرزوؤةء]/.test(b)?.75:/[سشصضطظ]/.test(b)?1.45:/[لك]/.test(b)?.9:1};const tot=cl.reduce((a,c)=>a+wt(c),0);let off=0;for(let i=0;i<m.c;i++)off+=wt(cl[i]);x2=r.right-off/tot*r.width;x1=x2-wt(cl[m.c])/tot*r.width}
     if(x2-x1<6){const cx=(x1+x2)/2;x1=cx-3;x2=cx+3}w.classList.add("mk-part");
     const z=document.createElement("i");z.className="rd-mkz "+t+(m.h!=null?" h":"");Object.assign(z.style,{left:(x1-pr.left-1)+"px",width:(x2-x1+2)+"px",top:(r.top-pr.top)+"px",height:r.height+"px"});pg.appendChild(z);
-    if(ST==="gap"){const l=w.closest(".ql")||w.parentNode;const lr=l.getBoundingClientRect();const lh=lr.height||r.height;const fs=Math.max(8,Math.min(13,lh*.24));
+    if(ST==="gap"){const l=w.closest(".ql")||w.parentNode;const lr=l.getBoundingClientRect();const lh=lr.height||r.height;const fs=Math.max(6.5,Math.min(9.5,lh*.17));
       const hv=m.h!=null?[...cl[m.c]].slice(1)[m.h]:null;const bdg=document.createElement("i");bdg.className="rd-mkb "+t;bdg.innerHTML=`<b>${esc(cl[m.c])}</b>${hv&&HARAKA[hv]?`<small>${esc(HARAKA[hv])}</small>`:""}`;
       Object.assign(bdg.style,{left:((x1+x2)/2-pr.left)+"px",top:(lr.top-pr.top)+"px",fontSize:fs+"px"});pg.appendChild(bdg);
       const br=bdg.getBoundingClientRect();if(br.left<pr.left+2)bdg.style.left=(parseFloat(bdg.style.left)+(pr.left+2-br.left))+"px";else if(br.right>pr.right-2)bdg.style.left=(parseFloat(bdg.style.left)-(br.right-pr.right+2))+"px";for(let n=0;n<6;n++){const b2=bdg.getBoundingClientRect();const hit=PB.find(q=>Math.abs(q.top-b2.top)<4&&q.left<b2.right+2&&q.right>b2.left-2);if(!hit)break;const dl=(b2.left+b2.right)/2>(hit.left+hit.right)/2?hit.right+3-b2.left:-(b2.right-hit.left+3);bdg.style.left=(parseFloat(bdg.style.left)+dl)+"px"}PB.push(bdg.getBoundingClientRect())}})}
