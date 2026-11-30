@@ -2753,6 +2753,14 @@ main.wrap:has(.auth-page){padding-top:8px!important;padding-bottom:16px!importan
 #mreader.mk-gap .rd-mkb b{font-size:1.25em}
 #mreader.mk-gap .rd-mkb small{font-size:.95em;font-weight:700}
 #mreader.mk-gap .rd-mkb{transform:translate(-50%,-72%)!important}
+
+/* زر العين: إظهار/إخفاء ألوان الأخطاء */
+#mreader .rd-top>.rd-eye{grid-column:2!important}
+#mreader .rd-top>.rd-eye:not(.on){opacity:.75}
+#mreader .rd-top>.rd-eye.on{color:#f5c547}
+#mreader.mk-off .rd-mkz,#mreader.mk-off .rd-mkb{display:none!important}
+#mreader.mk-off .mushaf .w[class*="mk-"]{background:none!important;box-shadow:none!important;color:inherit!important;-webkit-text-fill-color:currentColor!important}
+#mreader.mk-gap .rd-mkb{transform:translate(-50%,-88%)!important}
 </style>
 </head>
 <body>
