@@ -2765,6 +2765,16 @@ main.wrap:has(.auth-page){padding-top:8px!important;padding-bottom:16px!importan
 
 /* آيفون كتطبيق: يمنع ارتفاع الشريط السفلي عن أرضيته (نفس الشكل والحجم) */
 @media (display-mode: standalone){html{min-height:calc(100% + env(safe-area-inset-top,0px))}}
+
+/* صفحة الدخول: مربع التسجيل بعرض الشاشة مثل السابق، والمحتوى في منتصف المساحة */
+@media (max-width:560px){
+ main.wrap:has(.auth-page){padding-inline:16px!important}
+ .auth-page{width:100%;max-width:none!important;min-height:calc(var(--vvh,100dvh) - 150px - env(safe-area-inset-top,0px));align-content:center}
+ .auth-page .card{width:100%;box-sizing:border-box;padding:18px 16px!important;gap:10px!important;border-radius:18px}
+ .auth-page .card .btn.big{min-height:50px!important}
+}
+
+@media (max-width:560px){.auth-page::after{content:"";display:block;height:clamp(0px,calc(var(--vvh,100dvh) - 670px),146px)}}
 </style>
 </head>
 <body>
