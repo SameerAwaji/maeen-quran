@@ -2762,6 +2762,9 @@ main.wrap:has(.auth-page){padding-top:8px!important;padding-bottom:16px!importan
 #mreader.mk-off .mushaf .w[class*="mk-"]{background:none!important;box-shadow:none!important;color:inherit!important;-webkit-text-fill-color:currentColor!important}
 #mreader.mk-gap .rd-mkb{transform:translate(-50%,-88%)!important}
 
+
+/* آيفون كتطبيق: يمنع ارتفاع الشريط السفلي عن أرضيته (نفس الشكل والحجم) */
+@media (display-mode: standalone){html{min-height:calc(100% + env(safe-area-inset-top,0px))}}
 </style>
 </head>
 <body>
