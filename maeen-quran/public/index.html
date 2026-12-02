@@ -2775,6 +2775,60 @@ main.wrap:has(.auth-page){padding-top:8px!important;padding-bottom:16px!importan
 }
 
 @media (max-width:560px){.auth-page::after{content:"";display:block;height:clamp(0px,calc(var(--vvh,100dvh) - 670px),146px)}}
+
+/* اقتراحات التسميع */
+#mreader.mk-gap .rd-mkb{transform:translate(-50%,var(--mkY,-88%))!important}
+#mreader .mushaf .w.rd-mk-ok{background:color-mix(in srgb,#22c55e 18%,transparent)!important;box-shadow:inset 0 -2px 0 color-mix(in srgb,#22c55e 70%,transparent)!important;border-radius:4px}
+#mreader.mk-off .mushaf .w.rd-mk-ok{background:none!important;box-shadow:none!important}
+#mreader .rd-nxe{display:flex;align-items:center;gap:6px;margin:0 auto 8px;padding:7px 14px;border:0;border-radius:999px;background:var(--rd-chrome);color:#f5c547;font:600 13px/1.2 var(--f-body,inherit);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer;pointer-events:auto}
+#mreader .rd-nxe .num{color:var(--rd-muted,#aaa);font-weight:500;font-size:12px}
+#mreader.mk-off .rd-nxe{display:none}
+.mpick .mp-ok{background:color-mix(in srgb,#22c55e 22%,transparent);color:#16a34a;border:1px solid color-mix(in srgb,#22c55e 55%,transparent);white-space:nowrap}
+.mpick .mp-ok.on{background:#22c55e;color:#fff}
+#mreader .rd-mkadj{flex-wrap:wrap;row-gap:8px}
+#mreader .rd-mkadj .rd-rg{display:flex;align-items:center;gap:8px;width:100%;font-size:13px}
+#mreader .rd-mkadj .rd-rg input{flex:1}
+.mks{display:grid;gap:12px}
+.mks-n{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mks-n>div{border-radius:14px;padding:10px;text-align:center;display:grid}
+.mks-n .mt-t{background:color-mix(in srgb,#f5c547 20%,transparent)}
+.mks-n .mt-l{background:color-mix(in srgb,#ef4444 18%,transparent)}
+.mks-n b{font-size:1.6rem;line-height:1.2}
+.mks-top p{margin:2px 0}
+.mks-top .q{font-family:"KFGQPC Hafs",serif;font-size:1.3em;font-weight:400}
+.mks-w{display:flex;flex-wrap:wrap;gap:6px}
+.mks-c{font-family:"KFGQPC Hafs",serif;padding:2px 10px;border-radius:999px;font-size:1.05rem}
+.mks-c.t{background:color-mix(in srgb,#f5c547 25%,transparent)}
+.mks-c.l{background:color-mix(in srgb,#ef4444 22%,transparent)}
+.jerr-g{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.jerr-c{all:unset;box-sizing:border-box;display:grid;place-items:center;gap:0;padding:6px 2px;border-radius:10px;background:var(--surface-2,rgba(127,127,127,.08));border:1px solid var(--line);text-align:center;cursor:pointer;min-height:46px}
+.jerr-c[disabled]{cursor:default;opacity:.55}
+.jerr-c b{font-size:.9rem}
+.jerr-c small{font-size:.7rem;font-weight:700}
+.jerr-c.l1{background:color-mix(in srgb,#f5c547 22%,transparent);border-color:color-mix(in srgb,#f5c547 45%,transparent)}
+.jerr-c.l2{background:color-mix(in srgb,#f59e0b 40%,transparent);border-color:#f59e0b}
+.jerr-c.l3{background:color-mix(in srgb,#ef4444 45%,transparent);border-color:#ef4444;color:#fff}
+.jerr-k{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:.78rem;color:var(--muted)}
+.jerr-k span{width:14px;height:14px;border-radius:4px;display:inline-block;margin-inline-start:6px}
+.jerr-k .l1{background:color-mix(in srgb,#f5c547 40%,transparent)}.jerr-k .l2{background:#f59e0b}.jerr-k .l3{background:#ef4444}
+
+#mreader .rd-card.rd-tg:has(.rd-seg){flex-wrap:wrap;row-gap:10px}
+#mreader .rd-card.rd-tg:has(.rd-seg)>span{flex:1 1 100%}
+.jerr-a{margin-top:10px}
+
+.mks-ok{margin:0;color:#16a34a;font-weight:600}
+
+/* أسماء الأجزاء في خريطة الحفظ: تظهر كاملة على سطرين */
+.jc span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.15;font-size:.6rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.3em}
+
+/* شريط تنبيه العرض التجريبي في شاشة الدخول */
+.demo-note{display:flex;flex-direction:column;gap:2px;background:var(--acc-soft,#FDF1CF);border:1px solid rgba(227,160,23,.45);border-radius:12px;padding:10px 12px;margin-bottom:4px}
+.demo-note b{font-size:14px;color:#8A6410}
+.demo-note span{font-size:12.5px;line-height:1.6;color:var(--muted)}
+
+/* حقول العرض التجريبي: مظهر الحقل بدون إدخال حقيقي */
+label.f .demo-fake{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:.95rem;width:100%;min-width:0;min-height:38px;display:flex;align-items:center;letter-spacing:.04em;-webkit-user-select:none;user-select:none}
+@media (pointer:coarse){label.f .demo-fake{font-size:16px;min-height:42px}}
 </style>
 </head>
 <body>
