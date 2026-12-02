@@ -67,7 +67,7 @@ const firstName=n=>{const w=String(n||"").replace(/^(أ\.|أ\/|الأستاذ|ا
 /* ============ الحالة والتخزين ============ */
 const COLS=["members","tasks","logs","sessions","programs","progress","config","circles","exams","certs","recits","tatt","messages"];
 const LIVE={},DEMO={};COLS.forEach(c=>{LIVE[c]=[];DEMO[c]=[]});
-let S=LIVE, MODE="loading", PREV="loading", DB=null, USER=null, UID=null, OWNER=false, ASSETS=null, DL=null, SLOW=false;
+let S=LIVE, MODE="loading", PREV="loading", DB=null, USER=null, UID=null, OWNER=false, ASSETS=null, DL=null, SLOW=false, DEMOLINK=false;
 const READY=new Set();
 const ui={mpage:1,tasmee:false,mstu:"",marks:{},msurah:null,cmode:"month",ptab:"programs",wk:null,skind:"all",pm:"this",from:null,to:null,rtype:"students",circle:"all",cid:null,view:null,sid:null,stab:"plan",date:today(),month:today().slice(0,7),pid:null,q:"",track:"all",teacher:"all",demoAs:null,rsid:null};
 const chains={};
@@ -1489,6 +1489,7 @@ window.addEventListener("hashchange",()=>{const v=location.hash.slice(1);if(v&&v
 function startDemo(){
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const pick=a=>a[Math.floor(rnd()*a.length)];
   COLS.forEach(c=>DEMO[c]=[]);PREV=MODE;S=DEMO;MODE="demo";
+  try{if(zls.get("city",null)==null)zls.set("city",2)}catch(e){}
   const P=(id,d)=>DEMO.members.push({id,status:"active",joined:addDays(today(),-60),...d});
   P("d-admin",{name:"أ. خالد العتيبي",role:"director",meetLink:"https://meet.google.com/abc-defg-hij",phone:"0500000001"});
   P("d-t1",{name:"أ. فهد القحطاني",role:"teacher",meetLink:"https://meet.google.com/xyz-uvwx-rst",phone:"0500000002"});
@@ -1547,6 +1548,25 @@ function startDemo(){
    if(pr)pr.lessons.push({id:"l7",kind:"meeting",title:"لقاء: معاني اسم الله «الرحمن»",at:at.toISOString(),meetLink:"https://meet.google.com/abc-defg-hij",body:"لقاء أسبوعي ضمن برنامج أسماء الله الحسنى"},{id:"l8",kind:"message",title:"«خيركم من تعلّم القرآن وعلّمه»",date:today(),body:"كل آية تحفظها اليوم نور لك في الدنيا والآخرة، استمر!"})}
   const ago=h=>new Date(Date.now()-h*3600000).toISOString();
   DEMO.messages.push({id:"m1",fromId:"d-p1",toId:"d-admin",studentId:"d-s1",body:"السلام عليكم أستاذ خالد، عبدالرحمن عنده اختبار مدرسي الأسبوع القادم، هل يمكن تخفيف المقرر يومين؟",at:ago(30),readAt:ago(29)},{id:"m2",fromId:"d-admin",toId:"d-p1",studentId:"d-s1",body:"وعليكم السلام، لا بأس، نجعلها مراجعة فقط يومي الأحد والاثنين، ونعود بعدها للمقرر.",at:ago(28),readAt:ago(20)},{id:"m3",fromId:"d-p1",toId:"d-admin",studentId:"d-s1",body:"جزاك الله خيراً.",at:ago(19)},{id:"m4",fromId:"d-admin",toId:"d-s1",studentId:"d-s1",body:"أحسنت في تسميع سورة الملك اليوم، ركّز غداً على الآيات 15 إلى 20.",at:ago(3)});
+  /* --- إغناء: أخطاء التسميع على المصحف، الإتقان، الشهادات، التسميع المرئي --- */
+  {const GS=n=>SURAHS.slice(0,n-1).reduce((x,y)=>x+y.a,0);
+   const MK=(su,ay,w,c,h,t)=>({g:GS(su)+ay,w,c,h,t});
+   const put=(sid,n,mks,tn,tl)=>{const L=DEMO.logs.filter(l=>l.studentId===sid&&l.attendance!=="absent").sort((a,b)=>a.date<b.date?1:-1);const l=L[n];if(!l)return;l.marks=mks;l.tanbih=tn;l.talqin=tl};
+   put("d-s2",0,[MK(58,2,3,1,0,"t"),MK(58,4,0,2,null,"l"),MK(58,7,5,null,null,"t"),MK(59,2,1,0,1,"t")],3,1);
+   put("d-s2",2,[MK(58,11,2,3,null,"t"),MK(59,9,4,null,null,"l")],2,1);
+   put("d-s3",0,[MK(78,1,0,1,0,"t"),MK(78,6,2,null,null,"t"),MK(79,3,1,0,null,"l"),MK(80,2,4,2,1,"t"),MK(80,9,1,null,null,"t")],4,1);
+   put("d-s3",1,[MK(78,19,3,1,null,"l"),MK(79,15,0,0,0,"t")],1,1);
+   put("d-s4",0,[MK(2,26,5,2,1,"t"),MK(2,31,1,null,null,"l"),MK(9,18,3,0,null,"t")],2,1);
+   put("d-s4",2,[MK(18,10,2,1,0,"t"),MK(18,22,6,null,null,"t"),MK(10,7,0,2,null,"l")],2,1);
+   put("d-s5",0,[MK(91,4,1,0,null,"t"),MK(93,3,2,1,1,"t"),MK(97,2,0,null,null,"l")],2,1);
+   const s2=DEMO.members.find(x=>x.id==="d-s2");if(s2)s2.mkDone={[(GS(58)+2)+":3"]:addDays(today(),-6),[(GS(59)+2)+":1"]:addDays(today(),-3)};
+   const s3=DEMO.members.find(x=>x.id==="d-s3");if(s3)s3.mkDone={[(GS(78)+6)+":2"]:addDays(today(),-4)};
+   DEMO.certs.push({id:"z2",studentId:"d-s4",title:"شهادة تقدير في التلاوة",body:"لانتظامه في وِرد التلاوة اليومي طوال الفصل وحرصه على إتقان أحكام التجويد.",date:addDays(today(),-8),signer:"أ. خالد العتيبي",issuedBy:"d-admin"},
+     {id:"z3",studentId:"d-s2",title:"شهادة إتمام جزء قد سمع",body:"لإتمامه حفظ جزء قد سمع واجتيازه الاختبار بتقدير ممتاز.",date:addDays(today(),-11),signer:"أ. خالد العتيبي",issuedBy:"d-admin"});
+   DEMO.recits.push({id:"r3",studentId:"d-s3",teacherId:"d-t1",date:addDays(today(),-1),createdAt:new Date(Date.now()-864e5).toISOString(),title:"سورة النبأ 1–20",kind:"video",note:"سمّعت من البيت لتعذّر الحضور",status:"pending"},
+     {id:"r4",studentId:"d-s5",teacherId:"d-t1",date:addDays(today(),-4),title:"سورة الشمس والليل",status:"reviewed",grade:5,errJali:0,errKhafi:1,feedback:"تلاوة جميلة، انتبه لمخرج الضاد في «ضحاها».",reviewedBy:"d-t1",reviewedAt:new Date(Date.now()-3*864e5).toISOString()});
+   const s4=DEMO.members.find(x=>x.id==="d-s4");if(s4){s4.msgStudent="أحسنت يا عمر، أنهيت ثلث الختمة. حافظ على وجهين كل يوم.";s4.msgParent="الطالب منتظم في وِرده، نرجو تثبيت وقت القراءة بعد المغرب."}
+   const s2b=DEMO.members.find(x=>x.id==="d-s2");if(s2b)s2b.hifzMap={...(s2b.hifzMap||{}),27:"r"};}
   ui.demoAs="d-admin";ui.view=null;render();
 }
 
@@ -1743,7 +1763,7 @@ function mushafView(m){
   ${staff?`<div class="card tasmee ${tm?"on":""}"><div class="row between"><label class="row"><input type="checkbox" id="m-tm" data-change="tasmee" ${tm?"checked":""} style="width:18px;height:18px;accent-color:var(--primary)"><b>وضع التسميع</b></label>
    ${tm?`<div class="row"><select id="m-stu" data-change="mStu"><option value="">— الطالب —</option>${myStudents(m).filter(s=>canAttend(m,s)).map(s=>`<option value="${s.id}" ${ui.mstu===s.id?"selected":""}>${esc(s.name)}</option>`).join("")}</select>
    <span class="mlegend mt-t"><span class="dot"></span>تنبيه <b class="num">${cnt.t}</b></span><span class="mlegend mt-l"><span class="dot"></span>تلقين <b class="num">${cnt.l}</b></span>
-   <button class="btn sm pri" data-act="saveTasmee" ${ui.mstu&&(cnt.t+cnt.l)?"":"disabled"}>حفظ في سجل اليوم</button><button class="btn sm" data-act="clearMarks">مسح العلامات</button></div>`:`<span class="hint">فعّله أثناء تسميع الطالب، ثم اضغط على الكلمة في المصحف لتعليم الملاحظة.</span>`}</div>
+   <button class="btn sm pri" data-act="saveTasmee" ${ui.mstu&&(cnt.t+cnt.l+mkOkN())?"":"disabled"}>حفظ في سجل اليوم</button><button class="btn sm" data-act="clearMarks">مسح العلامات</button></div>`:`<span class="hint">فعّله أثناء تسميع الطالب، ثم اضغط على الكلمة في المصحف لتعليم الملاحظة.</span>`}</div>
    ${tm?`<p class="hint" style="margin-top:6px">اضغط الكلمة: <b>الأولى</b> <b style="color:var(--yel)">تنبيه</b>، <b>الثانية</b> <b style="color:var(--red)">تلقين</b>، <b>الثالثة</b> تزيلها. الضغط المطوّل على الآية يفتح خياراتها.</p>`:""}</div>`:""}
   <div id="rd-host" class="rd-host" style="${RD._hostH?`height:${RD._hostH}px`:""}"></div>
   <p class="hint rd-attr">النص بخط مجمع الملك فهد لطباعة المصحف الشريف، وتوزيع الصفحات والأسطر من مصحف المدينة (بيانات quran.ws، رخصة CC BY 4.0).</p>`;
@@ -2636,7 +2656,7 @@ function rAyHL0(o,sel,cls){const ws=[...o.querySelectorAll(sel)];if(!ws.length)r
     const R=[...arr,...ex].map(e=>e.getBoundingClientRect());const lr=l.getBoundingClientRect(),pr=pg.getBoundingClientRect();const left=Math.min(...R.map(r=>r.left)),right=Math.max(...R.map(r=>r.right));
     const d=document.createElement("i");d.className=cls;Object.assign(d.style,{left:(left-pr.left-3)+"px",width:(right-left+6)+"px",top:(lr.top-pr.top+lr.height*.08)+"px",height:(lr.height*.84)+"px"});pg.appendChild(d)})}
 function rTmBar(){const m=me();const c={t:0,l:0};Object.values(ui.marks).forEach(v=>{if(v)c[MT(v.t)]++});let st=[];try{st=myStudents(m).filter(s=>canAttend(m,s))}catch(e){}
-  return `<div class="rd-tmbar"><select id="rd-stu" data-change="mStu" aria-label="الطالب"><option value="">— الطالب —</option>${st.map(s=>`<option value="${s.id}" ${ui.mstu===s.id?"selected":""}>${esc(s.name)}</option>`).join("")}</select><span class="tb-t">تنبيه <b>${AR_D(c.t)}</b></span><span class="tb-l">تلقين <b>${AR_D(c.l)}</b></span><button data-act="saveTasmee" ${ui.mstu&&(c.t+c.l)?"":"disabled"}>حفظ في سجل اليوم</button></div>`}
+  return `<div class="rd-tmbar"><select id="rd-stu" data-change="mStu" aria-label="الطالب"><option value="">— الطالب —</option>${st.map(s=>`<option value="${s.id}" ${ui.mstu===s.id?"selected":""}>${esc(s.name)}</option>`).join("")}</select><span class="tb-t">تنبيه <b>${AR_D(c.t)}</b></span><span class="tb-l">تلقين <b>${AR_D(c.l)}</b></span><button data-act="saveTasmee" ${ui.mstu&&(c.t+c.l+mkOkN())?"":"disabled"}>حفظ في سجل اليوم</button></div>`}
 /* موضع الخطأ داخل الكلمة: قياس دقيق لموضع الحرف بخط حفص ثم إسقاطه على كلمة المصحف */
 const MKX={};let _mkSp=null;
 function mkClusX(txt,c){const k=txt+"|"+c;if(MKX[k])return MKX[k];try{if(!_mkSp){_mkSp=document.createElement("span");_mkSp.setAttribute("aria-hidden","true");_mkSp.style.cssText='position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;white-space:nowrap;direction:rtl;font:400 80px "KFGQPC Hafs";line-height:1;contain:layout';document.body.appendChild(_mkSp)}
@@ -2649,19 +2669,19 @@ function mkClusX(txt,c){const k=txt+"|"+c;if(MKX[k])return MKX[k];try{if(!_mkSp)
 let _mkCv=null;function mkInk(t,font){try{_mkCv=_mkCv||document.createElement("canvas").getContext("2d");const x=_mkCv;x.font=font;x.textAlign="left";x.direction="ltr";const m=x.measureText(t);if(m.actualBoundingBoxRight==null)return null;return[-m.actualBoundingBoxLeft,m.actualBoundingBoxRight,m.width]}catch(e){return null}}
 function mkSty(){return zls.get("mksty","gap")==="in"?"in":"gap"}
 function rMkZ(o){o=o||document.getElementById("mreader");if(!o)return;o.querySelectorAll(".rd-mkz,.rd-mkb").forEach(x=>x.remove());let HM=null;try{const sid=rHeatSid();if(sid&&zls.get("rheat",true)!==false)HM=heatMap(sid)}catch(e){}const ST=mkSty();o.classList.toggle("mk-gap",ST==="gap");o.classList.toggle("mk-off",zls.get("rheat",true)===false);const PB=[];
-  o.querySelectorAll(".rd-stage>.rd-page [data-rk], .rd-stage>.rd-spread .rd-page [data-rk]").forEach(w=>{const k=w.dataset.rk;const m=ui.marks[k]||(HM&&HM[k]);if(!m)return;const isH=!ui.marks[k];
-      if(m.c==null){if(!isH||ST!=="gap")return;const t0=m.lt||"t";const pg0=w.closest(".rd-page");const r0=w.getBoundingClientRect(),p0=pg0.getBoundingClientRect();if(!r0.width)return;const l0=w.closest(".ql")||w.parentNode;const lr0=l0.getBoundingClientRect();const fs0=Math.max(10,Math.min(16,(lr0.height||r0.height)*.28));
+  o.querySelectorAll(".rd-stage>.rd-page [data-rk], .rd-stage>.rd-spread .rd-page [data-rk]").forEach(w=>{const k=w.dataset.rk;const m=ui.marks[k]||(HM&&HM[k]);if(!m)return;const isH=!ui.marks[k];if(isH&&m.ok)return;
+      if(m.c==null){if(!isH||ST!=="gap")return;const t0=m.lt||"t";const pg0=w.closest(".rd-page");const r0=w.getBoundingClientRect(),p0=pg0.getBoundingClientRect();if(!r0.width)return;const l0=w.closest(".ql")||w.parentNode;const lr0=l0.getBoundingClientRect();const fs0=Math.max(10,Math.min(16,(lr0.height||r0.height)*.28))*(+zls.get("mkSz",100)/100);
         const bd=document.createElement("i");bd.className="rd-mkb "+t0;bd.innerHTML=`<small>${t0==="l"?"تلقين":"تنبيه"}${m.n>1?" ×"+AR_D(m.n):""}</small>`;Object.assign(bd.style,{left:((r0.left+r0.right)/2-p0.left)+"px",top:(lr0.top-p0.top)+"px",fontSize:fs0+"px"});pg0.appendChild(bd);PB.push(bd.getBoundingClientRect());return}const[g,wi]=k.split(":").map(Number);const txt=wtext(g,wi);const cl=CLUS(txt);if(!cl[m.c])return;
     const t=ui.marks[k]?MT(m.t):(m.lt||"t");const pg=w.closest(".rd-page");const r=w.getBoundingClientRect(),pr=pg.getBoundingClientRect();if(!r.width)return;
     let x1,x2;const P=mkClusX(txt,m.c);
     if(P){let bl=r.left,bw=r.width;const cs=getComputedStyle(w);const qi=mkInk(w.textContent.trim(),cs.fontStyle+" "+cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily);if(qi&&qi[2]>0&&qi[1]-qi[0]>2){const sc=r.width/qi[2];const il=r.left+Math.max(0,qi[0])*sc,ir=r.left+Math.min(qi[2]+(qi[1]-qi[2]),qi[1])*sc;if(ir-il>4){bl=il;bw=ir-il}}x2=bl+bw-P[0]*bw;x1=bl+bw-P[1]*bw}else{const wt=c=>{const b=c[0];return /[اأإآٱدذرزوؤةء]/.test(b)?.75:/[سشصضطظ]/.test(b)?1.45:/[لك]/.test(b)?.9:1};const tot=cl.reduce((a,c)=>a+wt(c),0);let off=0;for(let i=0;i<m.c;i++)off+=wt(cl[i]);x2=r.right-off/tot*r.width;x1=x2-wt(cl[m.c])/tot*r.width}
     if(x2-x1<6){const cx=(x1+x2)/2;x1=cx-3;x2=cx+3}w.classList.add("mk-part");
     const z=document.createElement("i");z.className="rd-mkz "+t+(m.h!=null?" h":"");Object.assign(z.style,{left:(x1-pr.left-1)+"px",width:(x2-x1+2)+"px",top:(r.top-pr.top)+"px",height:r.height+"px"});pg.appendChild(z);
-    if(ST==="gap"){const l=w.closest(".ql")||w.parentNode;const lr=l.getBoundingClientRect();const lh=lr.height||r.height;const fs=Math.max(10,Math.min(16,lh*.28));
+    if(ST==="gap"){const l=w.closest(".ql")||w.parentNode;const lr=l.getBoundingClientRect();const lh=lr.height||r.height;const fs=Math.max(10,Math.min(16,lh*.28))*(+zls.get("mkSz",100)/100);
       const hv=m.h!=null?[...cl[m.c]].slice(1)[m.h]:null;const bdg=document.createElement("i");bdg.className="rd-mkb "+t;bdg.innerHTML=`<b>${esc(cl[m.c])}</b>${hv&&HARAKA[hv]?`<small>${esc(HARAKA[hv])}</small>`:""}${isH&&m.n>1?`<small>×${AR_D(m.n)}</small>`:""}`;
       Object.assign(bdg.style,{left:((x1+x2)/2-pr.left)+"px",top:(lr.top-pr.top)+"px",fontSize:fs+"px"});pg.appendChild(bdg);
       const br=bdg.getBoundingClientRect();if(br.left<pr.left+2)bdg.style.left=(parseFloat(bdg.style.left)+(pr.left+2-br.left))+"px";else if(br.right>pr.right-2)bdg.style.left=(parseFloat(bdg.style.left)-(br.right-pr.right+2))+"px";for(let n=0;n<6;n++){const b2=bdg.getBoundingClientRect();const hit=PB.find(q=>Math.abs(q.top-b2.top)<4&&q.left<b2.right+2&&q.right>b2.left-2);if(!hit)break;const dl=(b2.left+b2.right)/2>(hit.left+hit.right)/2?hit.right+3-b2.left:-(b2.right-hit.left+3);bdg.style.left=(parseFloat(bdg.style.left)+dl)+"px"}PB.push(bdg.getBoundingClientRect())}})}
-function rTmSync(){const c={t:0,l:0};Object.values(ui.marks).forEach(v=>{if(v)c[MT(v.t)]++});const card=document.querySelector(".card.tasmee");if(!card)return;const a=card.querySelector(".mlegend.mt-t .num"),b=card.querySelector(".mlegend.mt-l .num");if(a)a.textContent=c.t;if(b)b.textContent=c.l;const sv=card.querySelector('[data-act="saveTasmee"]');if(sv)sv.disabled=!(ui.mstu&&(c.t+c.l))}
+function rTmSync(){const c={t:0,l:0};Object.values(ui.marks).forEach(v=>{if(v)c[MT(v.t)]++});const card=document.querySelector(".card.tasmee");if(!card)return;const a=card.querySelector(".mlegend.mt-t .num"),b=card.querySelector(".mlegend.mt-l .num");if(a)a.textContent=c.t;if(b)b.textContent=c.l;const sv=card.querySelector('[data-act="saveTasmee"]');if(sv)sv.disabled=!(ui.mstu&&(c.t+c.l+mkOkN()))}
 async function rOffDl(){if(RD.offRun)return;RD.offRun=true;rRender(true);const C=typeof caches!=="undefined"?await caches.open("maeen-mushaf-1").catch(()=>null):null;
   const P=t=>{const e=document.getElementById("rd-offp");if(e)e.textContent=t};const fonts=new Set(["QCF4_QBSML"]);let done=0,fail=0;
   const one=async u=>{try{if(C&&await C.match(u))return await (u.endsWith(".json")?(await C.match(u)).json():null);const r=await fetch(u);if(!r.ok)throw 0;if(C)await C.put(u,r.clone());return u.endsWith(".json")?await r.json():null}catch(e){fail++;return null}};
@@ -2745,7 +2765,7 @@ function rSheetHTML(){const s=RD.sheet;if(!s)return"";let t="",b="";const pg=RD.
     <label class="rd-f"><span>القارئ</span><select class="rd-sel" data-rchange="rc">${RECITERS.map(([k,l])=>`<option value="${k}" ${plRc()===k?"selected":""}>${esc(l)}</option>`).join("")}</select></label>
     <label class="rd-f"><span>التفسير الافتراضي</span><select class="rd-sel" data-rchange="tfSrc">${RTAF.map(([k,l])=>`<option value="${k}" ${k===(RD.tfSrc||zls.get("rtaf",RTAF[0][0]))?"selected":""}>${l}</option>`).join("")}</select></label>
     <h4 class="rd-h">الحفظ</h4><div class="rd-card rd-tg"><span><b>وضع الحفظ</b><small class="muted">تُخفى الآيات، والمس أي كلمة لإظهارها وتختبر حفظك</small></span><button class="rd-sw ${RD.mem?"on":""}" data-ract="memTg" aria-label="وضع الحفظ"><i></i></button></div><h4 class="rd-h">القراءة بدون إنترنت</h4><div class="rd-card rd-off"><span><b>${zls.get("offdone",0)?"المصحف محفوظ على هذا الجهاز ✓":"حفظ المصحف كاملاً على هذا الجهاز"}</b><small class="muted" id="rd-offp">${RD.offRun?"جارٍ التنزيل…":zls.get("offdone",0)?"تقدر تقرأ أي صفحة حتى بدون اتصال.":"تقريباً ٥٠ ميجابايت · يُفضّل على شبكة Wi‑Fi. الصفحات اللي تفتحها تنحفظ تلقائياً."}</small></span><button class="rd-btn" data-ract="offDl" ${RD.offRun?"disabled":""}>${zls.get("offdone",0)?"تحديث":"تنزيل"}</button></div>
-    <h4 class="rd-h">أخطاء التسميع</h4><div class="rd-card rd-tg"><span><b>إظهار مواضع التنبيه والتلقين</b><small class="muted">${rHeatSid()?"تظهر الكلمات اللي نبّهك عليها المعلم بالأصفر، واللي لُقّنتها بالأحمر":"تظهر للطالب وولي الأمر، وللمعلم عند اختيار طالب في صفحة المصحف"}</small></span><button class="rd-sw ${zls.get("rheat",true)!==false?"on":""}" data-ract="heatTg" aria-label="إظهار الأخطاء"><i></i></button></div><div class="rd-card rd-tg"><span><b>شكل علامة الحرف</b><small class="muted">«داخل الكلمة»: لون مكان الحرف فقط. «بين السطور»: وسم صغير بالحرف والحركة في المسافة فوق الكلمة</small></span><div class="rd-seg">${[["in","داخل الكلمة"],["gap","بين السطور"]].map(([v,l])=>`<button class="${mkSty()===v?"on":""}" data-ract="mkSty" data-v="${v}">${l}</button>`).join("")}</div></div>
+    <h4 class="rd-h">أخطاء التسميع</h4><div class="rd-card rd-tg"><span><b>إظهار مواضع التنبيه والتلقين</b><small class="muted">${rHeatSid()?"تظهر الكلمات اللي نبّهك عليها المعلم بالأصفر، واللي لُقّنتها بالأحمر":"تظهر للطالب وولي الأمر، وللمعلم عند اختيار طالب في صفحة المصحف"}</small></span><button class="rd-sw ${zls.get("rheat",true)!==false?"on":""}" data-ract="heatTg" aria-label="إظهار الأخطاء"><i></i></button></div>${(()=>{try{return isPA(realMe())}catch(e){return false}})()?`<div class="rd-card rd-tg"><span><b>شكل علامة الحرف</b><small class="muted">«داخل الكلمة»: لون مكان الحرف فقط. «بين السطور»: وسم صغير بالحرف والحركة في المسافة فوق الكلمة</small></span><div class="rd-seg">${[["in","داخل الكلمة"],["gap","بين السطور"]].map(([v,l])=>`<button class="${mkSty()===v?"on":""}" data-ract="mkSty" data-v="${v}">${l}</button>`).join("")}</div></div><div class="rd-card rd-tg rd-mkadj"><span><b>حجم وسم الخطأ وارتفاعه</b><small class="muted">اسحب لتكبير الوسم أو رفعه فوق الكلمة</small></span><label class="rd-rg">الحجم<input type="range" min="70" max="150" step="5" value="${+zls.get("mkSz",100)}" data-rchange="mkSz"></label><label class="rd-rg">الارتفاع<input type="range" min="0" max="100" step="4" value="${+zls.get("mkUp",48)}" data-rchange="mkUp"></label></div>`:""}
     <h4 class="rd-h">المظهر</h4><div class="rd-seg rd-seg3">${[["light","نهاري"],["dark","ليلي"],["system","تلقائي"]].map(([k,l])=>`<button class="${(tm||"system")===k?"on":""}" data-ract="theme" data-v="${k}">${l}</button>`).join("")}</div>
     <h4 class="rd-h">العرض</h4><div class="rd-row"><button class="rd-btn" data-ract="fs">${fs?"الخروج من ملء الشاشة":"ملء الشاشة"}</button><button class="rd-btn" data-ract="sheet" data-v="idx">الانتقال لسورة/جزء ‹</button></div>
     <label class="rd-f"><span>الانتقال لصفحة</span><div class="rd-go"><input class="rd-sel" id="rd-pg" type="number" min="1" max="604" value="${pg}" inputmode="numeric"><button class="rd-btn pri" data-ract="goPg">اذهب</button></div></label>
@@ -2912,7 +2932,7 @@ function rBind(o){let sx=0,sy=0,moved=false,t0=0;
   o.addEventListener("pointerup",e=>{clearTimeout(RD._lpT);if(RD._lpDone){RD._lpDone=false;sx=0;return}if(!sx)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=0;if(RD._drag){RD._drag=false;let v=0;{const H=(RD._vh||[]).concat([[performance.now(),e.clientX]]);const tN=H[H.length-1][0];const S=H.filter(h=>tN-h[0]<=110);if(S.length>1){const dt=S[S.length-1][0]-S[0][0],dxv=S[S.length-1][1]-S[0][1];if(dt>8){const sv=dxv/dt;if(Math.sign(sv)===Math.sign(dx))v=Math.abs(sv)}}}RD._vh=[];rDragEnd(dx,v);return}if(!e.target.closest(".rd-stage")||e.target.closest(".rd-nav"))return;
     if(Math.abs(dx)>50&&Math.abs(dy)<80){rNav(dx>0?1:-1);return}
     if(moved||Date.now()-t0>600)return;
-    if(!RD.sheet&&RD.mem){const w=e.target.closest("[data-mk]");if(w){rMemTap(w);return}}if(!RD.sheet&&rTasmee()){const w=e.target.closest("[data-rk]");if(w){const k=w.dataset.rk;const x=ui.marks[k];if(!x){ui.marks[k]={t:"t",c:null,h:null};ui.mpick=k}else if(MT(x.t)==="t"){x.t="l";ui.mpick=k}else{delete ui.marks[k];if(ui.mpick===k)ui.mpick=null}ui.mlast=ui.marks[k]?k:null;rRender(true);rTmSync();return}}
+    if(!RD.sheet&&RD.mem){const w=e.target.closest("[data-mk]");if(w){rMemTap(w);return}}if(!RD.sheet&&!rTasmee()&&window.rHeatTap&&rHeatTap(e))return;if(!RD.sheet&&rTasmee()){const w=e.target.closest("[data-rk]");if(w){const k=w.dataset.rk;const x=ui.marks[k];if(!x){ui.marks[k]={t:"t",c:null,h:null};ui.mpick=k}else if(MT(x.t)==="t"){x.t="l";ui.mpick=k}else{delete ui.marks[k];if(ui.mpick===k)ui.mpick=null}ui.mlast=ui.marks[k]?k:null;rRender(true);rTmSync();return}}
     
     if(RD.sheet){RD.sheet=null;RD.g=null;rRender();return}RD.chrome=!RD.chrome;o.classList.toggle("rd-hide",!RD.chrome)});
   o.addEventListener("scroll",e=>{const st=e.target;if(!st.classList||!st.classList.contains("rd-strip")||RD._stProg)return;rStripScrub(st)},true);
@@ -2924,7 +2944,7 @@ function rBind(o){let sx=0,sy=0,moved=false,t0=0;
   o.addEventListener("click",e=>{if(RD._stMv&&e.target.closest(".rd-strip")){RD._stMv=false;e.preventDefault();e.stopPropagation();return}if(e.target.closest(".rd-th")){clearTimeout(RD._stT);RD._stIgn=Date.now()+900;RD._stDown=false;const bub=o.querySelector(".rd-sbub");if(bub)bub.hidden=true}const b=e.target.closest("[data-ract]");if(!b||!o.contains(b))return;e.preventDefault();e.stopPropagation();const v=b.dataset.v;const f=RACT[b.dataset.ract];if(f)f(v,b)},true);
   o.addEventListener("keydown",e=>{if(e.target.id==="rd-q"&&e.key==="Enter"){clearTimeout(window.__rdq);RD.q=e.target.value;rRender(true);const f=o.querySelector(".rd-sh-srch .rd-list .rd-li");if(f){e.preventDefault();f.click()}}});
   o.addEventListener("input",e=>{if(e.target.id!=="rd-q")return;RD.q=e.target.value;clearTimeout(window.__rdq);window.__rdq=setTimeout(()=>{rRender(true);const i=document.getElementById("rd-q");if(i){i.focus();const n=i.value.length;try{i.setSelectionRange(n,n)}catch(_){}}},350)});
-  o.addEventListener("change",e=>{const el=e.target.closest("[data-rchange]");if(!el)return;const k=el.dataset.rchange;if(k==="slide")rGo(+el.value);else if(k==="rc"){try{localStorage.setItem("halaqa-rc",el.value)}catch(e){}toast("تم اختيار القارئ")}else if(k==="q"){}else if(/^r[FT][SA]$/.test(k)){const w=k[1],cur=w==="F"?RD.rF:RD.rT;const[si,a]=sa(cur);let ns=si,na=a;if(k[2]==="S"){ns=+el.value;na=1}else na=+el.value;const g=Q.ss[ns]+Math.min(na,Q.s[ns][1])-1;if(w==="F"){RD.rF=g;if(RD.rT<g)RD.rT=Math.min(Q.ss[ns]+Q.s[ns][1]-1,g+4)}else RD.rT=Math.max(g,RD.rF);rRender(true)}else if(k==="tfSrc"){RD.tfSrc=el.value;zls.set("rtaf",el.value);rRender(true)}});}
+  o.addEventListener("change",e=>{const el=e.target.closest("[data-rchange]");if(!el)return;const k=el.dataset.rchange;if(k==="slide")rGo(+el.value);else if(k==="rc"){try{localStorage.setItem("halaqa-rc",el.value)}catch(e){}toast("تم اختيار القارئ")}else if(k==="mkSz"||k==="mkUp"){zls.set(k,+el.value);rMkZ()}else if(k==="q"){}else if(/^r[FT][SA]$/.test(k)){const w=k[1],cur=w==="F"?RD.rF:RD.rT;const[si,a]=sa(cur);let ns=si,na=a;if(k[2]==="S"){ns=+el.value;na=1}else na=+el.value;const g=Q.ss[ns]+Math.min(na,Q.s[ns][1])-1;if(w==="F"){RD.rF=g;if(RD.rT<g)RD.rT=Math.min(Q.ss[ns]+Q.s[ns][1]-1,g+4)}else RD.rT=Math.max(g,RD.rF);rRender(true)}else if(k==="tfSrc"){RD.tfSrc=el.value;zls.set("rtaf",el.value);rRender(true)}});}
 const RACT={offDl:()=>rOffDl(),close:()=>rClose(),full:()=>rFull(true),nav:v=>rNav(+v),go:v=>{RD.g=null;rGo(+v)},goG:v=>{const g=+v;RD.sheet=null;rGo(pageOf(g),g);RD.sheet=null;rRender()},noop:()=>{},
   sheet:v=>{RD.sheet=RD.sheet===v&&v!=="rep"?null:v;rRender()},closeSheet:()=>{RD.sheet=null;RD.g=null;rRender()},idxTab:v=>{RD.idx=v;rRender();const sb=document.querySelector("#mreader .rd-sb");if(sb&&v!=="s"){const h=document.querySelector("#mreader .rd-jh.cur");if(h)sb.scrollTop=h.offsetTop-70}},
   menu:()=>{RD.sheet=RD.lastTab||"idx";rRender();rIdxScroll()},tab:v=>{RD.bmPickG=null;RD.sheet=v;rRender();rIdxScroll()},hlBy:v=>{RD.hlBy=v;rRender(true)},
@@ -3728,12 +3748,12 @@ async function upsertRow(t,id,data){
   // السجل الموجود يُعدَّل بـ update (لأن upsert يفحص صلاحية الإضافة أيضاً فيرفض تعديلات الطالب وولي الأمر)
   if(RAW[t]&&RAW[t].has(id)){const{data:r,error}=await SB.from(t).update({data}).eq("id",id).select("id");if(error)throw error;if(!r||!r.length)throw{message:"not allowed (row-level security)"};return}
   const{error}=await SB.from(t).upsert({id,data});if(error)throw error}
-async function deleteRow(t,id){const{error}=await SB.from(t).delete().eq("id",id);if(error)throw error}
+async function deleteRow(t,id){if(MODE==="demo")return;const{error}=await SB.from(t).delete().eq("id",id);if(error)throw error}
 async function syncNote(ref,aud,text,sid){const id=ref+"|"+aud;const cur=RAW.notes.get(id);const curT=cur&&cur.data?cur.data.text:"";
   if(String(text||"").trim()===String(curT||"").trim())return;
   if(text&&String(text).trim())await upsertRow("notes",id,{ref,audience:aud,studentId:sid,text:String(text)});
   else if(RAW.notes.has(id))await deleteRow("notes",id)}
-async function remotePut(c,id,data){
+async function remotePut(c,id,data){if(MODE==="demo")return;
   if(c==="logs"){const{noteStudent,noteParent,noteStaff,note,...rest}=data;await upsertRow("logs",id,rest);
     const sid=data.studentId;const mm=me();
     if(noteStudent!==undefined||note!==undefined)await syncNote(id,"student",noteStudent??note,sid);
@@ -3743,7 +3763,7 @@ async function remotePut(c,id,data){
     if(msgParent!==undefined&&isStaff(me())&&rest.role==="student")await syncNote("m:"+id,"parent",msgParent,id);return}
   await upsertRow(c,id,data);
 }
-async function remoteDel(c,id){
+async function remoteDel(c,id){if(MODE==="demo")return;
   await deleteRow(c,id);
   if(c==="logs")for(const a of ["student","parent","staff"]){const k=id+"|"+a;if(RAW.notes.has(k))try{await deleteRow("notes",k)}catch(e){}}
 }
@@ -3757,7 +3777,7 @@ function rebuild(){
   if(ME_SIG&&sig!==ME_SIG){ME_SIG=sig;setTimeout(reloadAll,300)}else ME_SIG=sig;
 }
 function scheduleRender(){if(RENDER_Q)return;RENDER_Q=true;requestAnimationFrame(()=>{RENDER_Q=false;rebuild();if(S===LIVE)render();snapSaveSoon()})}
-async function loadTable(t){const map=new Map();let from=0;for(;;){const{data,error}=await SB.from(t).select("id,data").range(from,from+999);if(error)throw error;data.forEach(r=>map.set(r.id,r));if(data.length<1000)break;from+=1000}RAW[t]=map}
+async function loadTable(t){if(MODE==="demo")return;const map=new Map();let from=0;for(;;){const{data,error}=await SB.from(t).select("id,data").range(from,from+999);if(error)throw error;data.forEach(r=>map.set(r.id,r));if(data.length<1000)break;from+=1000}RAW[t]=map}
 async function reloadTable(c){if(!SB||MODE!=="live")return;try{await loadTable(c);if(c==="logs"||c==="members")await loadTable("notes");scheduleRender()}catch(e){}}
 async function reloadAll(){if(!SB)return;try{await Promise.all(TABLES.map(loadTable));offApplyQueueToRaw();OFF.on=false;rebuild();snapSave();if(S===LIVE)render()}catch(e){console.error(e);if(await snapLoad()){OFF.on=true;offApplyQueueToRaw();rebuild();if(S===LIVE)render();toast("أنت غير متصل: تعرض المنصة آخر بيانات محفوظة على جهازك")}else toast(errMsg(e,"تعذّر تحميل البيانات"),"err")}}
 function subscribe(){
@@ -3881,11 +3901,14 @@ async function loadLB(f,t){const key=f+t;if(LB.key===key&&LB.rows)return;LB.key=
 
 async function boot(){
   render();swRegister();
-  if(!SB){MODE="nodb";render();return}
+  const DEMOQ=/[?&]demo=1\b/.test(location.search);
+  if(DEMOQ)DEMOLINK=true;
+  if(!SB){if(DEMOQ){MODE="auth";ui.auth="login";render();return}MODE="nodb";render();return}
   SB.auth.onAuthStateChange((ev,sess)=>{
     if(ev==="PASSWORD_RECOVERY"){ui.auth="reset";MODE="auth";render();return}
     if((ev==="SIGNED_IN"||ev==="INITIAL_SESSION"||ev==="TOKEN_REFRESHED")&&sess&&ui.auth!=="reset"){if(MODE!=="demo")startSession(sess);return}
     if(ev==="SIGNED_OUT"){stopSession();if(MODE!=="demo"){MODE="auth";ui.auth="login";render()}}});
+  if(DEMOQ){MODE="auth";ui.auth="login";render();return}
   const{data}=await SB.auth.getSession();
   if(!data.session&&MODE==="loading"){MODE="auth";ui.auth=ui.auth||"login";render();
     try{await loadTable("config");rebuild();if(MODE==="auth")render()}catch(e){}}
@@ -4315,5 +4338,81 @@ if(A.saveTasmee){const _st=A.saveTasmee;A.saveTasmee=()=>{const rid=ui.tmRecit;c
   const fix=()=>{clearTimeout(t);t=setTimeout(()=>{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.type!=="checkbox"&&a.type!=="radio")return;const x=scrollX,y=scrollY;scrollTo(x,y+1);scrollTo(x,y);document.querySelectorAll(".tabbar").forEach(b=>{const d=b.style.display;b.style.display="none";void b.offsetHeight;b.style.display=d})},320)};
   addEventListener("focusout",fix,true);document.addEventListener("change",e=>{if(e.target&&e.target.tagName==="SELECT")fix()},true);
   if(window.visualViewport)visualViewport.addEventListener("resize",fix);addEventListener("pageshow",fix);addEventListener("orientationchange",fix);document.addEventListener("visibilitychange",()=>{if(!document.hidden)fix()})})();
+function mkOkN(){try{return ui&&ui.mkOk?Object.keys(ui.mkOk).length:0}catch(e){return 0}}
+/* ===== اقتراحات التسميع: ملخص بعد الحفظ، الخطأ التالي، استماع للخطأ، «أتقنها»، تقرير ولي الأمر، خريطة الأجزاء، ضبط الوسم ===== */
+/* «أتقنها»: الكلمات التي أتقنها الطالب تُحفظ في mkDone بالعضو، وتظهر بالأخضر ولا تُحسب خطأ */
+(function(){
+  const _hm=heatMap;heatMap=function(sid){const M=_hm(sid);let D={};try{const s=get("members",sid);D=(s&&s.mkDone)||{}}catch(e){}Object.values(M).forEach(o=>{o.ok=!!D[o.g+":"+o.w]});return M};
+  const _ah=rApplyHeat;rApplyHeat=function(o){const c=_ah(o);try{if(zls.get("rheat",true)===false)return c;const sid=rHeatSid();if(!sid)return c;const M=heatMap(sid);
+    const PD=(ui.tasmee&&ui.mkOk)||{};o.querySelectorAll(".rd-page [data-rk]").forEach(w=>{const k=w.dataset.rk;const x=M[k];if(!x||!(x.ok||PD[k]))return;const red=w.classList.contains("rd-mk-l");w.classList.remove("rd-mk-t","rd-mk-l");w.removeAttribute("title");if(PD[k]&&!x.ok){w.classList.add("rd-mk-ok");w.title="أتقنها — تُحذف بعد الحفظ"}c[red?"l":"t"]=Math.max(0,c[red?"l":"t"]-1)})}catch(e){}return c};
+  const _pk=pickerHTML;pickerHTML=function(){let h=_pk();try{const k=ui.mpick;if(!h||!k||!ui.mstu)return h;const o=heatMap(ui.mstu)[k];if(!o)return h;
+    const b=(o.ok||(ui.mkOk&&ui.mkOk[k]))?`<button type="button" class="btn sm mp-ok on" data-act="mpOkUndo" title="إرجاعها كخطأ">أُتقنت ✓</button>`:`<button type="button" class="btn sm mp-ok" data-act="mpOk" title="الطالب أتقن هذه الكلمة">أتقنها ✓</button>`;
+    h=h.replace('<button class="btn sm ghost mp-del"',b+'<button class="btn sm ghost mp-del"')}catch(e){}return h};
+  const setDone=(k,on)=>{const s=get("members",ui.mstu);if(!s)return;const D={...(s.mkDone||{})};if(on)D[k]=today();else delete D[k];patch("members",s.id,{mkDone:D});try{delete HEATC[s.id]}catch(e){}};
+  A.mpOk=()=>{const k=ui.mpick;if(!k)return;ui.mkOk=ui.mkOk||{};ui.mkOk[k]=1;delete ui.marks[k];ui.mpick=null;toast("أتقنها ✓ — تنحذف من الأخطاء بعد «حفظ في سجل اليوم»");render()};
+  A.mpOkUndo=()=>{const k=ui.mpick;if(!k)return;if(ui.mkOk&&ui.mkOk[k])delete ui.mkOk[k];else setDone(k,false);ui.mpick=null;toast("رجعت الكلمة ضمن الأخطاء");render()};
+
+  /* ١) ملخص بعد حفظ التسميع + إذا أخطأ الطالب في كلمة «متقنة» ترجع خطأ */
+  const _st=A.saveTasmee;A.saveTasmee=function(){const marks=Object.entries(ui.marks).filter(([k,x])=>x);const sid=ui.mstu;const okK=Object.keys(ui.mkOk||{});
+    try{const s=get("members",sid);if(s&&(s.mkDone||okK.length)){const D={...(s.mkDone||{})};let ch=false;marks.forEach(([k])=>{if(D[k]){delete D[k];ch=true}});okK.forEach(k=>{if(!ui.marks[k]){D[k]=today();ch=true}});if(ch){patch("members",s.id,{mkDone:D});try{delete HEATC[s.id]}catch(e){}}}}catch(e){}
+    ui.mkOk={};let r;if(marks.length)r=_st.apply(this,arguments);else{toast("حُفظ: "+AR_D(okK.length)+" كلمة أتقنها الطالب ✓");render()}
+    try{if(marks.length&&!Object.keys(ui.marks).length)mkSummary(sid,marks,okK.length)}catch(e){}return r};
+  function mkSummary(sid,marks,okN){const s=get("members",sid);const c={t:0,l:0};const L={},H={};const words=[];
+    marks.forEach(([k,x])=>{c[MT(x.t)]++;const[g,w]=k.split(":").map(Number);const t=wtext(g,w);words.push([MT(x.t),t]);if(x.c!=null){const cl=CLUS(t);const ch=cl[x.c];if(ch){L[ch[0]]=(L[ch[0]]||0)+1;if(x.h!=null){const hv=[...ch].slice(1)[x.h];if(hv&&HARAKA[hv])H[HARAKA[hv]]=(H[HARAKA[hv]]||0)+1}}}});
+    const top=O=>Object.entries(O).sort((a,b)=>b[1]-a[1])[0];const tl=top(L),th=top(H);
+    const body=`<div class="mks"><div class="mks-n"><div class="mt-t"><b class="num">${AR_D(c.t)}</b><span>تنبيه</span></div><div class="mt-l"><b class="num">${AR_D(c.l)}</b><span>تلقين</span></div></div>
+      ${tl||th?`<div class="mks-top">${tl?`<p>أكثر حرف تكرر فيه الخطأ: <b class="q">${esc(tl[0])}</b> <span class="num">(${AR_D(tl[1])})</span></p>`:""}${th?`<p>أكثر حركة: <b>${esc(th[0])}</b> <span class="num">(${AR_D(th[1])})</span></p>`:""}</div>`:""}
+      ${okN?`<p class="mks-ok">✓ أتقن الطالب <b class="num">${AR_D(okN)}</b> ${okN>2&&okN<11?"كلمات":"كلمة"} وحُذفت من أخطائه</p>`:""}<div class="mks-w">${words.map(([t,w])=>`<span class="mks-c ${t}">${esc(w)}</span>`).join("")}</div><p class="hint">حُفظت المواضع في سجل اليوم${s?` للطالب ${esc(s.name)}`:""}.</p></div>`;
+    openModal("ملخص التسميع",body,"mkSumOk",{},"تم")}
+  FORMS.mkSumOk=()=>closeModal();
+
+  /* ٢) الخطأ التالي: زر صغير أسفل المصحف ينقل لأقرب صفحة فيها خطأ */
+  function errPages(){try{if(zls.get("rheat",true)===false)return[];const sid=rHeatSid();if(!sid)return[];const M=heatMap(sid);const P=new Set();Object.values(M).forEach(o=>{if(!o.ok)P.add(pgOfG(o.g))});return[...P].sort((a,b)=>a-b)}catch(e){return[]}}
+  RACT.nxErr=()=>{const P=errPages();if(!P.length)return;const cur=RD.pg;const nx=P.find(p=>p>cur+(rSpread&&rSpread()&&cur%2?1:0))||P[0];rGo(nx);toast(`صفحة ${AR_D(nx)}`)};
+  const _mz=rMkZ;rMkZ=function(o){const r=_mz.apply(this,arguments);try{o=o||document.getElementById("mreader");if(!o)return r;
+    const up=+zls.get("mkUp",48),sz=+zls.get("mkSz",100);o.style.setProperty("--mkY",(-50-0.8*up).toFixed(1)+"%");o.style.setProperty("--mkK",(sz/100).toFixed(2));
+    let b=o.querySelector(".rd-nxe");const P=errPages();if(!P.length){if(b)b.remove()}else{const bot=o.querySelector(".rd-bot");if(bot){if(!b){b=document.createElement("button");b.className="rd-nxe";b.dataset.ract="nxErr";bot.prepend(b)}b.innerHTML=`الخطأ التالي <span class="num">${AR_D(P.length)} صفحة</span> ‹`}}}catch(e){}return r};
+
+  /* ٣) الضغط على كلمة فيها خطأ (العين مفتوحة) يشغّل الآية للمراجعة */
+  window.rHeatTap=function(e){try{if(zls.get("rheat",true)===false)return false;const w=e.target.closest&&e.target.closest("[data-rk]");if(!w||!(w.classList.contains("rd-mk-t")||w.classList.contains("rd-mk-l")))return false;
+    const g=+w.dataset.rk.split(":")[0];const[si,a]=sa(g);PL._lp=1;plPlay([[si+1,a]],"مراجعة الخطأ");try{rPlayerUpdate()}catch(_){}toast(`استمع: ${Q.s[si][0]} ${AR_D(a)}`);return true}catch(_){return false}};
+
+  /* ٥) ملخص أخطاء الأسبوع لولي الأمر — يدوي من المعلم */
+  function weekErr(s){const t=today(),f=addDays(t,-6);const M={};logsOf(s.id).filter(l=>l.date>=f&&l.date<=t).forEach(l=>(l.marks||[]).forEach(x=>{const k=x.g+":"+x.w;const o=M[k]||(M[k]={x,n:0,t:0,l:0});o.n++;o[MT(x.t)]++;o.x=x}));return Object.values(M).sort((a,b)=>b.n-a.n)}
+  function weekErrText(s){const E=weekErr(s);const lines=E.slice(0,25).map(({x,n,t,l})=>{let w=x.word||wtext(x.g,x.w);let d="";try{if(x.c!=null){const ch=CLUS(w)[x.c];d=` — الحرف «${ch[0]}»`;if(x.h!=null){const hv=[...ch].slice(1)[x.h];if(hv&&HARAKA[hv])d+=` (${HARAKA[hv]})`}}}catch(e){}let sn=x.sn,a=x.a;if(!sn){try{const[si,aa]=sa(x.g);sn=Q.s[si][0];a=aa}catch(e){}}return `• ${sn||""} ${a||""}: ${w}${d}${n>1?` ×${n}`:""}`});
+    return `أخطاء ${s.name} في التسميع هذا الأسبوع (${E.length} موضع):\n${lines.join("\n")}\n\nنرجو مراجعتها معه قبل التسميع القادم، جزاكم الله خيراً.`}
+  A.errWa=el=>{const s=get("members",el.dataset.id);if(!s)return;const n=waNum(s.guardianPhone);if(!n){toast("لا يوجد رقم ولي أمر لهذا الطالب.","err");return}if(!weekErr(s).length){toast("لا أخطاء مسجلة هذا الأسبوع","ok");return}
+    window.open(`https://wa.me/${n}?text=${encodeURIComponent("السلام عليكم ورحمة الله\n"+weekErrText(s))}`,"_blank","noopener")};
+  const _wc=weekCard;weekCard=function(s){let h=_wc.apply(this,arguments);try{const v=me();if(v&&isStaff(v)&&waNum(s.guardianPhone)&&weekErr(s).length){const b=`<button class="btn sm meet" data-act="errWa" data-id="${s.id}">أخطاء الأسبوع لولي الأمر</button>`;const i=h.lastIndexOf("</div></section>");if(i>0)h=h.slice(0,i)+b+h.slice(i)}}catch(e){}return h};
+
+  /* ٦) خريطة الأخطاء على الأجزاء */
+  function juzErrHTML(s){let M;try{M=heatMap(s.id)}catch(e){return""}const J=Array(30).fill(0),P={};Object.values(M).forEach(o=>{if(o.ok)return;const j=juzOf(o.g)-1;J[j]+=o.n;const p=pgOfG(o.g);P[j]=P[j]||{};P[j][p]=(P[j][p]||0)+o.n});const mx=Math.max(...J);if(!mx)return"";
+    const lv=n=>!n?0:n>=mx*.66?3:n>=mx*.33?2:1;
+    return `<section class="card jerr"><div class="card-h"><h2>خريطة الأخطاء على الأجزاء</h2><span class="small muted">اضغط الجزء لفتح أكثر صفحة فيه أخطاء</span></div><div class="jerr-g">${J.map((n,j)=>{const top=n?+Object.entries(P[j]).sort((a,b)=>b[1]-a[1])[0][0]:0;return `<button class="jerr-c l${lv(n)}" ${n?`data-act="errJuz" data-id="${s.id}" data-p="${top}"`:"disabled"} title="الجزء ${j+1}: ${n} خطأ"><b class="num">${AR_D(j+1)}</b>${n?`<small class="num">${AR_D(n)}</small>`:""}</button>`}).join("")}</div>
+      <div class="jerr-k"><span class="l1"></span>قليل<span class="l2"></span>متوسط<span class="l3"></span>كثير</div>${(()=>{try{const v=me();if(!v||!isStaff(v)||!weekErr(s).length)return"";return waNum(s.guardianPhone)?`<div class="row jerr-a"><button class="btn sm meet" data-act="errWa" data-id="${s.id}">إرسال أخطاء الأسبوع لولي الأمر</button></div>`:`<p class="hint jerr-a">لإرسال أخطاء الأسبوع لولي الأمر أضف رقمه من «تعديل البيانات».</p>`}catch(e){return""}})()}</section>`}
+  A.errJuz=el=>{const sid=el.dataset.id,p=+el.dataset.p;ui.mheat=sid;zls.set("rheat",true);ui.mpage=p;try{if(typeof RD!=="undefined"&&document.getElementById("mreader"))rGo(p)}catch(e){}go("mushaf")};
+  const _jm=juzMapHTML;juzMapHTML=function(s,staff){return _jm.apply(this,arguments)+juzErrHTML(s)};
+})();
+
+/* ============ رابط العرض التجريبي: شاشة دخول ببيانات وهمية ============ */
+(function(){
+  if(typeof authView!=="function")return;
+  const _av=authView;
+  authView=function(){let h=_av.apply(this,arguments);
+    try{
+      if(!DEMOLINK||(ui.auth&&ui.auth!=="login"))return h;
+      /* لا حقول إدخال حقيقية في الشاشة التجريبية حتى لا يعبّئها المتصفح ببيانات أحد */
+      h=h.replace('<input name="email" id="f-email" type="text" value="" required dir=\'ltr\' autocapitalize=\'off\' autocomplete=\'username\'>',
+                  '<div class="demo-fake" dir="ltr">demo</div>')
+         .replace('<input name="password" id="f-password" type="password" value="" required autocomplete=\'current-password\'>',
+                  '<div class="demo-fake" dir="ltr">\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022</div>')
+         .replace('class="pw-eye"','class="pw-eye" hidden')
+         .replace('<h2>تسجيل الدخول</h2>','<h2>تسجيل الدخول</h2><div class="demo-note"><b>عرض تجريبي</b><span>حساب وهمي للعرض فقط. اضغط «دخول» لتتصفّح المنصة بصفة مدير البرنامج ببيانات وهمية.</span></div>');
+    }catch(e){}
+    return h};
+  const _lg=FORMS.login;
+  FORMS.login=async function(fd){if(DEMOLINK){startDemo();return}return _lg.apply(this,arguments)};
+})();
+
 boot();
 
