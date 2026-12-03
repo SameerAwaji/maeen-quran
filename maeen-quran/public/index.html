@@ -2872,8 +2872,9 @@ label.f .demo-fake{padding:8px 10px;border:1px solid var(--line);border-radius:9
 .hb-more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
 .hb-more>summary::-webkit-details-marker{display:none}
 .hb-more[open]>summary{background:var(--primary-soft)}
-.hb-more-m{position:absolute;z-index:30;inset-inline-start:0;top:calc(100% + 6px);display:flex;flex-direction:column;gap:6px;
-  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 12px 30px rgba(20,40,80,.14);min-width:170px}
+.hb-more-m{position:absolute;z-index:40;inset-inline-end:0;top:calc(100% + 6px);display:flex;flex-direction:column;gap:6px;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 12px 30px rgba(20,40,80,.18);
+  min-width:170px;max-width:min(260px,calc(100vw - 28px))}
 .hb-more-m .btn{width:100%;justify-content:flex-start}
 
 /* زر قفل التحرير */
