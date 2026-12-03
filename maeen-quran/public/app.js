@@ -67,7 +67,7 @@ const firstName=n=>{const w=String(n||"").replace(/^(أ\.|أ\/|الأستاذ|ا
 /* ============ الحالة والتخزين ============ */
 const COLS=["members","tasks","logs","sessions","programs","progress","config","circles","exams","certs","recits","tatt","messages"];
 const LIVE={},DEMO={};COLS.forEach(c=>{LIVE[c]=[];DEMO[c]=[]});
-let S=LIVE, MODE="loading", PREV="loading", DB=null, USER=null, UID=null, OWNER=false, ASSETS=null, DL=null, SLOW=false, DEMOLINK=false;
+let S=LIVE, MODE="loading", PREV="loading", DB=null, USER=null, UID=null, OWNER=false, ASSETS=null, DL=null, SLOW=false, DEMOLINK=false, EDON=false;
 const READY=new Set();
 const ui={mpage:1,tasmee:false,mstu:"",marks:{},msurah:null,cmode:"month",ptab:"programs",wk:null,skind:"all",pm:"this",from:null,to:null,rtype:"students",circle:"all",cid:null,view:null,sid:null,stab:"plan",date:today(),month:today().slice(0,7),pid:null,q:"",track:"all",teacher:"all",demoAs:null,rsid:null};
 const chains={};
@@ -212,13 +212,19 @@ function header(m){
   if(m&&nav.length&&!nav.some(n=>n[0]===ui.view)&&!["student","report","program","circle","more","profile","marks","notifs","trash","tenants"].includes(ui.view))ui.view=nav[0][0];
   if(isApp(m))return `${MODE==="demo"?demoBar():""}${previewBar()}<header class="top app-top"><div class="wrap"><div class="top-in"><div class="brand">${brand().hideLogo?"":`<img class="logo" src="${logoMark()}" alt="الشعار">`}<div style="min-width:0">${brand().tagline?`<div class="b-par">${esc(brand().tagline)}</div>`:""}<div class="b-name">${esc(c.circleName)}</div><div class="b-sub app-date2">${hijri(new Date())}</div></div></div><div class="row app-acts" style="gap:6px;flex:none">${bellBtn(m)}<button class="btn ghost sm themebtn" data-act="themeToggle" aria-label="${isDark()?"الوضع الفاتح":"الوضع الليلي"}">${isDark()?ICON.sun:ICON.moon}</button>${m?`<button class="avatar-btn ${ui.view==="profile"?"on":""}" data-act="go" data-v="profile" aria-label="ملفي">${avIn(m)}</button>`:""}</div></div>
   <nav class="nav app-nav" aria-label="الأقسام">${nav.map(([k,l])=>`<button data-act="go" data-v="${k}" class="${ui.view===k||(k==="programs"&&ui.view==="program")||(k==="child"&&ui.view==="report")?"on":""}"><span class="ni">${NAVICON[k]||""}</span>${esc(l)}</button>`).join("")}</nav></div></header>`;
-  return `${MODE==="demo"?demoBar():""}${previewBar()}<header class="top"><div class="wrap"><div class="top-in"><div class="brand">${brand().hideLogo?"":`<img class="logo" src="${logoMark()}" alt="الشعار">`}<div style="min-width:0">${brand().tagline?`<div class="b-par">${esc(brand().tagline)}</div>`:""}<div class="b-name">${esc(c.circleName)}</div><div class="b-sub app-date2">${hijri(new Date())}</div></div></div><div class="who">${divSwitch(m)}${bellBtn(m)}<button class="btn ghost sm themebtn" data-act="themeToggle" title="${isDark()?"الوضع الفاتح":"الوضع الليلي"}" aria-label="${isDark()?"الوضع الفاتح":"الوضع الليلي"}">${isDark()?ICON.sun:ICON.moon}</button>${m?`<button class="btn ghost sm" data-act="myNav" title="ترتيب قائمتي" aria-label="ترتيب قائمتي">${ICON.gear}</button><button class="who-btn ${ui.view==="profile"?"on":""}" data-act="go" data-v="profile" title="ملفي"><span class="avatar">${avIn(m)}</span><span class="role-pill">${ROLE[m.role]||""}</span><span class="who-n">${esc(m.name)}</span></button>`:""}</div></div>
+  return `${MODE==="demo"?demoBar():""}${previewBar()}<header class="top"><div class="wrap"><div class="top-in"><div class="brand">${brand().hideLogo?"":`<img class="logo" src="${logoMark()}" alt="الشعار">`}<div style="min-width:0">${brand().tagline?`<div class="b-par">${esc(brand().tagline)}</div>`:""}<div class="b-name">${esc(c.circleName)}</div><div class="b-sub app-date2">${hijri(new Date())}</div></div></div><div class="who">${divSwitch(m)}${bellBtn(m)}${edBtn(m)}<button class="btn ghost sm themebtn" data-act="themeToggle" title="${isDark()?"الوضع الفاتح":"الوضع الليلي"}" aria-label="${isDark()?"الوضع الفاتح":"الوضع الليلي"}">${isDark()?ICON.sun:ICON.moon}</button>${m?`<button class="btn ghost sm" data-act="myNav" title="ترتيب قائمتي" aria-label="ترتيب قائمتي">${ICON.gear}</button><button class="who-btn ${ui.view==="profile"?"on":""}" data-act="go" data-v="profile" title="ملفي"><span class="avatar">${avIn(m)}</span><span class="role-pill">${ROLE[m.role]||""}</span><span class="who-n">${esc(m.name)}</span></button>`:""}</div></div>
   ${nav.length?`<nav class="nav" aria-label="الأقسام">${nav.map(([k,l])=>`<button data-act="go" data-v="${k}" class="${ui.view===k||(k==="students"&&ui.view==="student")||(k==="reports"&&ui.view==="report"&&isStaff(m))||(k==="programs"&&ui.view==="program")||(k==="circles"&&ui.view==="circle")?"on":""}">${l}</button>`).join("")}</nav>`:""}</div></header>`;
 }
 function demoBar(){
   const opts=S.members.filter(x=>x.status==="active").map(x=>[x.id,`${ROLE[x.role]}: ${x.name}${x.track&&x.role==="student"?" ("+TRACK[x.track]+")":""}`]);
-  return `<div class="demo-bar"><div class="wrap"><strong>عرض تجريبي</strong><span class="muted">بيانات وهمية للتجربة، لا تُحفظ.</span><label class="row">اعرض بصفة: <select data-change="demoAs" id="demo-as" style="padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface)">${opts.map(([k,l])=>`<option value="${k}" ${k===ui.demoAs?"selected":""}>${esc(l)}</option>`).join("")}</select></label><button class="btn sm" data-act="exitDemo">الخروج من التجربة</button></div></div>`;
+  return `<div class="demo-bar"><div class="wrap">
+    <strong class="db-tag">عرض تجريبي</strong>
+    <span class="muted db-hint">بيانات وهمية للتجربة، لا تُحفظ.</span>
+    <label class="db-as"><span class="db-as-l">اعرض بصفة:</span><select data-change="demoAs" id="demo-as" aria-label="اعرض بصفة">${opts.map(([k,l])=>`<option value="${k}" ${k===ui.demoAs?"selected":""}>${esc(l)}</option>`).join("")}</select></label>
+    <button class="btn sm db-x" data-act="exitDemo" title="الخروج من التجربة" aria-label="الخروج من التجربة"><span class="db-x-l">الخروج من التجربة</span><span class="db-x-s" aria-hidden="true">✕</span></button>
+  </div></div>`;
 }
+
 
 let lastFocus=null;
 function render(){if(DRAG){PENDING=true;return}
@@ -275,7 +281,12 @@ function staffHome(m){
   const req=S.sessions.filter(s=>s.status==="requested"&&sessStu(s).some(id=>st.some(x=>x.id===id)));
   const pend=S.members.filter(x=>x.status==="pending"&&(can(m,"members.manage")||(can(m,"members.approve")&&x.role==="student")));
   const B={};try{B.zadpray=`<div class="zhw">${zHomeHTML()}</div>`}catch(e){}B.hero=licBanner(m)+`<div class="hero greet pattern"><div>${brand().verse?`<div class="verse">${esc(brand().verse)}</div>`:""}<h1>السلام عليكم، ${esc(firstName(m.name))}</h1><div class="date">${fmtD(d)} · ${hijri(new Date())}</div></div><div class="row"><button class="btn pri" data-act="go" data-v="daily">تسجيل متابعة اليوم</button><button class="btn" data-act="newSession">موعد تسميع</button></div></div>`;
-  B.stats=`<div class="stats"><div class="stat"><b>${st.length}</b><span>${isAdmin(m)?"طلاب الحلقة":"طلابي"}</span></div><div class="stat"><b>${L.filter(l=>l.attendance==="present"||l.attendance==="late").length}/${st.length}</b><span>حضور اليوم</span></div><div class="stat"><b>${T.filter(t=>t.done).length}/${T.length}</b><span>مهام اليوم المنجزة</span></div><div class="stat"><b>${sess.length}</b><span>مواعيد اليوم</span></div></div>`;
+  {const pres=L.filter(l=>l.attendance==="present"||l.attendance==="late").length;
+   const started=(()=>{try{const cs=myCircles(m).filter(c=>c.time&&(c.days||[]).includes(dow(today())));if(!cs.length)return true;
+     const now=new Date();const nm=now.getHours()*60+now.getMinutes();
+     return cs.some(c=>{const[h,mi]=String(c.time).split(":").map(Number);return nm>=(h*60+(mi||0))})}catch(e){return true}})();
+   const att=(!pres&&!started)?`<b class="st-wait">لم يُسجَّل بعد</b>`:`<b>${AR_D(pres)}/${AR_D(st.length)}</b>`;
+   B.stats=`<div class="stats"><div class="stat"><b>${AR_D(st.length)}</b><span>${isAdmin(m)?"طلاب الحلقة":"طلابي"}</span></div><div class="stat">${att}<span>حضور اليوم</span></div><div class="stat"><b>${AR_D(T.filter(t=>t.done).length)}/${AR_D(T.length)}</b><span>مهام اليوم المنجزة</span></div><div class="stat"><b>${AR_D(sess.length)}</b><span>مواعيد اليوم</span></div></div>`;}
   B.pending=`${pend.length||req.length?`<div class="card"><div class="card-h"><h2>بانتظار إجراء منك</h2></div><div class="list">
    ${pend.map(x=>`<div class="li"><div class="avatar">${avIn(x)}</div><div class="grow"><div class="t">${esc(x.name)}</div><div class="small muted">طلب تسجيل بصفة ${ROLE[x.role]}${x.track&&x.role==="student"?" · "+TRACK[x.track]:""}${x.note?" · "+esc(x.note):""}</div></div><button class="btn sm pri" data-act="approve" data-id="${x.id}">اعتماد</button></div>`).join("")}
    ${req.map(s=>`<div class="li"><div class="avatar">${esc(initials(nameOf(s.studentId)))}</div><div class="grow"><div class="t">${esc(nameOf(s.studentId))} يطلب موعد تسميع</div><div class="small muted">${fmtDT(s.start)}${s.note?" · "+esc(s.note):""}</div></div><button class="btn sm pri" data-act="editSession" data-id="${s.id}">مراجعة وتأكيد</button></div>`).join("")}
@@ -1131,7 +1142,7 @@ const A={
   asGo:el=>asApply(el.dataset.id),
   asRole:el=>asRole(el.dataset.r),
   asExit:()=>asApply(null),
-  feToggle:()=>{ui.freeEdit=!ui.freeEdit;ui.feSel=null;ui.feMulti=null;if(!ui.freeEdit&&!ui.homeEdit)ui.editDev=null;document.body.classList.toggle("free-edit",ui.freeEdit);render()},
+  feToggle:()=>{if(!EDON){toast("فعّل «تحرير الواجهة» أولاً","err");return}ui.freeEdit=!ui.freeEdit;ui.feSel=null;ui.feMulti=null;if(!ui.freeEdit&&!ui.homeEdit)ui.editDev=null;document.body.classList.toggle("free-edit",ui.freeEdit);render()},
   feClose:()=>{ui.feSel=null;ui.feMulti=null;document.querySelectorAll(".fe-on").forEach(x=>x.classList.remove("fe-on"));const p=document.getElementById("fe-panel");if(p)p.remove()},
   feNudge:el=>setFreeMany((b,v)=>({x:(+v.x||0)+(+el.dataset.dx),y:(+v.y||0)+(+el.dataset.dy)})),
   feFs:el=>setFreeMany((b,v)=>{const n=feElOf(b);const cur=v.fs||(n?Math.round(parseFloat(getComputedStyle(n).fontSize)):16);return {fs:Math.max(8,cur+(+el.dataset.n))}}),
@@ -1200,7 +1211,7 @@ const A={
   fePartDel:el=>{const v=feVal();const parts=[...(v.parts||[])];parts.splice(+el.dataset.i,1);setFreeOne({parts})},
   feMin:()=>{ui.feMin=!ui.feMin;feApplyText()},
 
-  hbEdit:el=>{ui.homeEdit=el.dataset.g||null;if(!ui.homeEdit&&!ui.freeEdit)ui.editDev=null;render()},
+  hbEdit:el=>{if(!EDON&&el.dataset.g){toast("فعّل «تحرير الواجهة» أولاً","err");return}ui.homeEdit=el.dataset.g||null;if(!ui.homeEdit&&!ui.freeEdit)ui.editDev=null;render()},
   devSet:el=>{ui.editDev=el.dataset.v;ui.feScope=null;render();if(ui.freeEdit)feApplyText()},
   hbScope:el=>{const g=el.dataset.g,v=el.dataset.v,K=devKey();if(v==="dev"){if(!hasOv(g)){const items=homeOrder(g);const o={...(uiCfg()[K]||{})};o[g]=items.map(x=>({k:x.k,...(x.h?{h:true}:{}),...(x.w?{w:x.w}:{}),...(x.hh?{hh:x.hh}:{}),...(x.sz?{sz:x.sz}:{}),...(x.st?{st:true}:{})}));ui.layScope="dev";saveUi({[K]:o});toast("صار ترتيب "+devName()+" مستقلاً. تعديلاتك الآن تطبّق على "+devName()+" فقط")}else{ui.layScope="dev";render()}}
     else{if(hasOv(g)){if(!el.dataset.ok){el.dataset.ok=1;el.textContent="تأكيد: يرجع "+devName()+" للترتيب المشترك";return}const o={...(uiCfg()[K]||{})};delete o[g];ui.layScope="both";saveUi({[K]:o})}else{ui.layScope="both";render()}}},
@@ -2190,7 +2201,7 @@ const homeCustom=g=>(((uiCfg().homeCustom)||{})[g])||[];
 function hbCustomHTML(c){const img=okCssUrl(c.img);const link=/^https:\/\//.test(c.link||"")?c.link:"";
   return `<div class="card hb-custom" style="${okCol(c.bg)?`background:${c.bg};`:""}${okCol(c.fg)?`color:${c.fg};`:""}">${img&&c.imgMode!=="bg"?`<img class="hb-img" src="${esc(img)}" alt="">`:""}${c.t?`<div class="card-h"><h2 ${okCol(c.fg)?`style="color:${c.fg}"`:""}>${esc(c.t)}</h2></div>`:""}${c.x?`<p class="hb-txt">${esc(c.x)}</p>`:""}${link?`<a class="btn pri" href="${esc(link)}" target="_blank" rel="noopener">${esc(c.lt||"افتح الرابط")}</a>`:""}</div>`}
 function homeLayout(g,B){
-  const m=me();const canEd=isDir()&&MODE!=="loading";const ed=canEd&&ui.homeEdit===g;
+  const m=me();const canEd=isDir()&&MODE!=="loading"&&EDON;const ed=canEd&&ui.homeEdit===g;
   homeCustom(g).forEach(c=>{B["cx:"+c.id]=hbCustomHTML(c);const bg=okCssUrl(c.img);if(bg&&c.imgMode==="bg")B["cx:"+c.id]=B["cx:"+c.id].replace('class="card hb-custom" style="',`class="card hb-custom hb-bgimg" style="background-image:url('${bg}');`)});
   const items=homeOrder(g);let out="";const segs=[];
   items.forEach(it=>{if(!B[it.k])return;if(it.h&&!ed)return;const sp=hbSpan(it);const hh=Number(it.hh)||0;
@@ -2229,7 +2240,7 @@ document.addEventListener("dblclick",e=>{const h=e.target.closest&&e.target.clos
 
 /* ===== أدوات مدير البرنامج: عرض الواجهات بصفة أي دور + تحريك الأزرار والكلمات والعناوين بحرية ===== */
 const isDir=()=>realPA();
-function previewBar(){const r=realMe();if(!r||!(isPA(r)||r.role==="director"))return"";const pa=isPA(r);const cur=ui.asId?(String(ui.asId).startsWith("pv-")?vMember(ui.asId.slice(3)):get("members",ui.asId)):null;
+function previewBar(){const r=realMe();if(!r||!(isPA(r)||r.role==="director"))return"";if(!EDON)return"";const pa=isPA(r);const cur=ui.asId?(String(ui.asId).startsWith("pv-")?vMember(ui.asId.slice(3)):get("members",ui.asId)):null;
   const order=["teacher","supervisor","assistant","examiner","student","parent"];const roles=order.filter(x=>ROLE[x]);
   const plist=cur?S.members.filter(x=>x.status==="active"&&x.role===cur.role):[];const people=cur?(plist.length?plist.slice(0,300).map(x=>`<option value="${x.id}" ${x.id===ui.asId?"selected":""}>${esc(x.name)}</option>`).join(""):`<option>لا يوجد أعضاء بعد — معاينة الواجهة فقط</option>`):"";
   return (ui.cmp?`<button class="cmp-flag" data-act="cmpToggle">تعرض الآن التصميم الأصلي — اضغط للرجوع لتعديلاتك</button>`:"")+`<div class="pv-bar"><div class="wrap"><strong>${cur?"تشاهد بصفة":"اعرض بصفة"}</strong><select class="pv-sel" data-change="asRoleSel" aria-label="الدور"><option value="">${pa&&r.role!=="director"?"مسؤول المنصة (أنا)":"المدير (أنا)"}</option>${roles.map(x=>`<option value="${x}" ${cur&&cur.role===x?"selected":""}>${esc(ROLE[x]||x)}</option>`).join("")}</select>${cur?`<label class="row small">الشخص: <select data-change="asSel">${people}</select></label>`:""}${(()=>{try{const m=me();const it=navItems(m,baseNav(m),false).filter(x=>!x.h);const cv=ui.view||(it[0]&&it[0].k);return `<label class="row small">الصفحة: <select data-change="asPage">${it.map(x=>`<option value="${esc(x.k)}" ${x.k===cv?"selected":""}>${esc(x.l)}</option>`).join("")}</select></label>`}catch(e){return""}})()}${pa?uhBtns():""}${pa?`<button class="btn sm ${ui.cmp?"cmp-on":""}" data-act="cmpToggle" title="قارن بين تصميمك والأصل">◐ ${ui.cmp?"عرض تعديلاتي":"قبل/بعد"}</button><button class="btn sm ${ui.freeEdit?"pri":""}" data-act="feToggle">✥ ${ui.freeEdit?"إيقاف التحريك":"تحريك العناصر"}</button>`:""}${pa&&editing()?`<span class="small">التعديل على:</span>${devBtns()}`:""}</div></div>`}
@@ -2237,7 +2248,9 @@ function asApply(id){Object.assign(ui,{asId:id||null,view:null,homeEdit:null,feS
 function asRole(r){const R=realMe();const list=S.members.filter(x=>x.status==="active"&&x.role===r&&(!R||x.id!==R.id));if(!list.length){asApply("pv-"+r);toast("لا يوجد عضو بهذا الدور بعد — تعرض الواجهة كمعاينة فارغة");return}
   const score=x=>r==="teacher"?S.members.filter(s=>s.teacherId===x.id).length:r==="parent"?(x.childIds||[]).length:r==="student"?S.tasks.filter(t=>t.studentId===x.id).length:0;list.sort((a,b)=>score(b)-score(a));asApply(list[0].id)}
 setTimeout(()=>{["fePos","feMin","feShadow","feShapeReset","feIcNudge","feIcReset","feIcBgNone","uhUndo","uhRedo","feFmtCopy","feFmtPaste","cmpToggle","snapSave","snapLoad","snapDel","feIc","dzRole","dzRoleClr","feRoleSet","feSizeClr","fePart","fePartDel","devSet","hbScope","feScopeSet","asPick","asGo","asRole","asExit","feToggle","feNudge","feFs","feFw","feClr","feHide","feReset","feClose","hbEdit","hbMove","hbHide","hbH0","hbAdd","hbEditC","hbDelC"].forEach(k=>{const f=A[k];if(f)A[k]=el=>{if(!isDir())return;return f(el)}});["hbW","hbSz","asSel","asPage","feCol","feTxt"].forEach(k=>{const f=CH[k];if(f)CH[k]=el=>{if(!isDir())return;return f(el)}})},0);
-function dirTools(g){if(!isDir())return"";return `<button class="btn sm" data-act="feToggle">✥ ${ui.freeEdit?"إيقاف التحريك":"تحريك العناصر"}</button><button class="btn sm" data-act="asPick">👁 عرض بصفة</button>`}
+function dirTools(g){if(!isDir())return"";
+  if(ui.freeEdit)return `<button class="btn sm" data-act="feToggle">✥ إيقاف التحريك</button>`;
+  return `<details class="hb-more"><summary class="btn sm">أدوات ▾</summary><div class="hb-more-m"><button class="btn sm" data-act="feToggle">✥ تحريك العناصر</button><button class="btn sm" data-act="asPick">👁 عرض بصفة</button></div></details>`}
 const FE_SEL="h1,h2,h3,h4,p,.btn,button,a,label,.pill,.kind,.stat,.verse,.date,img,small,b,strong,.ring,.avatar,.chip,.t3-i,li,.zm-ic,.zt-ic,.zh-ic,.zq,.zt,.zad-mini,.zad-hero,.zm-cd,.zm-two>span,.zm-list>span,.zm-n,.zm-t,.zt-t,.zt-n,.ti,.ni,.zd-pr>button,.kh-ring,.zd-ring,.dk,.hd,.zch,.zad-hod,.zh-next,.zh-cd,.zhh-top,.zhh-n,.zhh-side,.zhh-city,.zhh-tm,.zhh-cd>span,.zm-bar,.zhh-list,.zhh-list>span,.zh-time,.zh-iq,.zhh-list .pi,.zhh-list em,.today-card,.greet,.card,.li,.row-card,.badge,.msg-card";
 const pvKey=()=>{const m=me();return (m?m.role:"guest")+":"+(ui.view||"home")};
 function fePath(el){const root=el.closest("main,header.top,.tabbar");if(!root)return"";const rs=root.tagName==="MAIN"?"main":root.classList.contains("tabbar")?".tabbar":"header.top";const parts=[];let n=el;
@@ -2381,7 +2394,7 @@ function zNear(lat,lon){let b=ZCITY[0],bd=1e9;ZCITY.forEach(c=>{const d=(c[1]-la
 function zGeo(auto){ZST.geoAsked=true;if(!("geolocation" in navigator)){if(!auto)toast("المتصفح لا يدعم تحديد الموقع","err");if(zls.get("city",null)==null)zls.set("city",2);return}
   ZST.geoBusy=true;if(!auto)toast("جاري تحديد موقعك…");
   navigator.geolocation.getCurrentPosition(p=>{const lat=+p.coords.latitude.toFixed(4),lon=+p.coords.longitude.toFixed(4);const nr=zNear(lat,lon);zls.set("geo",{n:nr.km<25?nr.c[0]:"موقعي (قرب "+nr.c[0]+")",lat,lon,at:Date.now()});zls.set("city",-1);zls.set("pt",null);ZST.ptKey="";ZST.pt=null;ZST.geoBusy=false;zLoadPT(true);render();toast("حُدّدت المواقيت حسب موقعك ✓")},
-   e=>{ZST.geoBusy=false;if(zls.get("city",null)==null)zls.set("city",2);toast(e&&e.code===1?"لم يُسمح بالوصول للموقع — اختر مدينتك من القائمة أو فعّل إذن الموقع للمتصفح":"تعذّر تحديد الموقع، اختر مدينتك من القائمة","err");render()},{enableHighAccuracy:false,timeout:12000,maximumAge:3600000})}
+   e=>{ZST.geoBusy=false;if(zls.get("city",null)==null)zls.set("city",2);toast("اخترنا لك مدينة افتراضية — غيّرها من قائمة المدن");render()},{enableHighAccuracy:false,timeout:12000,maximumAge:3600000})}
 const zYmd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 /* حساب محلي بطريقة تقويم أم القرى (احتياطي عند تعذّر الاتصال) */
 function zCalc(date,lat,lng,tz){const R=Math.PI/180,fix=(a,b)=>((a%b)+b)%b;let y=date.getFullYear(),m=date.getMonth()+1,d=date.getDate();if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);const jd=Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5-lng/(15*24);
@@ -3906,7 +3919,7 @@ async function boot(){
   if(!SB){if(DEMOQ){MODE="auth";ui.auth="login";render();return}MODE="nodb";render();return}
   SB.auth.onAuthStateChange((ev,sess)=>{
     if(ev==="PASSWORD_RECOVERY"){ui.auth="reset";MODE="auth";render();return}
-    if((ev==="SIGNED_IN"||ev==="INITIAL_SESSION"||ev==="TOKEN_REFRESHED")&&sess&&ui.auth!=="reset"){if(MODE!=="demo")startSession(sess);return}
+    if((ev==="SIGNED_IN"||ev==="INITIAL_SESSION"||ev==="TOKEN_REFRESHED")&&sess&&ui.auth!=="reset"){if(MODE!=="demo"&&!DEMOLINK)startSession(sess);return}
     if(ev==="SIGNED_OUT"){stopSession();if(MODE!=="demo"){MODE="auth";ui.auth="login";render()}}});
   if(DEMOQ){MODE="auth";ui.auth="login";render();return}
   const{data}=await SB.auth.getSession();
@@ -4311,11 +4324,11 @@ if(typeof authView==="function"){const _av=authView;authView=function(){let h=_a
   return h.replace(/(<form class="card stack" data-form="(?:login|signup)">[\s\S]*?<\/form>)/,`$1<div class="ph-alt"><span>أو</span><button type="button" class="btn big" data-act="phOn">📱 ${ui.auth==="signup"?"التسجيل":"الدخول"} برقم الجوال (واتساب)</button></div>`)}}
 
 /* ربط البطاقات الجديدة بالصفحات الرئيسية */
-if(typeof HOME_BLOCKS!=="undefined"){HOME_BLOCKS.staff.splice(2,0,["pstats","إنجاز البرنامج هذا الشهر",1],["backup","النسخة الاحتياطية",1]);
+if(typeof HOME_BLOCKS!=="undefined"){HOME_BLOCKS.staff.splice(2,0,["pstats","إنجاز البرنامج هذا الشهر",1]);
 HOME_BLOCKS.student.splice(4,0,["pstats","إنجاز البرنامج هذا الشهر",1]);HOME_BLOCKS.student.push(["acerts","شهادات الإنجاز",1]);
 HOME_BLOCKS.parent.push(["pstats","إنجاز البرنامج هذا الشهر",1],["acerts","شهادات الإنجاز",1])}
 if(typeof homeExtras==="function"){const _he=homeExtras;homeExtras=function(g,m,B){_he(g,m,B);const add=(k,h)=>{if(h&&String(h).trim())B[k]=h};
-  try{add("pstats",progStatsCard(m))}catch(e){}try{if(g==="staff"){progStatsSync(m);add("backup",bkCard(m))}}catch(e){}
+  try{add("pstats",progStatsCard(m))}catch(e){}try{if(g==="staff")progStatsSync(m)}catch(e){}
   const sid=g==="student"?m.id:g==="parent"?ui.kid:null;if(sid){try{const h=autoCertsHTML(sid);if(h)add("acerts",foldHTML(g==="student"?"شهادات إنجازي":"شهادات الإنجاز",autoCerts(sid).length,h,g==="student"))}catch(e){}if(g==="student")acertCelebrate(m)}
   try{if(sid&&B.errmap&&mkDeck(sid).length)B.errmap=B.errmap.replace(/(<div class="em-pages">)/,`<button class="btn pri mk-btn" data-act="mkReview" data-id="${sid}">🃏 راجع أخطائي بالبطاقات</button>$1`)}catch(e){}}}
 /* حفظ مواضع التسميع في تقييم التسميع المفتوح */
@@ -4412,7 +4425,102 @@ function mkOkN(){try{return ui&&ui.mkOk?Object.keys(ui.mkOk).length:0}catch(e){r
     return h};
   const _lg=FORMS.login;
   FORMS.login=async function(fd){if(DEMOLINK){startDemo();return}return _lg.apply(this,arguments)};
+  const _ex=A.exitDemo;
+  A.exitDemo=function(){if(DEMOLINK){location.href=location.pathname;return}return _ex.apply(this,arguments)};
 })();
+
+
+/* ============ الإعلانات العامة: رسالة للجميع أو لفئة ============ */
+(function(){
+  const AUD={all:"الجميع",student:"الطلاب",parent:"أولياء الأمور",staff:"المعلمون"};
+  const AUDIC={all:"📣",student:"🎓",parent:"👪",staff:"🧑‍🏫"};
+  window.annList=function(){try{const c=get("config","announce");const a=(c&&c.items)||[];return Array.isArray(a)?a:[]}catch(e){return[]}};
+  const annSave=L=>put("config","announce",{items:L});
+  window.annCanPost=m=>!!m&&isStaff(m)&&(m.role==="director"||isPA(m)||can(m,"perms.manage"));
+  function annLive(a){if(a.until&&a.until<today())return false;return true}
+  function annFor(g,m){const role=g==="staff"?"staff":g;const r=m&&m.role;
+    return annList().filter(annLive).filter(a=>a.aud==="all"||a.aud===role||(a.aud==="staff"&&r&&isStaff(m))).sort((x,y)=>(y.at||"")<(x.at||"")?-1:1)}
+  const seenKey=m=>"annSeen:"+((m&&m.id)||"x");
+  function annSeen(m){try{return zls.get(seenKey(m),[])||[]}catch(e){return[]}}
+  function annHide(m,id){try{const s=new Set(annSeen(m));s.add(id);zls.set(seenKey(m),[...s])}catch(e){}}
+
+  window.annCard=function(g,m){
+    const L=annFor(g,m);const hid=new Set(annSeen(m));const show=L.filter(a=>!hid.has(a.id));
+    const can0=annCanPost(m);
+    if(!show.length&&!can0)return"";
+    const head=`<div class="card-h"><h2>إعلانات البرنامج</h2>${can0?`<button class="btn sm pri" data-act="annNew">إعلان جديد</button>`:""}</div>`;
+    if(!show.length)return `<section class="card ann-card">${head}<p class="small muted">لا إعلانات منشورة الآن. اضغط «إعلان جديد» لإرسال رسالة للجميع أو لفئة محددة.</p></section>`;
+    return `<section class="card ann-card">${head}<div class="ann-list">${show.map(a=>`
+      <article class="ann" data-id="${a.id}">
+        <div class="ann-top"><span class="ann-aud">${AUDIC[a.aud]||"📣"} ${esc(AUD[a.aud]||"الجميع")}</span>
+          <span class="row" style="gap:6px">${a.until?`<span class="small muted">حتى ${AR_D(a.until)}</span>`:""}
+          ${can0?`<button class="btn sm ghost danger" data-act="annDel" data-id="${a.id}" title="حذف الإعلان">حذف</button>`:""}
+          <button class="btn sm ghost" data-act="annSeen" data-id="${a.id}" title="إخفاء">✕</button></span></div>
+        ${a.title?`<h3 class="ann-t">${esc(a.title)}</h3>`:""}
+        <p class="ann-b">${esc(a.body||"").replace(/\n/g,"<br>")}</p>
+        <div class="ann-f small muted">${esc(a.byName||"")}${a.at?` · ${AR_D(String(a.at).slice(0,10))}`:""}</div>
+      </article>`).join("")}</div></section>`};
+
+  A.annNew=()=>{
+    if(!annCanPost(me())){toast("لا تملك صلاحية نشر الإعلانات","err");return}
+    const body=`${fld("نص الإعلان",`<textarea name="body" id="f-body" rows="4" required placeholder="اكتب الرسالة التي تريد إيصالها…"></textarea>`)}
+      ${fld("عنوان مختصر (اختياري)",inp("title","","text","placeholder='مثال: تعليق الحلقات غداً'"))}
+      <div class="fg">${fld("لمن يظهر؟",sel("aud",Object.entries(AUD),"all"))}${fld("يختفي بعد (أيام)",inp("days","","number","min=1 max=90 placeholder='اتركه فارغاً ليبقى'"))}</div>
+      <p class="hint">يظهر الإعلان في الصفحة الرئيسية للفئة المختارة، ويستطيع كل مستخدم إخفاءه بعد قراءته.</p>`;
+    openModal("إعلان جديد",body,"annSave",{},"نشر الإعلان")};
+
+  FORMS.annSave=fd=>{
+    if(!annCanPost(me())){toast("لا تملك صلاحية نشر الإعلانات","err");throw new Error("منع")}
+    const b=(fd.get("body")||"").trim();if(!b){toast("اكتب نص الإعلان","err");throw new Error("اختر")}
+    const d=+(fd.get("days")||0);const me0=me();
+    const a={id:gen(),body:b,title:(fd.get("title")||"").trim(),aud:fd.get("aud")||"all",
+      at:new Date().toISOString(),by:me0?me0.id:"",byName:me0?me0.name:"",...(d>0?{until:addDays(today(),d)}:{})};
+    annSave([a,...annList()]);toast("نُشر الإعلان ✓","ok")};
+
+  A.annDel=el=>{const id=el.dataset.id;annSave(annList().filter(a=>a.id!==id));toast("حُذف الإعلان")};
+  A.annSeen=el=>{annHide(me(),el.dataset.id);render()};
+
+  /* إدراج البطاقة في الصفحات الرئيسية */
+  if(typeof HOME_BLOCKS!=="undefined"){
+    const ins=(g,i)=>{if(!HOME_BLOCKS[g].some(x=>x[0]==="ann"))HOME_BLOCKS[g].splice(i,0,["ann","إعلانات البرنامج",1])};
+    ins("staff",1);ins("student",1);ins("parent",2);
+  }
+  if(typeof homeExtras==="function"){const _h=homeExtras;homeExtras=function(g,m,B){_h(g,m,B);try{const h=annCard(g,m);if(h)B.ann=h}catch(e){}}}
+})();
+
+
+/* ============ النسخة الاحتياطية: من الواجهة إلى «المزيد» تحت المظهر ============ */
+(function(){
+  if(typeof moreView!=="function")return;
+  window.bkMoreCard=function(m){
+    if(!m||!can(m,"perms.manage")||MODE==="demo")return"";
+    const at=zls.get("bkAt:"+m.id,"");const due=!at||at<addDays(today(),-7);const st=XW.stor;
+    return `<div class="card bk-more ${due?"due":""}"><div class="row between" style="gap:10px;flex-wrap:wrap">
+      <div style="min-width:0"><b>النسخة الاحتياطية</b>${due?`<span class="pill p-warn" style="margin-inline-start:8px">${at?"مرّ أسبوع":"لم تُؤخذ بعد"}</span>`:""}
+        <div class="small muted">${at?`آخر نسخة: ${fmtShort(at)}`:"خذ نسخة كل أسبوع واحفظها في مكان آمن"}</div></div>
+      <div class="row" style="gap:6px;flex:none"><button class="btn sm pri" data-act="backup">تنزيل نسخة</button>
+        <button class="btn sm" data-act="storCalc">${st?"إعادة حساب المساحة":"المساحة المستخدمة"}</button></div></div>
+      ${st?`<div class="bk-st" style="margin-top:10px"><div class="row between small"><span>مساحة الملفات المستخدمة</span><b class="num">${st.mb} م.ب من ${st.cap} م.ب</b></div>
+        <div class="mbar"><i style="width:${Math.min(100,Math.round(st.mb/st.cap*100))}%;${st.mb/st.cap>.8?"background:var(--bad)":""}"></i></div>
+        <div class="small muted">${AR_D(st.n)} ملف${st.v?` · منها ${AR_D(st.v)} فيديو`:""}${st.mb/st.cap>.8?" · اقتربت من الحد، احذف الملفات القديمة أو رقِّ الخطة":""}</div></div>`:""}</div>`};
+  const _mv=moreView;
+  moreView=function(m){let h=_mv.apply(this,arguments);
+    try{const c=bkMoreCard(m);if(c){const k='<div class="menu"><button class="mrow" data-act="myNav">';const i=h.indexOf(k);h=i>=0?h.slice(0,i)+c+h.slice(i):h+c}}catch(e){}
+    return h};
+})();
+
+
+/* ============ قفل التحرير: لا تخصيص إلا بعد الضغط على «تحرير» ============ */
+function edBtn(m){const r=realMe();if(!r||!(isPA(r)||r.role==="director"))return"";
+  return `<button class="btn ghost sm edbtn ${EDON?"on":""}" data-act="edToggle" title="${EDON?"إنهاء تحرير الواجهة":"تحرير الواجهة"}" aria-pressed="${EDON}" aria-label="${EDON?"إنهاء تحرير الواجهة":"تحرير الواجهة"}">${EDON?"✓":"✎"}</button>`}
+A.edToggle=()=>{
+  const r=realMe();if(!r||!(isPA(r)||r.role==="director")){toast("هذه الأداة لمدير البرنامج","err");return}
+  EDON=!EDON;
+  if(!EDON){ui.freeEdit=false;ui.homeEdit=null;ui.feSel=null;ui.feMulti=null;ui.editDev=null;
+    try{document.body.classList.remove("free-edit")}catch(e){}
+    toast("أُغلق وضع التحرير — الواجهة محميّة من التعديل")}
+  else toast("وضع التحرير مفعّل — تقدر الآن تخصّص الواجهة");
+  render()};
 
 boot();
 

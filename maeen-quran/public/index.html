@@ -135,6 +135,18 @@ button,input,select,textarea{font:inherit;color:inherit}
 main{padding-block:20px 60px;display:grid;gap:20px}
 .demo-bar{background:var(--accent-soft);border-bottom:1px solid var(--line)}
 .demo-bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-block:8px;font-size:.88rem}
+.demo-bar .db-as{display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 auto}
+.demo-bar .db-as select{padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);max-width:100%;min-width:0;flex:1 1 auto}
+.demo-bar .db-x-s{display:none}
+@media (max-width:760px){
+  .demo-bar .wrap{flex-wrap:nowrap;gap:8px;padding-block:6px;font-size:.8rem}
+  .demo-bar .db-hint,.demo-bar .db-as-l{display:none}
+  .demo-bar .db-tag{flex:none;background:var(--accent);color:var(--ink);border-radius:999px;padding:2px 10px;font-size:.74rem;white-space:nowrap}
+  .demo-bar .db-as select{padding:5px 8px 6px;line-height:1.7}
+  .demo-bar .db-x{flex:none;padding:4px 10px}
+  .demo-bar .db-x-l{display:none}
+  .demo-bar .db-x-s{display:inline}
+}
 
 /* primitives */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);min-width:0}
@@ -2829,6 +2841,44 @@ main.wrap:has(.auth-page){padding-top:8px!important;padding-bottom:16px!importan
 /* حقول العرض التجريبي: مظهر الحقل بدون إدخال حقيقي */
 label.f .demo-fake{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:.95rem;width:100%;min-width:0;min-height:38px;display:flex;align-items:center;letter-spacing:.04em;-webkit-user-select:none;user-select:none}
 @media (pointer:coarse){label.f .demo-fake{font-size:16px;min-height:42px}}
+
+/* إعلانات البرنامج */
+.ann-card .ann-list{display:grid;gap:10px}
+.ann{background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--accent) 6%,var(--surface)));
+  border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:14px;padding:12px 14px}
+.ann-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.ann-aud{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--accent) 18%,transparent);
+  color:var(--ink);border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:700}
+.ann-t{font-size:16px;margin:2px 0 4px}
+.ann-b{font-size:14.5px;line-height:1.75;margin:0;white-space:pre-line}
+.ann-f{margin-top:8px}
+
+/* الوضع الليلي وترتيب القائمة: متاحان في «المزيد» على الجوال، فلا داعي لهما في البار العلوي */
+@media (max-width:760px){
+  header.top .themebtn,
+  header.top button[data-act="myNav"]{display:none!important}
+}
+
+/* إخفاء التاريخ الهجري من البار على الجوال (موجود في بطاقة الترحيب) لإتاحة المساحة لاسم البرنامج */
+@media (max-width:760px){
+  body .top .b-sub.app-date2,
+  body.staff .top .b-sub.app-date2{display:none}
+  header.top .b-name{white-space:normal;line-height:1.3}
+}
+/* حالة «لم يُسجَّل بعد» في الأرقام السريعة */
+.stat b.st-wait{font-size:.82rem;font-weight:700;color:var(--muted);line-height:1.5;display:block}
+/* قائمة أدوات المدير المدمجة */
+.hb-more{position:relative;display:inline-block}
+.hb-more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.hb-more>summary::-webkit-details-marker{display:none}
+.hb-more[open]>summary{background:var(--primary-soft)}
+.hb-more-m{position:absolute;z-index:30;inset-inline-start:0;top:calc(100% + 6px);display:flex;flex-direction:column;gap:6px;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 12px 30px rgba(20,40,80,.14);min-width:170px}
+.hb-more-m .btn{width:100%;justify-content:flex-start}
+
+/* زر قفل التحرير */
+.edbtn.on{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+@media (max-width:760px){header.top .edbtn{display:inline-flex!important}}
 </style>
 </head>
 <body>
