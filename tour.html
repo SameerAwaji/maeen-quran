@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>منصة أَقْوَم — جولة في المميزات حسب الواجهات</title>
+<style>
+@font-face{font-family:Tajawal;src:url(tour/tajawal-arabic-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Tajawal;src:url(tour/tajawal-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Tajawal;src:url(tour/tajawal-arabic-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Tajawal;src:url(tour/tajawal-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Tajawal;src:url(tour/tajawal-arabic-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Tajawal;src:url(tour/tajawal-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Tajawal;src:url(tour/tajawal-arabic-800-normal.woff2) format('woff2');font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Tajawal;src:url(tour/tajawal-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+:root{
+  color-scheme:dark;
+  --bg:#0d182b; --surface:#14233b; --surface-2:#1a2c48;
+  --ink:#e8eef7; --muted:#9db0cb; --line:#26395a;
+  --primary:#8fb8f2; --primary-soft:#1c3150;
+  --accent:#f5c547; --accent-soft:#3a3016; --gold:#f5c547;
+  --r:20px; --shadow:0 2px 6px rgba(0,0,0,.25),0 16px 40px rgba(0,0,0,.35);
+  --f:Tajawal,"SF Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.9;-webkit-text-size-adjust:100%}
+.wrap{max-width:1060px;margin-inline:auto;padding-inline:20px}
+h1,h2,h3{font-family:var(--f);line-height:1.5;margin:0;font-weight:800}
+a{color:inherit}
+.num{font-variant-numeric:tabular-nums}
+
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#0a1324 0%,#122a46 45%,#18304f 100%);color:#fff;padding:66px 0 72px}
+.hero::after{content:"";position:absolute;inset:0;opacity:.14;
+  background-image:radial-gradient(circle at 12% 22%,#fff 1.4px,transparent 1.6px),radial-gradient(circle at 78% 16%,#fff 1.1px,transparent 1.3px),radial-gradient(circle at 42% 78%,#fff 1.2px,transparent 1.4px),radial-gradient(circle at 88% 64%,#fff 1px,transparent 1.2px);
+  background-size:220px 220px,180px 180px,260px 260px,200px 200px}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{display:inline-block;background:rgba(245,197,71,.16);border:1px solid rgba(245,197,71,.5);color:var(--gold);
+  border-radius:999px;padding:5px 16px;font-size:13.5px;font-weight:700;margin-bottom:16px}
+.hero h1{font-size:clamp(29px,5.2vw,48px)}
+.hero h1 small{display:block;font-size:clamp(14px,2.3vw,18px);font-weight:500;color:#9db0cb;margin-top:10px}
+.verse{margin:24px 0 0;padding:14px 20px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);display:inline-block}
+.verse b{display:block;font-size:clamp(16px,2.6vw,20px);color:var(--gold)}
+.verse span{display:block;font-size:13px;color:#9db0cb;margin-top:2px}
+.hero p.lead{max-width:660px;margin:20px 0 0;color:#c3d2e8;font-size:clamp(15px,2.2vw,17.5px)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:14px;padding:13px 24px;font:700 15.5px var(--f);
+  text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .12s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:#2a2000;box-shadow:0 10px 26px rgba(245,197,71,.22)}
+.btn-ghost{background:rgba(255,255,255,.09);color:#fff;border-color:rgba(255,255,255,.3)}
+
+.chips{position:sticky;top:0;z-index:50;background:rgba(13,24,43,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:9px 0}
+.chips-in{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+.chips-in::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;font-size:13.5px;font-weight:700;color:var(--muted);
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 15px;white-space:nowrap;transition:.15s}
+.chips a:hover{color:var(--primary);border-color:var(--primary);background:var(--primary-soft)}
+
+.howto{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:20px 22px;margin:36px 0 0;
+  display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.howto .ic{flex:none;width:42px;height:42px;border-radius:13px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:20px}
+.howto div{min-width:250px;flex:1}
+.howto b{font-size:17px}
+.howto p{margin:5px 0 0;color:var(--muted);font-size:14.5px}
+
+.role{margin-top:56px;padding-top:30px;border-top:3px solid var(--primary-soft)}
+.role-h{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.role-n{flex:none;width:52px;height:52px;border-radius:16px;background:var(--primary);color:#0c1628;display:grid;place-items:center;
+  box-shadow:0 10px 22px rgba(0,0,0,.4)}
+.role-n svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.role-h h2{font-size:clamp(24px,4vw,34px)}
+.role-tag{display:inline-block;margin-top:5px;font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 13px}
+.role-intro{margin:16px 0 0;font-size:clamp(15.5px,2.3vw,17.5px);color:var(--ink);max-width:800px}
+.role-count{margin-top:8px;font-size:13.5px;color:var(--muted)}
+
+section.feat{padding:38px 0 6px}
+section.feat+section.feat{border-top:1px solid var(--line);margin-top:10px}
+.f-head{display:flex;gap:13px;align-items:center}
+.f-n{flex:none;width:34px;height:34px;border-radius:11px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-weight:800;font-size:15px}
+.f-head h3{font-size:clamp(19px,3vw,24px)}
+.f-lead{font-size:clamp(15.5px,2.2vw,17.5px);margin:12px 0 0;font-weight:500}
+.f-media{position:relative;max-width:980px;margin:20px auto 0}
+.seg{display:inline-flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:13px}
+.seg button{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:7px 16px;font:700 13.5px var(--f);cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;transition:.15s;white-space:nowrap}
+.seg button.on{background:var(--primary);color:#0c1628}
+.seg svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9}
+.f-media[data-m="d"] .phone-wrap,.f-media[data-m="m"] .screen{display:none}
+.screen{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.screen-bar{display:flex;align-items:center;gap:6px;padding:9px 13px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.screen-bar i{width:9px;height:9px;border-radius:50%;background:#30456b;display:block}
+.screen-bar span{margin-inline-start:auto;font-size:11.5px;color:var(--muted)}
+.screen img,.screen video{display:block;width:100%;height:auto;background:#0d182b;cursor:zoom-in}
+.f-media.off .phone-in{position:relative}
+.zoomhint{position:absolute;inset-inline-end:12px;bottom:12px;background:rgba(31,53,89,.84);color:#fff;border-radius:10px;padding:5px 11px;font-size:12px;font-weight:700;pointer-events:none}
+@media(min-width:880px){.zoomhint{display:none}}
+.phone-wrap{display:flex;justify-content:center}
+.phone{width:min(320px,82vw);background:#060c17;border-radius:40px;padding:11px;box-shadow:0 18px 44px rgba(20,35,60,.3)}
+.phone-in{position:relative;background:#0d182b;border-radius:30px;overflow:hidden}
+.phone-notch{position:absolute;top:7px;inset-inline:0;margin-inline:auto;width:92px;height:18px;background:#060c17;border-radius:999px;z-index:2}
+.phone img,.phone video{display:block;width:100%;height:auto;cursor:zoom-in}
+.m-act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:13px}
+.try{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--primary);color:#0c1628;border-radius:12px;padding:11px 19px;
+  font:700 14.5px var(--f);box-shadow:0 8px 20px rgba(0,0,0,.35);transition:.14s}
+.try:hover{transform:translateY(-2px)}
+.m-note{font-size:12.5px;color:var(--muted);flex-basis:100%}
+ul.f-list{margin:22px 0 0;padding:0;list-style:none}
+@media(min-width:820px){ul.f-list{columns:2;column-gap:40px}ul.f-list li{break-inside:avoid}}
+ul.f-list li{position:relative;padding-inline-start:25px;margin-bottom:11px;color:var(--muted);font-size:15.2px;line-height:1.85}
+ul.f-list li::before{content:"";position:absolute;inset-inline-start:4px;top:12px;width:8px;height:8px;border-radius:3px;background:var(--gold);transform:rotate(45deg)}
+ul.f-list li b{color:var(--ink);font-weight:700}
+section.feat.notext ul.f-list{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;margin-top:18px}
+
+.end{margin:70px 0 0;background:linear-gradient(160deg,#0a1324,#18304f);color:#fff;border-radius:26px;padding:44px 34px;position:relative;overflow:hidden}
+.end::after{content:"";position:absolute;inset:0;opacity:.12;background-image:radial-gradient(circle at 20% 30%,#fff 1.3px,transparent 1.5px),radial-gradient(circle at 70% 70%,#fff 1.1px,transparent 1.3px);background-size:200px 200px,240px 240px}
+.end>*{position:relative;z-index:1}
+.end h2{font-size:clamp(22px,3.6vw,30px)}
+.end p{color:#c3d2e8;max-width:620px}
+.steps{display:grid;gap:14px;grid-template-columns:1fr;margin:24px 0 28px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.17);border-radius:16px;padding:17px 19px}
+.step b{display:block;color:var(--gold);font-size:15.5px;margin-bottom:4px}
+.step span{font-size:14px;color:#c3d2e8}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:32px 0 46px}
+footer b{color:var(--ink)}
+#lb{position:fixed;inset:0;z-index:200;background:rgba(3,8,17,.96);display:none;align-items:center;justify-content:center;padding:14px}
+#lb.on{display:flex}
+#lb img:not([src]),#lb video:not([src]){display:none}
+#lb img,#lb video{width:auto;max-width:min(1180px,96vw);max-height:88vh;border-radius:12px;background:#0d182b}
+#lb .x{position:absolute;top:14px;inset-inline-end:16px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:8px 15px;font:700 14px var(--f);cursor:pointer}
+#lb .rot{position:absolute;bottom:18px;inset-inline:0;text-align:center;color:#bcd0ee;font-size:13px}
+
+/* شاشة التجهيز */
+#boot{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:var(--bg);
+  transition:opacity .45s ease,visibility .45s;
+  /* ضمان بلا جافاسكربت: تختفي بعد 10 ثوانٍ مهما حصل */
+  animation:bootAuto .5s 10s forwards}
+@keyframes bootAuto{to{opacity:0;visibility:hidden;pointer-events:none}}
+#boot.out{opacity:0;visibility:hidden;pointer-events:none}
+.boot-in{display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px;text-align:center}
+.boot-in img{width:min(34vw,150px);height:auto;animation:bootPulse 1.9s ease-in-out infinite}
+@keyframes bootPulse{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.06);opacity:1}}
+.boot-t{font-weight:800;font-size:clamp(17px,3.2vw,22px)}
+.boot-s{font-size:13.5px;color:var(--muted);margin-top:-10px}
+.boot-bar{width:min(260px,70vw);height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.boot-bar i{display:block;height:100%;width:6%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--primary));
+  transition:width .35s ease}
+.boot-n{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+body.booting{overflow:hidden}
+</style>
+</head>
+<body>
+
+<div id="boot"><div class="boot-in">
+  <img src="splash-logo.png" alt="مَعين">
+  <div><div class="boot-t">جارٍ تجهيز العرض…</div>
+  <p class="boot-s">نحمّل الشروح والمقاطع لتتصفّحها بلا تقطيع</p></div>
+  <div class="boot-bar"><i id="bootbar"></i></div>
+  <div class="boot-n" id="bootn"></div>
+</div></div>
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">أحد برامج مَعين</span>
+    <h1>منصة أَقْوَم<small>جولة في المميزات — مرتَّبة حسب واجهة كل مستخدم</small></h1>
+    <div class="verse"><b>﴿إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ﴾</b><span>الإسراء: ٩</span></div>
+    <p class="lead">ست واجهات، لكل واحدة ما يخصّها: مدير البرنامج، المشرف، المعلم، المُختبِر، الطالب، ولي الأمر. كل ميزة أدناه فيها شرحها بالتفصيل، ومقطع من الواجهة الحقيقية وهي تعمل — على المتصفح وعلى الجوال — وزر يفتح لك المنصة على تلك الشاشة بالضبط لتجرّبها بيدك، بلا تسجيل ولا حساب.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="?demo=1" target="_blank" rel="noopener">ادخل العرض التجريبي ↗</a>
+      <a class="btn btn-ghost" href="#r1">ابدأ الجولة ↓</a>
+      <a class="btn btn-ghost" href="index.html">↩ رجوع لتسجيل الدخول</a>
+    </div>
+  </div>
+</header>
+
+<nav class="chips"><div class="wrap"><div class="chips-in" id="chips"><a href="#r1">مدير البرنامج</a><a href="#r2">المشرف</a><a href="#r3">المعلم</a><a href="#r4">المُختبِر</a><a href="#r5">الطالب</a><a href="#r6">ولي الأمر</a></div></div></nav>
+
+<main class="wrap">
+  <div class="howto">
+    <span class="ic">▶</span>
+    <div>
+      <b>كيف تقرأ هذه الصفحة</b>
+      <p>المقاطع تشتغل وحدها كصور متحركة. المعروض افتراضياً هو شكل المنصة <b>على الجوال</b> — لأنه ما يستخدمه المعلم والطالب وولي الأمر غالباً. وفي كل ميزة مبدّل «على المتصفح» لترى الشاشة نفسها على الكمبيوتر، واضغط الصورة لتتكبّر. وزر «جرّبها بنفسك» يفتح العرض التجريبي على تلك الشاشة في صفحة جديدة. كل البيانات في العرض التجريبي وهمية — طلاب وحلقات وسجلات من صنعنا، لا تخصّ أحداً، ولا يُحفظ فيها شيء.</p>
+    </div>
+  </div>
+  <div id="roles">
+<div class="role" id="r1">
+  <div class="role-h"><span class="role-n"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M10 20v-5h4v5"/></svg></span>
+    <div><h2>واجهة مدير البرنامج</h2><span class="role-tag">يرى كل شيء ويضبط كل شيء</span></div></div>
+  <p class="role-intro">مدير البرنامج هو صاحب الصلاحية الكاملة: ينشئ الحلقات والمراحل، ويوزّع الأدوار، ويضبط ما يراه كل أحد، ويطّلع على أداء البرنامج كله من شاشة واحدة.</p>
+  <p class="role-count">٩ مميزات في هذه الواجهة</p>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">١</span><h3>لوحة البرنامج اليومية</h3></div>
+    <p class="f-lead">أول شاشة تفتحها تجيب عن سؤال واحد: ما الذي يحتاج انتباهي اليوم؟</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/home.mp4" autoplay muted loop playsinline preload="metadata" aria-label="لوحة البرنامج اليومية — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-home.mp4" autoplay muted loop playsinline preload="metadata" aria-label="لوحة البرنامج اليومية — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=director&amp;v=home" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li><b>أرقام سريعة</b>: عدد الطلاب، حضور اليوم، المهام المنجزة، ومواعيد التسميع.</li><li><b>«بانتظار إجراء منك»</b> يجمع كل ما يتطلّب قراراً: تسجيلات جديدة تنتظر الاعتماد، تسميع صوتي بانتظار التقييم، وطلبات مواعيد.</li><li><b>«يحتاج متابعة اليوم»</b> يرفع أسماء الطلاب المتعثّرين تلقائياً قبل أن يتأخّروا.</li><li><b>إنجاز البرنامج هذا الشهر</b>: الأوجه المحفوظة والمراجَعة والمقروءة والمهام المنجزة.</li><li>ومعها مواقيت الصلاة، وختمة الحلقة الجماعية، وأوائل الشهر — كلها في الشاشة نفسها.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">٢</span><h3>الحلقات والمراحل والأقسام</h3></div>
+    <p class="f-lead">تبني هيكل المحضن كما هو على الأرض: مراحل وأقسام، وتحتها حلقات بمعلميها وأيامها.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/circles.mp4" autoplay muted loop playsinline preload="metadata" aria-label="الحلقات والمراحل والأقسام — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-circles.mp4" autoplay muted loop playsinline preload="metadata" aria-label="الحلقات والمراحل والأقسام — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=director&amp;v=circles" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>لكل حلقة: معلمها، وطلابها، وأيام انعقادها، ووقتها، ورابط اجتماعها الثابت.</li><li><b>المراحل والأقسام</b> لتقسيم المحضن (ابتدائي/متوسط، أو صباحي/مسائي، أو ما يناسبك) مع لون لكل مرحلة.</li><li>صفحة كل حلقة تعرض طلابها وحضورهم وسجل لقاءاتها.</li><li>الطلاب غير المسندين لحلقة تنبّهك المنصة عليهم حتى لا يضيع أحد.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">٣</span><h3>الهيكل والصلاحيات</h3></div>
+    <p class="f-lead">لكل محضن هيكله — والمنصة تتشكّل عليه، لا العكس.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/perms.mp4" autoplay muted loop playsinline preload="metadata" aria-label="الهيكل والصلاحيات — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-perms.mp4" autoplay muted loop playsinline preload="metadata" aria-label="الهيكل والصلاحيات — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=director&amp;v=perms" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>ثمانية أدوار جاهزة: مدير البرنامج، مشرف عام، مشرف حلقات، معلم، معلم مساعد، مُختبِر، طالب، ولي أمر.</li><li>أكثر من عشرين صلاحية دقيقة تمنحها أو تمنعها: التحضير، تعديل الخطط، حذف السجلات، تقييم التسميع، إصدار الشهادات، التقارير، الإعدادات، التخصيص…</li><li><b>نطاق</b> لكل دور: كل الطلاب، أو حلقاته المسندة فقط، أو طلابه هو فقط.</li><li><b>صلاحيات خاصة بأشخاص</b>: تعطي معلماً بعينه صلاحية إضافية أو تمنعها عنه، دون تغيير الدور كله.</li><li>والهيكل التنظيمي يُعرض كشجرة واضحة: من يشرف على من.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">٤</span><h3>لوحة المشرف ومقارنة الحلقات</h3></div>
+    <p class="f-lead">نظرة من فوق: أي حلقة تتقدّم، وأي معلم يحتاج دعماً، وأين الخلل قبل أن يكبر.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/admin.mp4" autoplay muted loop playsinline preload="metadata" aria-label="لوحة المشرف ومقارنة الحلقات — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-admin.mp4" autoplay muted loop playsinline preload="metadata" aria-label="لوحة المشرف ومقارنة الحلقات — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=director&amp;v=admin" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>مقارنة الحلقات بالحضور والإنجاز جنباً إلى جنب.</li><li>مقارنة المراحل والأقسام إذا كان المحضن مقسّماً.</li><li>أداء المعلمين، و<b>سجل حضور المعلمين</b> المستقل.</li><li><b>كل التنبيهات</b> في مكان واحد: الغياب المتكرر، التعثّر عن الخطة، الانقطاع عن التسميع.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">٥</span><h3>التقارير والتصدير</h3></div>
+    <p class="f-lead">التقرير الذي يُطلب منك آخر الفصل تجده جاهزاً في أي لحظة.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/reports.mp4" autoplay muted loop playsinline preload="metadata" aria-label="التقارير والتصدير — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-reports.mp4" autoplay muted loop playsinline preload="metadata" aria-label="التقارير والتصدير — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=director&amp;v=reports" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>تقارير لكل طالب أو حلقة أو معلم، لأي فترة تختارها.</li><li>تصدير إلى <b>Excel</b> و<b>PDF</b>، وبطاقات تقارير جاهزة للطباعة والتوزيع.</li><li>نسخ التقرير بصيغة نصية مرتّبة لإرساله في واتساب مباشرة.</li><li><b>الملخص الأسبوعي التلقائي</b> لأولياء الأمور: تضبطه مرة واحدة وينطلق كل أسبوع.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">٦</span><h3>الإعلانات والإشعارات والرسائل</h3></div>
+    <p class="f-lead">ما عاد المحضن يحتاج مجموعة واتساب لكل حلقة.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/notif.mp4" autoplay muted loop playsinline preload="metadata" aria-label="الإعلانات والإشعارات والرسائل — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-notif.mp4" autoplay muted loop playsinline preload="metadata" aria-label="الإعلانات والإشعارات والرسائل — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=director&amp;v=home" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li><b>إعلان عام</b> من الإدارة: للجميع، أو للطلاب، أو لأولياء الأمور، أو للمعلمين وحدهم — بمدة انتهاء اختيارية.</li><li><b>جرس إشعارات</b> يجمع لكل مستخدم ما يخصّه: رسالة جديدة، موعد، متابعة، غياب، تسميع بانتظار التقييم، إعلان.</li><li><b>رسائل مباشرة</b> بين المعلم وولي الأمر والطالب داخل المنصة، محفوظة ومرجوع إليها.</li><li><b>إشعارات تصل والمنصة مقفلة</b> على الجوال.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">٧</span><h3>البرامج المصاحبة</h3></div>
+    <p class="f-lead">الحلقة ليست حفظاً فقط — تفسير وتجويد ومتون وتدبّر وسيرة، كلها تُدار من هنا.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/programs.mp4" autoplay muted loop playsinline preload="metadata" aria-label="البرامج المصاحبة — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-programs.mp4" autoplay muted loop playsinline preload="metadata" aria-label="البرامج المصاحبة — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=director&amp;v=programs" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>تنشئ برنامجاً وتحدّد نوعه: <b>تفسير · تجويد · متون · تدبّر · سيرة</b>.</li><li>تضيف دروسه ولقاءاته بمواعيدها وروابط اجتماعها.</li><li>تسند البرنامج لطلاب بعينهم أو لحلقة كاملة أو لمرحلة.</li><li>درس البرنامج يتحوّل مهمة في شاشة الطالب، فيُتابَع إنجازه مثل الورد تماماً.</li><li>ورسائل البرنامج تصل الطلاب وأولياء الأمور المسجّلين فيه.</li></ul>
+  </section>
+<section class="feat notext">
+    <div class="f-head"><span class="f-n">٨</span><h3>حماية البيانات</h3></div>
+    <p class="f-lead">بيانات الطلاب أمانة — والمنصة تتعامل معها على هذا الأساس.</p>
+    
+    <ul class="f-list"><li><b>نسخة احتياطية</b> تنزّلها متى شئت وتحفظها عندك، وتنبّهك المنصة إذا مرّ أسبوع بلا نسخة.</li><li><b>سلة محذوفات</b> تحتفظ بكل محذوف ثلاثين يوماً، يُسترجع منها بضغطة.</li><li><b>تراجع فوري</b> خلال عشر ثوانٍ بعد أي حذف.</li><li><b>قفل التحرير</b>: لا يُعدَّل شكل الواجهة إلا بعد الضغط على زر التحرير، حتى لا يتغيّر شيء بالخطأ.</li><li><b>تنبيه التكرار</b> يمنع تسجيل الطالب مرتين بنفس الاسم أو الجوال.</li></ul>
+  </section>
+<section class="feat notext">
+    <div class="f-head"><span class="f-n">٩</span><h3>التخصيص والخصوصية</h3></div>
+    <p class="f-lead">المنصة تلبس هوية محضنك، وتُظهر لكل فئة ما تريد أن تُظهره فقط.</p>
+    
+    <ul class="f-list"><li>شعار المحضن واسمه وألوانه — وتُستخرج الألوان من الشعار تلقائياً.</li><li>ترتيب الصفحة الرئيسية بالسحب، وإخفاء ما لا تحتاجه، وقوالب جاهزة للواجهة.</li><li>تخصيص منفصل للجوال والكمبيوتر، وتغيير المسميات لتوافق لغة محضنك.</li><li><b>الخصوصية</b>: تختار هل يرى الطالب درجاته؟ هل يرى ملاحظات المعلم؟ هل يرى ولي الأمر التقرير التفصيلي؟ وهل تظهر لوحة الشرف والنقاط أصلاً؟</li><li><b>ملاحظات داخلية</b> بين المعلمين لا يراها الطالب ولا ولي الأمر.</li><li><b>عرض الواجهة بصفة أي شخص</b> لتتأكد بنفسك مما يراه قبل أن تنشره.</li></ul>
+  </section>
+</div>
+<div class="role" id="r2">
+  <div class="role-h"><span class="role-n"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.6"/></svg></span>
+    <div><h2>واجهة المشرف</h2><span class="role-tag">يتابع حلقاته ومعلميه</span></div></div>
+  <p class="role-intro">المشرف يرى حلقاته المسندة إليه وطلابها ومعلميها — لا أكثر. مهمّته متابعة الأداء ودعم المعلمين، لا إدارة البرنامج كله.</p>
+  <p class="role-count">٣ مميزات في هذه الواجهة</p>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">١٠</span><h3>متابعة الحلقات والمعلمين</h3></div>
+    <p class="f-lead">المشرف يرى لوحة المقارنة، لكن محصورة في نطاقه.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/admin.mp4" autoplay muted loop playsinline preload="metadata" aria-label="متابعة الحلقات والمعلمين — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-admin.mp4" autoplay muted loop playsinline preload="metadata" aria-label="متابعة الحلقات والمعلمين — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=director&amp;v=admin" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>مقارنة حلقاته بالحضور والإنجاز، وترتيبها من الأعلى إلى الأدنى.</li><li>أداء المعلمين تحت إشرافه، وسجل حضورهم.</li><li>التنبيهات التلقائية على طلاب حلقاته: غياب متكرر، تعثّر عن الخطة، انقطاع عن التسميع.</li><li>يستطيع التحضير والتسجيل نيابة عن المعلم عند غيابه.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">١١</span><h3>تقارير نطاقه</h3></div>
+    <p class="f-lead">نفس التقارير، لكن على طلاب حلقاته فقط.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/reports.mp4" autoplay muted loop playsinline preload="metadata" aria-label="تقارير نطاقه — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-reports.mp4" autoplay muted loop playsinline preload="metadata" aria-label="تقارير نطاقه — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=director&amp;v=reports" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>تقرير لكل طالب أو حلقة لأي فترة.</li><li>تصدير Excel وPDF ونسخ نصي للواتساب.</li><li>لا يرى بيانات الحلقات خارج نطاقه إطلاقاً — <b>النطاق</b> يُضبط من شاشة الصلاحيات.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">١٢</span><h3>اعتماد التسجيلات الجديدة</h3></div>
+    <p class="f-lead">الطلاب الجدد لا يدخلون البرنامج إلا بعد اعتماد.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/students.mp4" autoplay muted loop playsinline preload="metadata" aria-label="اعتماد التسجيلات الجديدة — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-students.mp4" autoplay muted loop playsinline preload="metadata" aria-label="اعتماد التسجيلات الجديدة — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=director&amp;v=students" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>طلب التسجيل يظهر في «بانتظار إجراء منك».</li><li>تراجع البيانات، ثم تعتمد الطالب وتسنده إلى حلقة ومعلم ومسار.</li><li>تقدر تضيف الطلاب يدوياً، أو تستوردهم من ملف Excel دفعة واحدة.</li></ul>
+  </section>
+</div>
+<div class="role" id="r3">
+  <div class="role-h"><span class="role-n"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5z"/><path d="M12 6v14"/></svg></span>
+    <div><h2>واجهة المعلم</h2><span class="role-tag">أكثر من يستخدم المنصة يومياً</span></div></div>
+  <p class="role-intro">المعلم هو قلب البرنامج. كل ما يحتاجه في حلقته — من التحضير إلى التسميع إلى مراسلة ولي الأمر — في شاشات قليلة وسريعة.</p>
+  <p class="role-count">٨ مميزات في هذه الواجهة</p>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">١٣</span><h3>التحضير والمتابعة اليومية</h3></div>
+    <p class="f-lead">حلقة كاملة تُحضَّر وتُسجَّل في أقل من دقيقة.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/daily.mp4" autoplay muted loop playsinline preload="metadata" aria-label="التحضير والمتابعة اليومية — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-daily.mp4" autoplay muted loop playsinline preload="metadata" aria-label="التحضير والمتابعة اليومية — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=director&amp;v=daily" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>زر <b>«الكل حاضر»</b> يحضّر الحلقة دفعة واحدة، ثم تعدّل الغائبين فقط. و«الباقي غائب» يكمل من لم يُسجَّل.</li><li>أربع حالات: <b>حاضر · متأخر · غائب · مستأذن</b>، ولكلٍّ لونه في التقارير.</li><li>في «التفاصيل» تسجّل الحفظ الجديد والمراجعة والتلاوة — من أي سورة وآية إلى أي سورة وآية — مع الدرجة من خمس والملاحظات.</li><li>تقدر تفتح المصحف من اسم الطالب وتسمّع عليه مباشرة.</li><li>رابط اجتماع كل حلقة ظاهر بجانبها، فالحلقة عن بُعد تبدأ من هنا.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">١٤</span><h3>ملفات الطلاب</h3></div>
+    <p class="f-lead">لكل طالب ملف واحد يجمع خطته ومحفوظه وحضوره وأخطاءه وشهاداته.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/students.mp4" autoplay muted loop playsinline preload="metadata" aria-label="ملفات الطلاب — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-students.mp4" autoplay muted loop playsinline preload="metadata" aria-label="ملفات الطلاب — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=director&amp;v=students" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>بحث بالاسم، وفلاتر بالمسار والمعلم والحلقة.</li><li>بطاقة الطالب تعرض المحفوظ من المستهدف ونسبة الحضور وهل له حساب.</li><li>الطلاب مرتّبون تحت حلقاتهم تلقائياً.</li><li><b>استيراد من Excel</b> لإدخال قائمة الطلاب كاملة عند بداية الفصل.</li><li><b>خطة لعدة طلاب</b> تطبّق خطة واحدة على مجموعة في خطوة واحدة.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">١٥</span><h3>الخطة الذكية ومتابعة التقدّم</h3></div>
+    <p class="f-lead">لا تُقدَّر الخطة بالصفحات، بل تُحسب بالأسطر على مصحف المدينة فتصير دقيقة.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/plan.mp4" autoplay muted loop playsinline preload="metadata" aria-label="الخطة الذكية ومتابعة التقدّم — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-plan.mp4" autoplay muted loop playsinline preload="metadata" aria-label="الخطة الذكية ومتابعة التقدّم — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=student&amp;v=plan" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>تحدّد من أي سورة وآية إلى أي سورة وآية، ومقدار اليوم، وأيام الأسبوع — فتبني المنصة <b>جدولاً يوماً بيوم</b> حتى نهاية الخطة.</li><li><b>خريطة الحفظ</b> تلوّن الأجزاء الثلاثين حسب ما أتمّه الطالب.</li><li><b>خطة مراجعة</b> مستقلة تدور مع الحفظ الجديد حتى لا يضيع المحفوظ.</li><li><b>قوالب خطط</b> جاهزة تُطبَّق على طالب أو مجموعة، و<b>إعادة جدولة</b> عند الانقطاع بدل البناء من الصفر.</li><li>ومسار التلاوة له خطته الخاصة بالختمة والورد اليومي.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">١٦</span><h3>التسميع على المصحف وعلامات الأخطاء</h3></div>
+    <p class="f-lead">أقوى ما في المنصة: الخطأ يُسجَّل على الكلمة نفسها في المصحف، لا في دفتر ملاحظات.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/errmap.mp4" autoplay muted loop playsinline preload="metadata" aria-label="التسميع على المصحف وعلامات الأخطاء — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-errmap.mp4" autoplay muted loop playsinline preload="metadata" aria-label="التسميع على المصحف وعلامات الأخطاء — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=student&amp;v=marks" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>أثناء التسميع يضع المعلم علامة <b>تنبيه</b> أو <b>تلقين</b> على الكلمة — بل على الحرف وحركته.</li><li><b>خريطة حرارية</b> تُظهر الصفحات الأكثر خطأً فيعرف الطالب من أين يبدأ.</li><li>قائمة <b>أكثر الكلمات تكراراً في الخطأ</b> مع سورتها وآيتها، وزر يفتحها على المصحف.</li><li><b>خريطة الأخطاء على الأجزاء الثلاثين</b> تكشف الجزء الذي يحتاج وقفة.</li><li>زر يرسل أخطاء الأسبوع لولي الأمر على واتساب مرتّبة.</li><li>وإذا أتقن الطالب الكلمة رُفعت من قائمة أخطائه.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">١٧</span><h3>تقييم التسميع الصوتي والمرئي</h3></div>
+    <p class="f-lead">إذا فات الطالب الحلقة، يسمّع صوتاً أو فيديو، وتقيّمه أنت في وقتك.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/recite.mp4" autoplay muted loop playsinline preload="metadata" aria-label="تقييم التسميع الصوتي والمرئي — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-recite.mp4" autoplay muted loop playsinline preload="metadata" aria-label="تقييم التسميع الصوتي والمرئي — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=student&amp;v=recite" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>التسميع يصل في «بانتظار إجراء منك» وفي جرس الإشعارات.</li><li>تستمع وتضع الدرجة والملاحظة، فيصل الطالب إشعار بالتقييم.</li><li>يناسب الحلقات عن بُعد والطلاب المسافرين وأيام الاختبارات.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">١٨</span><h3>مواعيد التسميع</h3></div>
+    <p class="f-lead">الموعد يُطلب ويُؤكَّد داخل المنصة، بلا رسائل متبادلة.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/sessions.mp4" autoplay muted loop playsinline preload="metadata" aria-label="مواعيد التسميع — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-sessions.mp4" autoplay muted loop playsinline preload="metadata" aria-label="مواعيد التسميع — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=director&amp;v=sessions" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>الطالب يطلب موعداً، وأنت تؤكّده أو تعدّله.</li><li>رابط Google Meet أو Zoom محفوظ مع الحلقة، يُفتح بضغطة.</li><li>زر <b>أضف للتقويم</b> ينقل الموعد إلى تقويم الجوال.</li><li>المواعيد تظهر للطالب ولولي أمره أيضاً.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">١٩</span><h3>الرسائل مع أولياء الأمور</h3></div>
+    <p class="f-lead">تواصل مكتوب ومحفوظ، بدل أرقام متناثرة في الجوال.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/inbox.mp4" autoplay muted loop playsinline preload="metadata" aria-label="الرسائل مع أولياء الأمور — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-inbox.mp4" autoplay muted loop playsinline preload="metadata" aria-label="الرسائل مع أولياء الأمور — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=director&amp;v=inbox" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>مراسلة ولي الأمر أو الطالب مباشرة من داخل المنصة.</li><li><b>ملاحظة المعلم</b> تظهر لولي الأمر في شاشة ابنه.</li><li><b>رسائل جاهزة</b> لأولياء الأمور تختصر الكتابة المتكررة.</li><li>وزر واتساب مباشر لمن يفضّل ذلك.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">٢٠</span><h3>البرامج المصاحبة</h3></div>
+    <p class="f-lead">دروس التفسير والتجويد والمتون تُدار وتُتابَع مثل الورد تماماً.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/programs.mp4" autoplay muted loop playsinline preload="metadata" aria-label="البرامج المصاحبة — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-programs.mp4" autoplay muted loop playsinline preload="metadata" aria-label="البرامج المصاحبة — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=director&amp;v=programs" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>دروس البرنامج بمواعيدها وروابطها.</li><li>الدرس يتحوّل مهمة عند الطالب، فتعرف من حضره ومن أنجزه.</li><li>رسائل البرنامج تصل المسجّلين فيه وأولياءهم.</li></ul>
+  </section>
+</div>
+<div class="role" id="r4">
+  <div class="role-h"><span class="role-n"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 22l5-2.5L17 22l-1.5-8.5"/></svg></span>
+    <div><h2>واجهة المُختبِر</h2><span class="role-tag">صلاحية محصورة في الاختبار والشهادة</span></div></div>
+  <p class="role-intro">المُختبِر دور خاص: يدخل ليختبر الطلاب ويسجّل النتائج ويصدر الشهادات — ولا يملك التحضير ولا تعديل الخطط ولا الإعدادات.</p>
+  <p class="role-count">٢ مميزات في هذه الواجهة</p>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">٢١</span><h3>الاختبارات والشهادات</h3></div>
+    <p class="f-lead">نتيجة الاختبار تُسجَّل في ملف الطالب، والشهادة تصدر منه مباشرة.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/exams.mp4" autoplay muted loop playsinline preload="metadata" aria-label="الاختبارات والشهادات — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-exams.mp4" autoplay muted loop playsinline preload="metadata" aria-label="الاختبارات والشهادات — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=director&amp;v=students" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>تسجّل الاختبار: مقرّره وتاريخه ودرجته وتقديره واسم المختبِر.</li><li>التقديرات: <b>ممتاز · جيد جداً · جيد · مقبول · إعادة</b>.</li><li>عدد التنبيهات والتلقين في الاختبار يُسجَّل معه.</li><li><b>الشهادات</b> تصدر باسم الطالب ومقرّره وتاريخه، ويقدر الطالب وولي أمره تنزيلها.</li><li>الاختبارات والشهادات تظهر في تقرير الطالب وفي شاشة ولي الأمر.</li></ul>
+  </section>
+<section class="feat notext">
+    <div class="f-head"><span class="f-n">٢٢</span><h3>نطاق محدود عمداً</h3></div>
+    <p class="f-lead">المُختبِر يرى ما يحتاجه للاختبار فقط.</p>
+    
+    <ul class="f-list"><li>يرى ملفات الطلاب ومحفوظهم ليبني عليه اختباره.</li><li>لا يستطيع التحضير ولا تسجيل المتابعة اليومية.</li><li>لا يستطيع تعديل الخطط ولا الإعدادات ولا الصلاحيات.</li><li>وإذا احتجت أن تعطيه صلاحية إضافية — التحضير مثلاً — تمنحها له وحده من «صلاحيات خاصة بأشخاص» دون تغيير الدور.</li></ul>
+  </section>
+</div>
+<div class="role" id="r5">
+  <div class="role-h"><span class="role-n"><svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M7 10.5V16c0 1.5 2.5 3 5 3s5-1.5 5-3v-5.5"/></svg></span>
+    <div><h2>واجهة الطالب</h2><span class="role-tag">شاشته تقول له: ماذا عليّ اليوم؟</span></div></div>
+  <p class="role-intro">واجهة الطالب مبنية على فكرة واحدة: «قليلٌ دائمٌ خيرٌ من كثيرٍ منقطع». كل شيء فيها يدفعه ليفتح المصحف اليوم، لا ليقرأ جداول.</p>
+  <p class="role-count">٩ مميزات في هذه الواجهة</p>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">٢٣</span><h3>شاشة «يومي» ووردي اليوم</h3></div>
+    <p class="f-lead">يفتح الطالب المنصة فيعرف في ثانية ما عليه اليوم.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/wird.mp4" autoplay muted loop playsinline preload="metadata" aria-label="شاشة «يومي» ووردي اليوم — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-wird.mp4" autoplay muted loop playsinline preload="metadata" aria-label="شاشة «يومي» ووردي اليوم — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=student&amp;v=today" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li><b>وردي اليوم</b>: صفحات اليوم واسم سورتها، بزر يفتحها في المصحف وزر يسجّلها «تم».</li><li>يحدّد الطالب ختمته ومدّتها فتُقسَّم على الأيام تلقائياً.</li><li>شريط يبيّن كم أنجز من الختمة، والأوراد المتأخرة تظهر بلونها.</li><li><b>مهام اليوم</b> من معلمه: حفظ ومراجعة وتلاوة ودروس البرامج.</li><li>ومعها مواقيت الصلاة، ورسالة المعلم، وهدفه، وترتيبه بين زملائه.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">٢٤</span><h3>خطتي وخريطة الحفظ</h3></div>
+    <p class="f-lead">يرى الطالب طريقه كاملاً: من أين بدأ، وأين هو الآن، وكم بقي.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/plan.mp4" autoplay muted loop playsinline preload="metadata" aria-label="خطتي وخريطة الحفظ — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-plan.mp4" autoplay muted loop playsinline preload="metadata" aria-label="خطتي وخريطة الحفظ — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=student&amp;v=plan" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li><b>هدفي</b>: الهدف الذي وضعه المعلم، ونسبة الإنجاز، والوقت المنقضي من المدة.</li><li><b>جدول الخطة يوماً بيوم</b> إلى نهايتها.</li><li><b>خريطة الحفظ</b>: الأجزاء الثلاثون ملوّنة حسب ما أتمّه.</li><li><b>خريطة الأخطاء على الأجزاء</b> تحت الخريطة مباشرة، فيعرف أين يراجع.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">٢٥</span><h3>سلسلة الإنجاز والأوسمة</h3></div>
+    <p class="f-lead">ما يُبقي الطالب على ورده ليس التذكير، بل ألّا يكسر سلسلته.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/streak.mp4" autoplay muted loop playsinline preload="metadata" aria-label="سلسلة الإنجاز والأوسمة — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-streak.mp4" autoplay muted loop playsinline preload="metadata" aria-label="سلسلة الإنجاز والأوسمة — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=student&amp;v=today" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>عدّاد <b>الأيام المتصلة</b> يرتفع كل يوم ينجز فيه مهامه أو يسجّل ورده.</li><li>أوسمة عند ٣ و٧ و١٤ و٣٠ و٦٠ و١٠٠ و٢٠٠ و٣٦٥ يوماً، وشريط يبيّن كم بقي للوسام القادم.</li><li>أيام الأسبوع السبعة ظاهرة بعلاماتها فيرى أين انقطع.</li><li>واحتفال يظهر له عند بلوغ كل محطة، وأطول سلسلة تُحفظ في أوسمته.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">٢٦</span><h3>ملاحظاتي وخريطة أخطائي</h3></div>
+    <p class="f-lead">الطالب يرى أخطاءه على المصحف نفسه، فتصير المراجعة موجَّهة لا عشوائية.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/errmap.mp4" autoplay muted loop playsinline preload="metadata" aria-label="ملاحظاتي وخريطة أخطائي — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-errmap.mp4" autoplay muted loop playsinline preload="metadata" aria-label="ملاحظاتي وخريطة أخطائي — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=student&amp;v=marks" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>كل موضع نُبِّه فيه أو لُقِّن، على كلمته وحرفه وحركته.</li><li><b>راجِع أخطائي بالبطاقات</b>: يستعرضها واحدة واحدة ويستمع لها.</li><li>الصفحات الأكثر خطأً مرتّبة، وزر يفتحها على المصحف.</li><li>وإذا أتقن الكلمة رُفعت من القائمة.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">٢٧</span><h3>التسميع الصوتي والمرئي</h3></div>
+    <p class="f-lead">يسمّع في أي وقت ولو فاتته الحلقة.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/recite.mp4" autoplay muted loop playsinline preload="metadata" aria-label="التسميع الصوتي والمرئي — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-recite.mp4" autoplay muted loop playsinline preload="metadata" aria-label="التسميع الصوتي والمرئي — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=student&amp;v=recite" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>يسجّل تسميعه صوتاً أو فيديو داخل المنصة ويحدّد المقطع.</li><li>يصل معلمه ويقيّمه، فيصله إشعار بالدرجة والملاحظة.</li><li>وسجل تسميعاته محفوظ يرجع إليه.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">٢٨</span><h3>سجلي وتقريري</h3></div>
+    <p class="f-lead">كل ما سجّله معلمه عنه، مفتوح له (إن أذن المسؤول).</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/record.mp4" autoplay muted loop playsinline preload="metadata" aria-label="سجلي وتقريري — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-record.mp4" autoplay muted loop playsinline preload="metadata" aria-label="سجلي وتقريري — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=student&amp;v=record" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>سجل المتابعة يوماً بيوم: الحضور والمقدار والدرجة والملاحظة.</li><li>تقرير الفترة بأرقامه، وتنزيله Excel أو PDF.</li><li>اختباراته وشهاداته وأوسمته.</li><li>والمسؤول يقدر يخفي الدرجات أو الملاحظات عن الطالب إن رأى ذلك أنسب.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">٢٩</span><h3>لوحة الشرف والتحديات</h3></div>
+    <p class="f-lead">منافسة شريفة، يتحكم فيها المسؤول متى شاء.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/board.mp4" autoplay muted loop playsinline preload="metadata" aria-label="لوحة الشرف والتحديات — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-board.mp4" autoplay muted loop playsinline preload="metadata" aria-label="لوحة الشرف والتحديات — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=student&amp;v=board" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>ترتيب الأوائل بالنقاط خلال الشهر، ومركز الطالب ظاهر له دائماً.</li><li><b>تحديات</b> بمدة محددة: الأكثر حضوراً أو الأكثر أوجهاً.</li><li><b>ختمة الحلقة الجماعية</b> يتقاسم فيها الطلاب أجزاء المصحف حتى تكتمل معاً.</li><li>ولوحة الشرف اختيارية: تُطفأ أو تُخفى نقاطها من الإعدادات.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">٣٠</span><h3>المصحف داخل المنصة</h3></div>
+    <p class="f-lead">مصحف كامل بتخطيط مصحف المدينة وخطوط مجمع الملك فهد — لا يحتاج الطالب تطبيقاً آخر.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/mushaf.mp4" autoplay muted loop playsinline preload="metadata" aria-label="المصحف داخل المنصة — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-mushaf.mp4" autoplay muted loop playsinline preload="metadata" aria-label="المصحف داخل المنصة — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=student&amp;v=mushaf" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>٦٠٤ صفحات بخمسة عشر سطراً، مطابقة للمصحف الورقي الذي يحفظ منه.</li><li><b>التفسير</b> و<b>الاستماع</b> للتلاوة من داخل الصفحة.</li><li>بحث بالآية أو السورة أو الصفحة أو الجزء.</li><li><b>مشاركة الآية كصورة</b> بخط المصحف.</li><li>ويعمل بلا إنترنت بعد أول فتح.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">٣١</span><h3>زادي: مواقيت الصلاة والأذكار</h3></div>
+    <p class="f-lead">المنصة ليست متابعة فقط — فيها ما يصل الطالب بيومه كله.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/zad.mp4" autoplay muted loop playsinline preload="metadata" aria-label="زادي: مواقيت الصلاة والأذكار — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-zad.mp4" autoplay muted loop playsinline preload="metadata" aria-label="زادي: مواقيت الصلاة والأذكار — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=student&amp;v=zad" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li><b>مواقيت الصلاة</b> بمدينته، مع العد التنازلي للصلاة القادمة ووقت الإقامة.</li><li><b>تنبيه الأذان</b> بصوت قابل للاختيار، يصل والمنصة مغلقة.</li><li><b>الأذكار</b> من حصن المسلم: الصباح والمساء والنوم والاستيقاظ وبعد الصلاة.</li><li><b>الأحاديث</b> مع بحث داخلها، وأبواب فضائل الأعمال.</li></ul>
+  </section>
+</div>
+<div class="role" id="r6">
+  <div class="role-h"><span class="role-n"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16.5 11.5a2.5 2.5 0 1 0 0-5"/><path d="M18 20c0-2.4-1-4.2-2.6-5.2"/></svg></span>
+    <div><h2>واجهة ولي الأمر</h2><span class="role-tag">للاطلاع فقط — يرى ابنه، لا جداول المحضن</span></div></div>
+  <p class="role-intro">حساب ولي الأمر مفتوح للاطلاع ولا يستطيع تعديل شيء. شاشته مبنية لتجيب عن سؤال واحد: كيف حال ابني هذا الأسبوع؟</p>
+  <p class="role-count">٤ مميزات في هذه الواجهة</p>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">٣٢</span><h3>بطاقة الابن وملخص الأسبوع</h3></div>
+    <p class="f-lead">شاشة واحدة تكفيه، بلا بحث ولا تنقّل.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/parent.mp4" autoplay muted loop playsinline preload="metadata" aria-label="بطاقة الابن وملخص الأسبوع — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-parent.mp4" autoplay muted loop playsinline preload="metadata" aria-label="بطاقة الابن وملخص الأسبوع — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=parent&amp;v=child" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>بطاقة الابن: محفوظه، ونسبة حضوره، وحالة اليوم، ومعلمه وحلقته.</li><li><b>ملخص الأسبوع</b>: أيام الحضور، المهام المنجزة، الأوجه، وعدد التنبيهات والتلقين.</li><li>زر <b>مشاركة الملخص</b> أو <b>حفظه كصورة</b> لإرساله في مجموعة العائلة.</li><li><b>سلسلة ابنك</b> وأوسمته وترتيبه بين زملائه.</li><li>ولأكثر من ابن: تبديل بينهم بضغطة واحدة.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">٣٣</span><h3>ملاحظات المعلم وأخطاء التسميع</h3></div>
+    <p class="f-lead">يعرف الأب بالضبط ماذا يراجع مع ابنه الليلة.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/pmarks.mp4" autoplay muted loop playsinline preload="metadata" aria-label="ملاحظات المعلم وأخطاء التسميع — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-pmarks.mp4" autoplay muted loop playsinline preload="metadata" aria-label="ملاحظات المعلم وأخطاء التسميع — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=parent&amp;v=marks" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>ملاحظة المعلم على كل لقاء.</li><li>مواضع التنبيه والتلقين مرتّبة بسورتها وآيتها وكلمتها.</li><li>الصفحات الأكثر خطأً ليبدأ منها.</li><li>ويقدر المعلم يرسلها كلها على واتساب بضغطة.</li><li>والمسؤول يقدر يخفي الملاحظات عن أولياء الأمور إن رأى ذلك.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">٣٤</span><h3>المواعيد والتقارير والشهادات</h3></div>
+    <p class="f-lead">كل ما يخص ابنه من مواعيد وأوراق، في متناوله.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/sessions.mp4" autoplay muted loop playsinline preload="metadata" aria-label="المواعيد والتقارير والشهادات — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-sessions.mp4" autoplay muted loop playsinline preload="metadata" aria-label="المواعيد والتقارير والشهادات — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=parent&amp;v=sessions" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>مواعيد التسميع القادمة والسابقة، وإضافتها لتقويم جواله.</li><li><b>التقرير التفصيلي</b> لأي فترة، وتنزيله Excel أو PDF.</li><li><b>الشهادات</b> التي نالها ابنه، تُنزَّل وتُطبع.</li><li><b>مراسلة المعلم</b> مباشرة من داخل المنصة أو على واتساب.</li></ul>
+  </section>
+<section class="feat ">
+    <div class="f-head"><span class="f-n">٣٥</span><h3>زادي لولي الأمر</h3></div>
+    <p class="f-lead">مواقيت الصلاة والأذكار متاحة له هو أيضاً.</p>
+    <div class="f-media" data-m="m">
+      <div class="seg">
+        <button type="button" data-m="m" class="on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 5.3h2.8"/></svg> على الجوال</button>
+        <button type="button" data-m="d" class=""><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17.5v3"/></svg> على المتصفح</button>
+      </div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span>منصة أَقْوَم — عرض تجريبي</span></div>
+        <video src="tour/zad.mp4" autoplay muted loop playsinline preload="metadata" aria-label="زادي لولي الأمر — على المتصفح"></video>
+        <span class="zoomhint">اضغط لتكبيرها ⤢</span>
+      </div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-in">
+        <span class="phone-notch"></span>
+        <video src="tour/m-zad.mp4" autoplay muted loop playsinline preload="metadata" aria-label="زادي لولي الأمر — على الجوال"></video>
+      </div></div></div>
+      <div class="m-act">
+        <a class="try" href="?demo=1&amp;as=parent&amp;v=zad" target="_blank" rel="noopener">جرّبها بنفسك ↗</a>
+        <span class="m-note">المعروض هو شكلها على الجوال. اضغط «على المتصفح» لترى الشاشة نفسها على الكمبيوتر.</span>
+      </div>
+    </div>
+    <ul class="f-list"><li>مواقيت الصلاة بمدينته مع تنبيه الأذان.</li><li>أذكار حصن المسلم والأحاديث.</li><li>وإشعارات تصل جواله بإعلانات المحضن وغياب ابنه.</li></ul>
+  </section>
+</div>
+</div>
+
+  <section class="end">
+    <h2>البدء لا يحتاج أكثر من يوم</h2>
+    <p>لا يحتاج المحضن تجهيزاً تقنياً ولا تدريباً طويلاً. المنصة تعمل من المتصفح على الجوال والكمبيوتر، وتُثبَّت كتطبيق على شاشة الجهاز، وتعمل بلا إنترنت.</p>
+    <div class="steps">
+      <div class="step"><b>١. أنشئ البرنامج</b><span>اسم المحضن، المراحل والأقسام، والحلقات ومعلموها وأيامها.</span></div>
+      <div class="step"><b>٢. أدخل الطلاب</b><span>واحداً واحداً، أو استورد القائمة كاملة من ملف Excel في دقائق.</span></div>
+      <div class="step"><b>٣. ابدأ المتابعة</b><span>المعلم يحضّر ويسجّل، وولي الأمر يتابع ابنه من أول يوم.</span></div>
+    </div>
+    <a class="btn btn-gold" href="?demo=1" target="_blank" rel="noopener">جرّب المنصة كاملة ↗</a>
+  </section>
+</main>
+
+<footer><b>منصة أَقْوَم</b> — أحد برامج مَعين القرآني · quran.maeen.com.sa</footer>
+<div id="lb"><button class="x" type="button">إغلاق ✕</button><img alt=""><video muted loop playsinline></video><span class="rot">أدِر الجوال أفقياً لعرض أوضح</span></div>
+
+<script src="tour/tour.js"></script>
+</body>
+</html>
