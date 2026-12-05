@@ -4643,6 +4643,12 @@ A.clrFilters=()=>{ui.q="";ui.track="all";const el=$("#q");if(el)el.value="";rend
   const BTN=`<a class="btn ghost sm tourbtn" href="tour.html" title="شرح المنصة ومميزاتها">`
     +`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8.2v.1"/></svg>`
     +`<span>شرح المنصة</span></a>`;
+  /* داخل العرض التجريبي: الزر في شريط التجربة */
+  if(typeof demoBar==="function"){const _db=demoBar;
+    demoBar=function(){let h=_db.apply(this,arguments);
+      try{const k='<button class="btn sm db-x"';const i=h.indexOf(k);
+        if(i>0)h=h.slice(0,i)+BTN.replace('btn ghost sm tourbtn','btn sm tourbtn db-tour')+h.slice(i)}catch(e){}
+      return h}}
   const _h=header;
   header=function(m){
     let h=_h.apply(this,arguments);
@@ -4653,4 +4659,6 @@ A.clrFilters=()=>{ui.q="";ui.track="all";const el=$("#q");if(el)el.value="";rend
       }
     }catch(e){}
     return h};
+  /* أُعيد الرسم مرة لأن شاشة الدخول قد تكون رُسمت قبل تحميل هذا الجزء */
+  setTimeout(()=>{try{render()}catch(e){}},0);
 })();
