@@ -1,5 +1,5 @@
 /* عامل الخدمة: يعمل الموقع بدون إنترنت، ويستقبل الإشعارات والمنصة مقفلة */
-const V = "maeen-v10";
+const V = "maeen-v11";
 const FC = "maeen-mushaf-1"; // خطوط وصفحات المصحف والتفاسير: تبقى محفوظة حتى مع تحديث المنصة
 const SHELL = ["./", "index.html", "app.js", "config.js", "vendor/supabase.js", "manifest.webmanifest", "icon-192.png", "splash.js", "splash-logo.png"];
 const NET_FIRST = /\/(index\.html|app\.js|config\.js)?$/;
@@ -29,7 +29,9 @@ self.addEventListener("fetch", e => {
   if (same && u.pathname.startsWith("/.netlify/")) return; // الوسيط (المواقيت والأحاديث والأذكار) من الشبكة دائماً
   if (same && (r.mode === "navigate" || NET_FIRST.test(u.pathname))) {
     // من الذاكرة فوراً (فتح سريع بدون تنزيل)، ثم تحديث في الخلفية وإبلاغ الصفحة إذا تغيّر الملف
-    const key = r.mode === "navigate" ? "./" : r;
+    // الجذر فقط يُخزَّن تحت "./"؛ أي صفحة أخرى (مثل tour.html) تُخزَّن بعنوانها
+    const root = u.pathname === "/" || u.pathname === "/index.html";
+    const key = (r.mode === "navigate" && root) ? "./" : r;
     e.respondWith(caches.open(V).then(c => c.match(key).then(hit => {
       const old = hit ? hit.clone() : null;
       const net = fetch(r, { cache: "no-cache" }).then(res => {
@@ -45,7 +47,7 @@ self.addEventListener("fetch", e => {
         return res;
       });
       if (hit) { net.catch(() => {}); return hit; }
-      return net.catch(() => caches.match("./"));
+      return net.catch(() => caches.match(key).then(x => x || caches.match("./")));
     })));
     return;
   }
