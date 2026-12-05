@@ -308,7 +308,7 @@ function studentsView(m){
   <div class="toolbar"><input id="q" placeholder="بحث بالاسم" value="${esc(ui.q)}" data-input="q"><select data-change="track" id="trk"><option value="all">كل المسارات</option><option value="hifz" ${ui.track==="hifz"?"selected":""}>${TRACK.hifz}</option><option value="tilawa" ${ui.track==="tilawa"?"selected":""}>${TRACK.tilawa}</option></select>${teacherFilter(m)}${circleFilter(m)}</div>
   ${st.length?groupHTML(st,s=>{const p=s.plan||{};const tot=totalPages(s);const x=stats(s.id,mf[0],mf[1]);return `<div class="card clickable" data-act="openStudent" data-id="${s.id}"><div class="row" style="margin-bottom:10px"><div class="avatar">${avIn(s)}</div><div style="min-width:0;flex:1"><div class="t" style="font-weight:600">${esc(s.name)}</div><div class="small muted">${esc(nameOf(s.teacherId))}</div></div><span class="pill ${s.track==="tilawa"?"p-info":"p-pri"}">${s.track==="tilawa"?"تلاوة":"حفظ"}</span></div>
    <div class="small row between"><span>${s.track==="tilawa"?"المقروء":"المحفوظ"}: <b class="num">${tot}</b> وجه${p.targetPages?` من ${p.targetPages}`:""}</span><span class="muted">${(tot/20).toFixed(1)} جزء</span></div>${pbar(tot,n0(p.targetPages)||604)}
-   <div class="small muted row between" style="margin-top:8px"><span>نسبة الحضور: ${x.rate==null?"—":x.rate+"%"}</span><span>${s.uid?"له حساب":"بدون حساب"}</span></div></div>`},"grid g3",c=>c?`<button class="btn sm" data-act="openCircle" data-id="${c.id}">صفحة الحلقة</button>`:""):empty("لا يوجد طلاب مطابقون.")}`;
+   <div class="small muted row between" style="margin-top:8px"><span>نسبة الحضور: ${x.rate==null?"—":x.rate+"%"}</span><span>${s.uid?"له حساب":"بدون حساب"}</span></div></div>`},"grid g3",c=>c?`<button class="btn sm" data-act="openCircle" data-id="${c.id}">صفحة الحلقة</button>`:""):(ui.q||ui.track!=="all"?emptyAct("لا يوجد طلاب مطابقون للبحث أو الفلاتر الحالية.","clrFilters","مسح البحث والفلاتر"):emptyAct("لا طلاب بعد. أضف أول طالب لتبدأ المتابعة والتسميع.","addStudent","إضافة طالب","students.edit"))}`;
 }
 
 function studentDetail(sid){
@@ -1378,7 +1378,7 @@ const FORMS={
     if(fd.has("scopeOv")){d.scopeOverride=fd.get("scopeOv")||null;d.attScopeOverride=fd.get("attOv")||null;const ov={};ALLP.forEach(k=>{const v=fd.get("ov_"+k);if(v==="1")ov[k]=true;else if(v==="0")ov[k]=false});d.permOverrides=ov}
     if(cur.status==="pending"&&d.status==="pending")d.status="active";
     const link=fd.get("linkTo");
-    if(link&&cur.uid){const lk=get("members",link)||{};const uid=cur.uid;del("members",id);setTimeout(()=>patch("members",link,{uid,email:cur.email||lk.email||"",status:"active",phone:d.phone||lk.phone}),400);toast("رُبط الحساب بالسجل السابق");return}
+    if(link&&cur.uid){const lk=get("members",link)||{};const uid=cur.uid;window.NOUNDO=1;del("members",id);setTimeout(()=>{window.NOUNDO=0},0);setTimeout(()=>patch("members",link,{uid,email:cur.email||lk.email||"",status:"active",phone:d.phone||lk.phone}),400);toast("رُبط الحساب بالسجل السابق");return}
     await put("members",id,d);toast("حُفظ");
     if(fd.get("mkAcct")&&!cur.uid){await createAccount(id,fd.get("username"),fd.get("password"))}},
   div:fd=>{const L=[...divs()];const id=modalCtx.id||"dv"+gen();const d={id,name:(fd.get("name")||"").trim(),color:fd.get("color")||"#284a70",desc:(fd.get("desc")||"").trim()};if(!d.name){toast("اكتب الاسم","err");throw new Error("اختر")}
@@ -4524,3 +4524,94 @@ A.edToggle=()=>{
 
 boot();
 
+
+/* ============ اقتراحات ٢٠٢٦/١٢: تراجع عن الحذف · تنبيه التكرار · الإعلانات في الجرس · حالات الفراغ · تحديث فوري ============ */
+
+/* --- ١) التراجع عن الحذف خلال ١٠ ثوانٍ --- */
+window.NOUNDO=0;
+(function(){
+  if(typeof del!=="function")return;
+  const NAME={members:"العضو",circles:"الحلقة",tasks:"المهمة",sessions:"الموعد",exams:"الاختبار",certs:"الشهادة",logs:"سجل المتابعة",recits:"التسميع",messages:"الرسالة",programs:"البرنامج",progress:"السجل",tatt:"السجل",config:"الإعداد"};
+  let Q=[],tm=null;
+  window.UNDOQ=null;
+  function flush(){
+    const L=Q;Q=[];tm=null;if(!L.length)return;
+    const msg=L.length===1?`حُذف ${NAME[L[0].c]||"العنصر"}`:`حُذفت ${L.length} عناصر`;
+    window.UNDOQ=L;
+    const t=$("#toast");if(!t)return;
+    t.innerHTML=`<div class="toast undo"><span>${esc(msg)}</span><button type="button" class="btn sm" data-act="undoDel">تراجع</button></div>`;
+    clearTimeout(toast._t);toast._t=setTimeout(()=>{if(window.UNDOQ===L){t.innerHTML="";window.UNDOQ=null}},10000);
+  }
+  const _del=del;
+  del=function(c,id){
+    let row=null;try{row=get(c,id)}catch(e){}
+    const r=_del.apply(this,arguments);
+    try{if(row&&!window.NOUNDO&&MODE!=="loading"){Q.push({c,id,row});clearTimeout(tm);tm=setTimeout(flush,0)}}catch(e){}
+    return r};
+  A.undoDel=()=>{
+    const L=window.UNDOQ;window.UNDOQ=null;const t=$("#toast");if(t)t.innerHTML="";
+    if(!L||!L.length)return;
+    window.NOUNDO=1;
+    try{L.forEach(x=>{try{put(x.c,x.id,x.row)}catch(e){}})}finally{setTimeout(()=>{window.NOUNDO=0},0)}
+    toast(L.length===1?"رجع ما حُذف ✓":`رجعت ${L.length} عناصر ✓`,"ok")};
+})();
+
+/* --- ٢) تنبيه التكرار عند إضافة عضو جديد --- */
+(function(){
+  if(typeof FORMS==="undefined"||typeof FORMS.member!=="function")return;
+  const norm=s=>String(s||"").replace(/[أإآ]/g,"ا").replace(/[ىئ]/g,"ي").replace(/ة/g,"ه").replace(/[ً-ْـ]/g,"").replace(/\s+/g," ").trim();
+  const dig=s=>String(s||"").replace(/\D/g,"").replace(/^(00966|966)/,"").replace(/^0/,"");
+  const _m=FORMS.member;
+  FORMS.member=async function(fd){
+    if(!modalCtx.id&&!modalCtx.dupOk){
+      const n=norm(fd.get("name")),ph=dig(fd.get("phone"));
+      const hit=S.members.find(x=>x.status!=="deleted"&&((n&&norm(x.name)===n)||(ph&&ph.length>=8&&dig(x.phone)===ph)));
+      if(hit){modalCtx.dupOk=true;
+        const why=n&&norm(hit.name)===n?"الاسم":"رقم الجوال";
+        toast(`يوجد «${hit.name}» بنفس ${why} — اضغط «حفظ» مرة أخرى للتأكيد`,"err");
+        throw new Error("اختر")}
+    }
+    return _m.apply(this,arguments)};
+})();
+
+/* --- ٣) الإعلانات داخل جرس الإشعارات --- */
+(function(){
+  if(typeof notifFeed!=="function"||typeof window.annList!=="function")return;
+  try{NCAT.ann="msgs";NIC.ann="\u{1F4E3}"}catch(e){}
+  const _nf=notifFeed;
+  notifFeed=function(m){
+    const out=_nf.apply(this,arguments)||[];
+    try{
+      if(m&&m.status==="active"){
+        const g=isStaff(m)?"staff":m.role==="parent"?"parent":"student";
+        const v=g==="staff"?"home":g==="parent"?"child":"today";
+        annList().filter(a=>!a.until||a.until>=today()).filter(a=>a.aud==="all"||a.aud===g)
+          .forEach(a=>out.push({id:"ann-"+a.id,k:"ann",t:a.title||"إعلان من إدارة البرنامج",b:String(a.body||"").slice(0,120),at:a.at||today(),v}));
+        out.sort((x,y)=>nTs(y.at)-nTs(x.at));
+      }
+    }catch(e){}
+    return out};
+})();
+
+/* --- ٤) حالات الفراغ: تمييز «لا نتائج للبحث» عن «لا طلاب بعد» --- */
+function emptyAct(t,act,label,perm,attrs){
+  let ok=true;try{ok=!perm||can(me(),perm)}catch(e){ok=false}
+  if(!ok)return empty(t);
+  return `<div class="empty has-act"><span>${t}</span><button type="button" class="btn sm pri" data-act="${act}" ${attrs||""}>${label}</button></div>`}
+A.clrFilters=()=>{ui.q="";ui.track="all";const el=$("#q");if(el)el.value="";render()};
+
+/* --- ٥) تحديث فوري: لافتة عند وصول نسخة جديدة --- */
+(function(){
+  if(!("serviceWorker" in navigator))return;
+  let shown=false;
+  const ask=()=>{try{const c=navigator.serviceWorker.controller;if(c)c.postMessage({type:"ask-update"})}catch(e){}};
+  setTimeout(ask,1800);setTimeout(ask,6000);
+  navigator.serviceWorker.addEventListener("message",ev=>{
+    if(!ev||!ev.data||ev.data.type!=="sw-update"||shown)return;shown=true;
+    const d=document.createElement("div");d.className="updbar";
+    d.innerHTML=`<span><b>وصل تحديث جديد للمنصة</b><small>حدّث الصفحة لتظهر لك آخر نسخة</small></span><span class="row" style="gap:6px;flex:none"><button type="button" class="btn sm pri u-go">تحديث الآن</button><button type="button" class="btn sm ghost u-x" aria-label="لاحقاً">✕</button></span>`;
+    d.querySelector(".u-go").onclick=()=>{try{location.reload()}catch(e){}};
+    d.querySelector(".u-x").onclick=()=>d.remove();
+    document.body.appendChild(d);
+  });
+})();

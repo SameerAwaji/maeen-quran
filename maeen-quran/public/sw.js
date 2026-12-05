@@ -1,5 +1,5 @@
 /* عامل الخدمة: يعمل الموقع بدون إنترنت، ويستقبل الإشعارات والمنصة مقفلة */
-const V = "maeen-v9";
+const V = "maeen-v10";
 const FC = "maeen-mushaf-1"; // خطوط وصفحات المصحف والتفاسير: تبقى محفوظة حتى مع تحديث المنصة
 const SHELL = ["./", "index.html", "app.js", "config.js", "vendor/supabase.js", "manifest.webmanifest", "icon-192.png", "splash.js", "splash-logo.png"];
 const NET_FIRST = /\/(index\.html|app\.js|config\.js)?$/;
@@ -11,6 +11,14 @@ self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== FC).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
+let PENDING = false;
+function tellClients() {
+  PENDING = true;
+  self.clients.matchAll({ type: "window" })
+    .then(l => l.forEach(c => { try { c.postMessage({ type: "sw-update" }); } catch (err) {} }))
+    .catch(() => {});
+}
+
 self.addEventListener("fetch", e => {
   const r = e.request;
   if (r.method !== "GET") return;
@@ -20,11 +28,25 @@ self.addEventListener("fetch", e => {
   if (!same && !cdn) return; // بيانات Supabase والصوتيات لا تُخزَّن هنا
   if (same && u.pathname.startsWith("/.netlify/")) return; // الوسيط (المواقيت والأحاديث والأذكار) من الشبكة دائماً
   if (same && (r.mode === "navigate" || NET_FIRST.test(u.pathname))) {
-    // الشبكة أولاً للصفحة والكود حتى تصل التحديثات فوراً، والنسخة المحفوظة عند انقطاع الاتصال
-    e.respondWith(fetch(r, { cache: "no-cache" }).then(res => {
-      if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r.mode === "navigate" ? "./" : r, cp)); }
-      return res;
-    }).catch(() => caches.match(r.mode === "navigate" ? "./" : r).then(x => x || caches.match("./"))));
+    // من الذاكرة فوراً (فتح سريع بدون تنزيل)، ثم تحديث في الخلفية وإبلاغ الصفحة إذا تغيّر الملف
+    const key = r.mode === "navigate" ? "./" : r;
+    e.respondWith(caches.open(V).then(c => c.match(key).then(hit => {
+      const old = hit ? hit.clone() : null;
+      const net = fetch(r, { cache: "no-cache" }).then(res => {
+        if (res.ok) {
+          const cp = res.clone();
+          if (old) {
+            Promise.all([cp.clone().text(), old.text()])
+              .then(([a, b]) => { if (a !== b) tellClients(); })
+              .catch(() => {});
+          }
+          caches.open(V).then(c2 => c2.put(key, cp)).catch(() => {});
+        }
+        return res;
+      });
+      if (hit) { net.catch(() => {}); return hit; }
+      return net.catch(() => caches.match("./"));
+    })));
     return;
   }
   // الملفات الثابتة (المصحف والخطوط والمكتبات): من المحفوظ أولاً
@@ -32,6 +54,11 @@ self.addEventListener("fetch", e => {
     if (res.ok || res.type === "opaque") { const cp = res.clone(); caches.open(cdn ? FC : V).then(c => c.put(r, cp)); }
     return res;
   })));
+});
+
+self.addEventListener("message", e => {
+  const d = e.data || {};
+  if (d.type === "ask-update" && PENDING && e.source) { try { e.source.postMessage({ type: "sw-update" }); } catch (err) {} }
 });
 
 self.addEventListener("push", e => {
