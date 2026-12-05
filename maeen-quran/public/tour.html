@@ -130,10 +130,32 @@ footer b{color:var(--ink)}
 #lb img,#lb video{width:auto;max-width:min(1180px,96vw);max-height:88vh;border-radius:12px;background:#0d182b}
 #lb .x{position:absolute;top:14px;inset-inline-end:16px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:8px 15px;font:700 14px var(--f);cursor:pointer}
 #lb .rot{position:absolute;bottom:18px;inset-inline:0;text-align:center;color:#bcd0ee;font-size:13px}
+
+/* شاشة التجهيز */
+#boot{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:var(--bg);
+  transition:opacity .45s ease,visibility .45s}
+#boot.out{opacity:0;visibility:hidden;pointer-events:none}
+.boot-in{display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px;text-align:center}
+.boot-in img{width:min(34vw,150px);height:auto;animation:bootPulse 1.9s ease-in-out infinite}
+@keyframes bootPulse{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.06);opacity:1}}
+.boot-t{font-weight:800;font-size:clamp(17px,3.2vw,22px)}
+.boot-s{font-size:13.5px;color:var(--muted);margin-top:-10px}
+.boot-bar{width:min(260px,70vw);height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.boot-bar i{display:block;height:100%;width:6%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--primary));
+  transition:width .35s ease}
+.boot-n{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+body.booting{overflow:hidden}
 </style>
 </head>
 <body>
 
+<div id="boot"><div class="boot-in">
+  <img src="splash-logo.png" alt="مَعين">
+  <div><div class="boot-t">جارٍ تجهيز العرض…</div>
+  <p class="boot-s">نحمّل الشروح والمقاطع لتتصفّحها بلا تقطيع</p></div>
+  <div class="boot-bar"><i id="bootbar"></i></div>
+  <div class="boot-n" id="bootn"></div>
+</div></div>
 <header class="hero">
   <div class="wrap">
     <span class="eyebrow">أحد برامج مَعين</span>
@@ -1016,6 +1038,47 @@ document.addEventListener("click",function(e){
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){var l=document.getElementById("lb");
   if(l.classList.contains("on")){l.classList.remove("on");l.querySelector("img").removeAttribute("src");document.body.style.overflow=""}}});
+
+/* ===== شاشة التجهيز: لا تُعرض الصفحة حتى تجهز ===== */
+(function(){
+  var boot=document.getElementById("boot");if(!boot)return;
+  document.body.classList.add("booting");
+  var bar=document.getElementById("bootbar"),num=document.getElementById("bootn");
+  var media=[].slice.call(document.querySelectorAll(".f-media")).slice(0,8)
+    .map(function(m){return m.querySelector(m.dataset.m==="m"?".phone video,.phone img":".screen video,.screen img")})
+    .filter(Boolean);
+  var total=media.length+1,done=0,shown=false,t0=Date.now();
+  function tick(){
+    var p=Math.min(100,Math.round(done/total*100));
+    if(bar)bar.style.width=Math.max(6,p)+"%";
+    if(num)num.textContent=p+"%";
+    if(done>=total)finish();
+  }
+  function finish(){
+    if(shown)return;shown=true;
+    var wait=Math.max(0,700-(Date.now()-t0));
+    setTimeout(function(){boot.classList.add("out");document.body.classList.remove("booting");
+      setTimeout(function(){if(boot&&boot.parentNode)boot.parentNode.removeChild(boot)},600);},wait);
+  }
+  function one(){done++;tick()}
+  media.forEach(function(el){
+    if(el.tagName==="VIDEO"){
+      el.preload="auto";
+      if(el.readyState>=2)return one();
+      el.addEventListener("loadeddata",one,{once:true});
+      el.addEventListener("error",one,{once:true});
+      try{el.load()}catch(e){}
+    }else{
+      if(el.complete&&el.naturalWidth>0)return one();
+      el.addEventListener("load",one,{once:true});
+      el.addEventListener("error",one,{once:true});
+    }
+  });
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(one).catch(one);else one();
+  tick();
+  setTimeout(finish,15000);           /* شبكة أمان */
+  window.addEventListener("load",function(){setTimeout(finish,4000)});
+})();
 </script>
 </body>
 </html>
