@@ -2895,6 +2895,13 @@ body:has(#modal .modal) .toast{bottom:auto!important;top:calc(14px + env(safe-ar
 body.staff .updbar,body.app .updbar{bottom:calc(76px + env(safe-area-inset-bottom))}
 @media (max-width:760px){body.app .toast,body.staff .toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))}}
 @media (min-width:761px){body.staff .updbar{bottom:calc(12px + env(safe-area-inset-bottom))}}
+
+/* زر «شرح المنصة» في زاوية شاشة الدخول */
+.tourbtn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:13px;
+  border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.tourbtn:hover{background:var(--accent);color:var(--surface)}
+.tourbtn svg{flex:none}
+@media (max-width:760px){.tourbtn{font-size:12.5px;padding:5px 11px}}
 </style>
 </head>
 <body>
