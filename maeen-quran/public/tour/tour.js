@@ -22,7 +22,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){var l=docum
   var boot=document.getElementById("boot");if(!boot)return;
   document.body.classList.add("booting");
   var bar=document.getElementById("bootbar"),num=document.getElementById("bootn");
-  var media=[].slice.call(document.querySelectorAll(".f-media")).slice(0,8)
+  var media=[].slice.call(document.querySelectorAll(".f-media")).slice(0,4)
     .map(function(m){return m.querySelector(m.dataset.m==="m"?".phone video,.phone img":".screen video,.screen img")})
     .filter(Boolean);
   var total=media.length+1,done=0,shown=false,t0=Date.now();
@@ -54,6 +54,6 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){var l=docum
   });
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(one).catch(one);else one();
   tick();
-  setTimeout(finish,15000);           /* شبكة أمان */
-  window.addEventListener("load",function(){setTimeout(finish,4000)});
+  setTimeout(finish,8000);           /* شبكة أمان */
+  window.addEventListener("load",function(){setTimeout(finish,2000)});
 })();
